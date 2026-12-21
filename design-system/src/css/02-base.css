@@ -1,0 +1,30 @@
+@layer base {
+  body {
+    background: var(--ds-bg);
+    color: var(--ds-text);
+    font-family: var(--ds-font);
+    font-size: var(--ds-font-size-md);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+    accent-color: var(--ds-accent);
+  }
+  :where(button, summary, th, .ds-btn, .ds-badge) { overflow-wrap: normal; }
+  h1, h2, h3, .ds-title {
+    font-family: var(--ds-font-head);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    color: var(--ds-heading);
+    text-wrap: balance;
+  }
+  html { scroll-padding-top: 5rem; }
+  a { color: var(--ds-heading); text-underline-offset: .2em; }
+  :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+  /* Browsers outline SVG shapes on click too. */
+  svg :focus:not(:focus-visible) { outline: none; }
+  /* Browsers hide the clear button until hover. */
+  ::-webkit-search-cancel-button { opacity: 1; pointer-events: auto; cursor: pointer; }
+  :disabled { opacity: .6; cursor: not-allowed; }
+  :where(button, input, select, textarea) { min-width: 0; max-width: 100%; }
+  :where(button, summary, a) { touch-action: manipulation; }
+}

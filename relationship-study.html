@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relación · Tráfico y conversión</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<style>
+@layer app {
+.ds-panel-head,.x-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.x-body{padding:var(--ds-space-4);min-width:0}
+
+.plot{height:310px}
+.meta,.foot,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ds-text-secondary);font-size:var(--ds-font-size-sm)}
+.meta,.foot{justify-content:space-between}
+.foot{padding-top:12px;border-top:1px solid var(--ds-stroke)}
+.foot strong{color:var(--ds-primary)}
+.ds-search{max-width:100%;width:245px}
+#options{position:absolute;inset:100% 0 auto;z-index:20;margin-top:4px;box-shadow:var(--ds-shadow-lg)}
+#options [data-ds-option]{padding-block:9px;cursor:pointer}
+#options [aria-selected=true]{background:var(--ds-fill);color:var(--ds-heading)}
+.foot{min-height:calc(2lh + 13px);align-content:start}
+@media(min-width:600px){.foot{min-height:calc(1lh + 13px)}}
+#quadrants{height:380px}
+.key:before{content:"";width:26px;border-top:2px dashed var(--ds-accent)}
+}
+</style>
+<header class="ds-app-shell"><div class="ds-masthead ds-shell-inner"><div class="ds-masthead-top"><div>
+<h1 class="ds-masthead-title">Tráfico y conversión<em>.</em></h1>
+<div class="ds-masthead-meta"><strong>24 tiendas · Junio 2026</strong><span>Datos ficticios</span></div>
+</div></div></div></header>
+<main class="ds-page ds-shell-inner">
+
+
+<div class="x-tools"><label for="store">Buscar tienda</label><div class="ds-search"><input id="store" type="search" placeholder="Ej. Estación" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="options"><div id="options" class="ds-options" role="listbox" aria-label="Tiendas" hidden></div></div></div>
+<section class="ds-panel"><div class="ds-panel-head"><h2>01 · Dispersión</h2><span class="key">Tendencia lineal</span></div>
+<div class="x-body"><div class="meta"><strong>Conversión</strong><span>Un punto por tienda</span></div>
+<div class="plot" id="scatter" role="img" aria-label="01 · Dispersión. Conversión según visitas mensuales"></div>
+<div class="foot"></div></div></section>
+<section class="ds-panel"><div class="ds-panel-head"><h2>02 · Burbujas</h2></div>
+<div class="x-body"><div class="meta"><strong>Conversión</strong><span>El área de cada círculo representa las ventas en pesos</span></div>
+<div class="plot" id="bubble" role="img" aria-label="02 · Burbujas. Conversión según visitas mensuales"></div>
+<div class="foot"></div></div></section>
+<section class="ds-panel"><div class="ds-panel-head"><h2>03 · Cuadrantes</h2></div>
+<div class="x-body"><div class="meta"><strong>Conversión</strong><span><span id="refs"></span></span></div>
+<div class="plot" id="quadrants" role="img" aria-label="03 · Cuadrantes. Conversión según visitas mensuales"></div>
+<div class="foot"></div></div></section>
+</main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script src="graficos/src/patterns.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let th=DSCharts.theme();
+const stores=[
+ ['Alameda',18,14,22],['Bellavista',30,20,48],['Centro',24,32,84],['Dominicos',12,26,36],
+ ['Estación',36,11,32],['Florida',20,24,60],['Gran Avenida',28,28,68],['Huechuraba',8,19,16],
+ ['Independencia',16,30,48],['Jardines',10,12,12],['Kennedy',34,34,112],['Lo Prado',22,18,28],
+ ['Macul',26,12,24],['Ñuñoa',14,21,32],['Oriente',32,25,96],['Providencia',24,25,40],
+ ['Quilicura',6,9,8],['Recoleta',38,26,76],['San Miguel',18,35,64],['Tobalaba',30,36,88],
+ ['Universidad',12,16,20],['Vicuña',36,19,52],['Walker',8,32,24],['Yungay',28,17,36]
+];
+
+const search=el('store');
+
+const normalize=s=>s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const sum=fn=>stores.reduce((total,[,x,y])=>total+fn(x,y),0);
+const mx=sum(x=>x)/stores.length,my=sum((x,y)=>y)/stores.length;
+const slope=sum((x,y)=>(x-mx)*(y-my))/sum(x=>(x-mx)**2);
+const target=25,rate=sum((x,y)=>x*y)/sum(x=>x);
+el('refs').textContent='Meta de visitas · 25.000   /   Conversión global · '+rate.toFixed(2).replace('.',',')+' %';
+const limits=stores.map(d=>d[1]);
+const trend=[Math.min(...limits),Math.max(...limits)].map(x=>({coord:[x,my+slope*(x-mx)]}));
+const charts=['scatter','bubble','quadrants'].map(id=>echarts.init(el(id),null,{renderer:'svg'}));
+const detail=([name,x,y,s])=>[name,x+'.000 visitas',y+' % de conversión','$'+s+' millones'];
+charts.forEach(chart=>chart.on('click',p=>{if(p.componentType==='series')confirmStore(p.dataIndex===selected?-1:p.dataIndex)}));
+const list=el('options');
+let selected=-1,active=-1;
+function closeList(){
+ list.hidden=true;
+ active=-1;
+ search.setAttribute('aria-expanded','false');
+ search.removeAttribute('aria-activedescendant');
+}
+function confirmStore(i){
+ selected=i;
+ search.value=i<0?'':stores[i][0];
+ closeList();
+ draw();
+}
+function suggest(){
+ const q=normalize(search.value);
+ const matches=stores.map(([name],i)=>({name,i,key:normalize(name)}))
+  .filter(item=>item.key.includes(q))
+  .sort((a,b)=>Number(b.key.startsWith(q))-Number(a.key.startsWith(q)));
+ closeList();
+ list.replaceChildren();
+ for(const {name,i} of matches){
+  const row=document.createElement('div');
+  row.id='store-'+i;
+  row.dataset.dsOption='';
+  row.setAttribute('role','option');
+  row.setAttribute('aria-selected','false');
+  row.textContent=name;
+  // A click on the chosen store clears it; Enter always confirms.
+  row.onclick=e=>confirmStore(e.detail&&i===selected?-1:i);
+  list.append(row);
+ }
+ if(!matches.length)list.textContent='Sin coincidencias';
+ list.hidden=false;
+ list.scrollTop=0;
+ search.setAttribute('aria-expanded','true');
+}
+search.oninput=()=>search.value?suggest():confirmStore(-1);
+search.onclick=suggest;
+list.onmousedown=e=>e.preventDefault();
+search.onblur=()=>{
+ closeList();
+ search.value=selected<0?'':stores[selected][0];
+};
+search.onkeydown=e=>{
+ if(e.key==='Escape'){
+  e.preventDefault();
+  search.onblur();
+ }else if(['ArrowDown','ArrowUp'].includes(e.key)){
+  e.preventDefault();
+  if(list.hidden)suggest();
+  const rows=list.children;
+  if(!rows.length)return;
+  if(active>=0)rows[active].setAttribute('aria-selected','false');
+  active=e.key==='ArrowDown'?(active+1)%rows.length:active<=0?rows.length-1:active-1;
+  rows[active].setAttribute('aria-selected','true');
+  search.setAttribute('aria-activedescendant',rows[active].id);
+  rows[active].scrollIntoView({block:'nearest'});
+ }else if(e.key==='Enter'&&!list.hidden&&list.children.length){
+  e.preventDefault();
+  list.children[Math.max(0,active)].click();
+ }
+};
+function draw(){
+ const compact=charts[0].getWidth()<600,narrow=charts[0].getWidth()<290;
+
+ document.querySelectorAll('.foot').forEach(foot=>foot.textContent=selected<0?'Elige una tienda para ver su detalle.':detail(stores[selected]).join(' · '));
+ charts.forEach((chart,k)=>{
+  const pattern=[ChartKit.scatter,ChartKit.bubbles,ChartKit.quadrants][k];
+  chart.setOption(pattern({data:stores,width:charts[0].getWidth(),interactive:true,selected,target,rate,trend,
+   horizontal:['Menos visitas','Meta alcanzada'],vertical:['Conversión superior','Conversión inferior'],
+   xTitle:'Visitas mensuales (miles)',xAxis:{min:0,max:40,interval:compact?10:5},yAxis:{min:5,max:40,interval:5,axisLabel:{formatter:'{value} %'}},
+   tip:([name,x,y,s])=>DSCharts.tip({title:name,rows:[{name:'Visitas',value:x+'.000'},{name:'Conversión',value:y+' %'},{name:'Ventas',value:'$'+s+' mill.'}]})
+  },th),true);
+ });
+}
+
+DSCharts.watch(document.documentElement,next=>{th=next;draw()});
+new ResizeObserver(()=>{charts.forEach(chart=>chart.resize());draw()}).observe(el('scatter'));
+</script>
+</html>

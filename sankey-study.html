@@ -1,0 +1,26 @@
+<!doctype html><html lang="es" data-theme="light" data-brand="base">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sankey · Selección de personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/dist/ds.css" data-ds>
+<link rel="stylesheet" href="graficos/src/patterns.css">
+<style>@layer app{
+}</style>
+<header class="ds-app-shell"><div class="ds-masthead ds-shell-inner"><div class="ds-masthead-top"><div>
+<h1 class="ds-masthead-title">Selección de personal<em>.</em></h1>
+<div class="ds-masthead-meta"><strong>Postulaciones por canal</strong><span>Proceso cerrado · Datos ficticios</span></div>
+</div></div></div></header>
+<main class="ds-page ds-shell-inner gx-sankey"><section class="ds-panel">
+<div class="ds-panel-head"><h2>Del origen a la contratación</h2><div class="keys" role="group" aria-label="Destacar canal"></div></div>
+<div class="body"><div class="sub" style="color:var(--ds-text-secondary);font-size:13px">Porcentajes sobre las 500 postulaciones. Al elegir un canal, cada flujo muestra su parte de la etapa anterior.</div><svg aria-label="Flujo de postulaciones, entrevistas y contrataciones" role="group"></svg>
+<div class="detail" aria-live="polite"></div></div></section></main>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script src="graficos/src/patterns.js"></script>
+<script>
+const svg=document.querySelector('svg'),detail=document.querySelector('.detail'),keys=document.querySelector('.keys');
+const sources=['Portales','Referidos','Sitio web'];
+const applications=[240,160,100],interviews=[96,112,42],hires=[36,64,20];
+ChartKit.sankey({svg,detail,keys,sources,applications,interviews,hires});
+</script></html>

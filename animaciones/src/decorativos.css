@@ -1,0 +1,98 @@
+/* Decorative & expressive effects for covers, portals and demos. Load after design-system/dist/ds.css. */
+@layer app {
+  .ds-hero:has(> .ax-glow) { background: none; position: relative; overflow: hidden; }
+  .ds-hero:has(> .ax-glow) > :is(h1, h2, h3, p, .ds-row) { position: relative; z-index: 1; }
+
+  .ax-progress {
+    position: fixed; inset: 0 0 auto; height: 3px; z-index: 90; pointer-events: none;
+    transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--ds-navy), var(--ds-accent));
+  }
+  .ax-arrow { display: inline-block; transition: transform var(--ds-dur-base) var(--ds-spring); }
+  .ds-btn:hover:not(:disabled) .ax-arrow { transform: translateX(4px); }
+
+  /* Approved CTA lift + DS chevron (use only for 1 main hero CTA) */
+  .ax-cta { transition: transform 180ms var(--ds-ease), box-shadow 180ms var(--ds-ease); }
+  .ax-cta svg { width: 1rem; height: 1rem; transition: transform 180ms var(--ds-spring); }
+  @media (hover: hover) {
+    .ax-cta:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--ds-shadow); }
+    .ax-cta:hover:not(:disabled) svg { transform: translateX(3px); }
+  }
+
+  .ax-reveal { transition: opacity var(--ds-dur-slow) var(--ds-ease), transform var(--ds-dur-slow) var(--ds-ease); }
+  :root.ax-js .ax-reveal:not(.is-in) { opacity: 0; transform: translateY(var(--ds-move)); }
+  .ax-words > * { display: inline-block; }
+
+  .ax-glow {
+    position: absolute; width: 75rem; height: 44rem; left: 50%; top: 44%;
+    transform: translate(-50%, -50%); pointer-events: none;
+    background:
+      radial-gradient(ellipse 34% 34% at 38% 42%, color-mix(in srgb, var(--ds-accent) 18%, transparent), transparent 70%),
+      radial-gradient(ellipse 30% 28% at 64% 52%, color-mix(in srgb, var(--ds-navy) 14%, transparent), transparent 70%);
+  }
+  .ax-flash {
+    position: relative; display: inline-block; color: var(--ds-red);
+    &::after {
+      content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(100deg, var(--ds-red) 25%, color-mix(in srgb, var(--ds-red) 55%, white) 50%, var(--ds-red) 75%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0;
+    }
+  }
+  .ax-shine {
+    position: relative; overflow: hidden;
+    &::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 42%; pointer-events: none;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ds-on-navy) 26%, transparent), transparent);
+      transform: translateX(-160%) skewX(-20deg);
+    }
+  }
+
+  /* Approved card spotlight (follows pointer without shifting card) */
+  .ax-spotlight { position: relative; overflow: hidden; }
+  .ax-spotlight::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--ds-accent) 13%, transparent), transparent 65%);
+    transition: opacity 220ms var(--ds-ease);
+  }
+  .ax-spotlight:hover::before { opacity: 1; }
+  .ax-spotlight > * { position: relative; z-index: 1; }
+
+  /* Approved marquee (continuous loop with masked edges, no pause on hover) */
+  .ax-marquee {
+    display: flex; overflow: hidden; width: 100%; gap: var(--ds-space-3);
+  }
+  .ax-marquee-track { display: flex; flex-shrink: 0; flex-wrap: wrap; max-width: 100%; align-items: center; gap: var(--ds-space-3); }
+
+  @keyframes ax-breathe { to { transform: translate(-53%, -48%) scale(1.08); } }
+  @keyframes ax-shift { 0%, 100% { opacity: 0; } 50% { opacity: .85; } }
+  @keyframes ax-word { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+  @keyframes ax-shine-run { 0%, 62% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(340%) skewX(-20deg); } }
+  @keyframes ax-blur-enter { from { opacity: 0; filter: blur(8px); transform: translateY(10px); } to { opacity: 1; filter: blur(0); transform: none; } }
+  @keyframes ax-marquee-run { to { transform: translateX(calc(-100% - var(--ds-space-3))); } }
+
+  .ax-marquee-track[aria-hidden="true"] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="reduced"]) {
+      & .ax-glow { animation: ax-breathe 9s ease-in-out infinite alternate; }
+      & .ax-flash::after { animation: ax-shift 4.5s ease-in-out infinite; }
+      & .ax-words > * { animation: ax-word .9s var(--ds-ease) backwards; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+      & .ds-fx-enter.ds-hero > .ax-words { animation: none; }
+      & .ds-fx-enter.ds-hero:has(> .ax-words) > p { animation-delay: 320ms; }
+      & .ds-fx-enter.ds-hero:has(> .ax-words) > .ds-row { animation-delay: 420ms; }
+      & .ax-blur-in > h1, & .ax-blur-in > h2, & .ax-blur-in > h3 { animation: ax-blur-enter 520ms var(--ds-ease) both; }
+      & .ax-blur-in > p { animation: ax-blur-enter 520ms var(--ds-ease) 110ms both; }
+      & .ax-blur-in > .ds-row { animation: ax-blur-enter 520ms var(--ds-ease) 200ms both; }
+      & .ax-shine::before { animation: ax-shine-run 4.2s ease-in-out infinite; }
+      & .ax-marquee { mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent); }
+      & .ax-marquee-track { display: flex; flex-wrap: nowrap; max-width: none; animation: ax-marquee-run 16s linear infinite; }
+      @media (hover: hover) {
+        & .ax-lift {
+          transition: transform var(--ds-dur-base) var(--ds-ease), box-shadow var(--ds-dur-base) var(--ds-ease);
+          &:hover { transform: translateY(-3px); box-shadow: var(--ds-shadow-lg); }
+        }
+      }
+    }
+  }
+  :root[data-motion="reduced"] .ax-reveal { opacity: 1 !important; transform: none !important; }
+  @media (prefers-reduced-motion: reduce) { :root .ax-reveal { opacity: 1 !important; transform: none !important; } }
+}

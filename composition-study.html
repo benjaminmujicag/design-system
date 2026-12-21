@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventas por zona · Composición de ventas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<link rel="stylesheet" href="graficos/src/patterns.css">
+<style>
+@layer app {
+  .x-body {padding:var(--ds-space-4); min-width:0}
+  .x-chart {height:290px}
+  .x-tools {display:flex;align-items:center;gap:var(--ds-space-3);flex-wrap:wrap}
+  .x-tools p,.x-note {color:var(--ds-text-secondary);font-size:var(--ds-font-size-sm)}
+  .x-tools p {margin-right:auto}
+  .ds-panel-head{flex-wrap:wrap;gap:12px}
+
+}
+</style>
+</head>
+<body>
+<header class="ds-app-shell">
+  <div class="ds-masthead ds-shell-inner">
+    <div class="ds-masthead-top"><div>
+      <h1 class="ds-masthead-title">Composición de ventas<em>.</em></h1>
+      <div class="ds-masthead-meta"><strong>Dos ejemplos independientes</strong><span>2026 · Millones de pesos · Datos ficticios</span></div>
+    </div></div>
+  </div>
+</header>
+<main class="ds-page ds-shell-inner gx-composition">
+<section class="ds-panel">
+<div class="ds-panel-head"><h2>01 · Ventas por zona</h2>
+<div id="period" class="ds-segmented ds-segmented--rect" role="group" aria-label="Mes para ambos ejemplos"></div></div>
+<div class="x-body"><div class="x-ring"><div id="donut" role="img"></div><canvas class="x-center" id="amount" aria-hidden="true"></canvas></div></div>
+</section>
+<section class="ds-panel" id="portfolios">
+<div class="ds-panel-head"><h2>02 · Ventas y variación mensual</h2><span class="x-note">Ejemplo · Carteras de tiendas</span></div>
+<div class="x-body">
+<div class="x-tools">
+<button class="ds-btn ds-btn--sm ds-btn--rect" id="back">← Resumen</button>
+<strong id="summary" aria-live="polite"></strong>
+<button class="ds-btn ds-btn--sm ds-btn--rect" id="prev">← Anterior</button>
+<button class="ds-btn ds-btn--sm ds-btn--rect" id="next">Siguiente →</button></div>
+<p class="x-info" id="guide"></p>
+<div id="maps"></div><p class="x-info" id="detail"></p>
+</div></section>
+</main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script src="graficos/src/patterns.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let th=DSCharts.theme();
+
+const months=['Ene','Feb','Mar','Abr','May','Jun'];
+const names=['Centro','Norte','Sur','Costa','Andes'];
+const data=[[62,65,63,82,59,76],[58,54,60,63,68,72],[43,51,47,55,51,59],[78,75,80,76,83,77],[14,21,18,23,16,9]];
+
+let palette=th.color;
+const pct=v=>v.toFixed(1).replace('.',',')+'\u00a0%';
+const signed=v=>(v>0?'+':'')+pct(v);
+function snapshot(m){
+ const total=data.reduce((sum,row)=>sum+row[m],0);
+ const rows=data.map((row,i)=>({i,name:names[i],value:row[m],share:100*row[m]/total,delta:100*(row[m]/row[m-1]-1)})).sort((a,b)=>b.value-a.value);
+ return {total,rows};
+}
+const number=n=>n.toLocaleString('es-CL');
+const money=n=>'$'+number(n)+' mill.';
+const pad=i=>String(i).padStart(2,'0');
+function aggregate(name,children){
+ const value=children.reduce((s,c)=>s+c.value,0),prev=children.reduce((s,c)=>s+c.prev,0);
+ return {name,value,prev,delta:100*(value/prev-1),children};
+}
+function network(m){
+ let id=0;
+ const hops=Array.from({length:10},(_,i)=>{
+  const stores=Array.from({length:8+i%5},()=>{
+   const code=++id;
+   const sales=t=>Math.round((32+(code*37)%49)*(1+.11*Math.sin(code*4.2+t*1.9)+.055*Math.cos(i+t*2.1)));
+   const value=sales(m),prev=sales(m-1);
+   return {name:'Tienda '+pad(code),value,prev,delta:100*(value/prev-1)};
+  });
+  return aggregate('HOP '+pad(i+1),stores);
+ });
+ return aggregate('Red',hops);
+}
+function bySize(items){
+ return [...items].sort((a,b)=>b.value-a.value);
+}
+let month=5,selected=null;
+const chart=echarts.init(el('donut'),null,{renderer:'svg'});
+function drawRing(){
+ chart.resize();
+ const width=chart.getWidth(),{total,rows}=snapshot(month);
+ if(!width)return;
+ chart.setOption(ChartKit.donut({rows,width,amount:el('amount'),number,money,pct,prefix:'$',unit:'millones',measure:'Ventas'},th),true);
+ el('donut').setAttribute('aria-label',money(total)+'. '+rows.map(r=>r.name+' '+money(r.value)).join(', '));
+}
+// The demo supplies the hierarchy and navigation, independently of the layout.
+function drawMap(){
+ const root=network(month),groups=bySize(root.children);
+ const index=groups.findIndex(g=>g.name===selected);
+ const group=groups[index]??root;
+ const limit=Math.max(...groups.flatMap(g=>[Math.abs(g.delta),...g.children.map(r=>Math.abs(r.delta))]))||1;
+ const open=item=>{
+  selected=item?.name??null;
+  drawMap();
+  if(selected)el('back').focus();
+  else el('maps').querySelector('.x-tile').focus();
+ };
+ for(const id of ['back','prev','next'])el(id).style.display=index<0?'none':'';
+ el('back').onclick=()=>open(null);
+ el('prev').disabled=index<=0;
+ el('next').disabled=index>=groups.length-1;
+ el('prev').onclick=()=>open(groups[index-1]);
+ el('next').onclick=()=>open(groups[index+1]);
+ const count=group.children.length+(index<0?' HOPs':' tiendas');
+ el('summary').textContent=months[month]+' · '+group.name+' · '+count+' · '+money(group.value)+' · '+signed(group.delta);
+ el('guide').textContent='Área por ventas · Variación frente a '+months[month-1]+' · A mayor cambio, mayor intensidad.';
+ const hint=index<0?'Selecciona un HOP para ver sus tiendas.':'Pasa el cursor o usa Tab para consultar cada tienda.';
+ el('detail').textContent=hint;
+ const describe=item=>group.name+' · '+item.name+' · '+months[month]+' '+money(item.value)+' · '+months[month-1]+' '+money(item.prev)+' · '+signed(item.delta);
+ const content=item=>({title:item.name,rows:[{name:'Ventas',value:money(item.value)},{name:'Del total',value:pct(100*item.value/group.value)},{name:'Ventas '+months[month-1],value:money(item.prev)},{name:'Variación',value:signed(item.delta)}]});
+ const panel=document.createElement('div');panel.className='x-map';
+ el('maps').replaceChildren(panel);
+ ChartKit.treemap(panel,{items:group.children,limit,describe,content,open,signed,money},th);
+}
+function update(){
+ [...el('period').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===month)));
+ drawRing();drawMap();
+}
+for(let m=1;m<months.length;m++){
+ const b=document.createElement('button');b.textContent=months[m];b.onclick=()=>{month=m;update()};el('period').append(b);
+}
+new ResizeObserver(drawRing).observe(el('donut'));
+let lastWidth=0;
+new ResizeObserver(([entry])=>{if(lastWidth!==entry.contentRect.width){lastWidth=entry.contentRect.width;drawMap()}}).observe(el('maps'));
+DSCharts.watch(document.documentElement,next=>{th=next;palette=th.color;update()});
+document.fonts.ready.then(update);
+</script></html>

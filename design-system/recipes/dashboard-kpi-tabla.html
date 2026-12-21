@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard BI · Resumen Operacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../dist/ds.css">
+</head>
+<body>
+<header class="ds-app-shell">
+  <div class="ds-area-bar">
+    <div class="ds-shell-inner">
+      <div class="ds-area-signature">
+        <span class="ds-area-kicker">Business Intelligence</span>
+        <span class="ds-area-divider" aria-hidden="true"></span>
+        <span class="ds-area-sub">Operaciones</span>
+      </div>
+      <nav class="ds-tabs" aria-label="Navegación">
+        <a href="#resumen" aria-current="page">Resumen</a>
+        <a href="#detalle">Detalle por tienda</a>
+      </nav>
+      <div class="ds-area-actions">
+        <button class="ds-btn ds-btn--rect ds-btn--sm" type="button" popovertarget="kpiDef">Fórmula</button>
+      </div>
+    </div>
+  </div>
+  <div class="ds-masthead ds-shell-inner">
+    <div class="ds-masthead-top">
+      <div>
+        <h1 class="ds-masthead-title">Resumen Operacional<em>.</em></h1>
+        <div class="ds-masthead-meta">
+          <span class="ds-status-dot" aria-hidden="true"></span><strong>Corte cerrado · oct 2026</strong>
+          <span aria-hidden="true">|</span><span>2 tiendas</span>
+          <span aria-hidden="true">|</span><span>Cifras de ejemplo</span>
+        </div>
+      </div>
+      <div class="ds-segmented ds-segmented--rect" role="group" aria-label="Empresa">
+        <button type="button" aria-pressed="true">Empresa A</button>
+        <button type="button" aria-pressed="false">Empresa B</button>
+      </div>
+    </div>
+    <form class="ds-filter-bar" aria-label="Filtros globales">
+      <details class="ds-combo ds-combo--pop ds-combo--chip">
+        <summary><span class="ds-chip-key">Año</span><strong>2026</strong></summary>
+        <div class="ds-combo-panel">
+          <div class="ds-options"><div data-ds-option><label><input type="radio" name="year" checked> 2026</label></div><div data-ds-option><label><input type="radio" name="year"> 2025</label></div></div>
+        </div>
+      </details>
+      <details class="ds-combo ds-combo--pop ds-combo--chip">
+        <summary><span class="ds-chip-key">Corte</span><strong>Oct 2026</strong></summary>
+        <div class="ds-combo-panel">
+          <div class="ds-options"><div data-ds-option><label><input type="radio" name="cut" checked> Oct 2026</label></div><div data-ds-option><label><input type="radio" name="cut"> Sep 2026</label></div></div>
+        </div>
+      </details>
+      <details class="ds-combo ds-combo--pop ds-combo--chip">
+        <summary><span class="ds-chip-key">Tienda</span><strong>Ambas (2)</strong></summary>
+        <div class="ds-combo-panel">
+          <input type="search" aria-label="Buscar tienda" placeholder="Buscar tienda...">
+          <div class="ds-options">
+            <div data-ds-option><label><input type="checkbox" checked> Norte 01</label><button type="button" data-ds-only>Solo este</button></div>
+            <div data-ds-option><label><input type="checkbox" checked> Sur 09</label><button type="button" data-ds-only>Solo este</button></div>
+          </div>
+          <p class="ds-empty" hidden>Sin coincidencias</p>
+        </div>
+      </details>
+      <button class="ds-btn ds-btn--ghost ds-btn--sm ds-btn--rect ds-btn--reset" type="reset" disabled>Restablecer</button>
+    </form>
+  </div>
+</header>
+<main id="resumen" class="ds-page ds-shell-inner">
+  <div id="kpiDef" popover class="ds-popover">
+    <strong>Desvío Venta vs POA</strong>
+    <span>(Venta real − Plan operativo) / Plan operativo.</span>
+    <div class="ds-popover-head">Corte activo</div>
+    <span>$ 1.248 M / $ 1.198 M = <strong>+4,2%</strong></span>
+  </div>
+
+  <div class="ds-kpi-strip" aria-label="Indicadores principales">
+    <article class="ds-kpi-item">
+      <div class="ds-kpi-heading"><span class="ds-kpi-label">Venta neta</span></div>
+      <strong class="ds-kpi-value">$ 1.248 M</strong>
+      <span class="ds-kpi-note">+4,2% vs POA · meta $ 1.198 M</span>
+    </article>
+    <article class="ds-kpi-item is-warn">
+      <div class="ds-kpi-heading"><span class="ds-kpi-label">Tiendas bajo POA</span><span class="ds-kpi-status">⚠ Atención</span></div>
+      <strong class="ds-kpi-value">1 de 2</strong>
+      <span class="ds-kpi-note">Meta 0 tiendas</span>
+    </article>
+    <article class="ds-kpi-item">
+      <div class="ds-kpi-heading"><span class="ds-kpi-label">Rotación mensual</span></div>
+      <strong class="ds-kpi-value">3,6%</strong>
+      <span class="ds-kpi-note">−0,5 pp vs AA · meta &lt; 4,0%</span>
+    </article>
+    <article class="ds-kpi-item">
+      <div class="ds-kpi-heading"><span class="ds-kpi-label">Clima ENET</span></div>
+      <strong class="ds-kpi-value">74</strong>
+      <span class="ds-kpi-note">En meta (≥ 70)</span>
+    </article>
+  </div>
+
+  <section id="detalle" class="ds-panel">
+    <div class="ds-panel-head">
+      <div class="ds-row"><h2>Detalle por tienda</h2><span class="ds-muted">Corte cerrado · cifras de ejemplo</span></div>
+      <div class="ds-row"><span class="ds-badge ds-badge--warning">⚠ Atención</span><span class="ds-badge ds-badge--danger">✕ Crítico</span></div>
+    </div>
+    <div class="ds-table-wrap ds-table-wrap--scroll" tabindex="0" role="region" aria-label="Ventas y rotación por tienda">
+      <table class="ds-table ds-table--compact ds-table--sticky-col ds-table--exceptions">
+        <thead>
+          <tr><th>Tienda</th><th class="ds-num">Venta ($M)</th><th class="ds-num">vs POA</th><th class="ds-num">% Rotación</th><th class="ds-num">ENET</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Norte 01</th>
+            <td class="ds-num">690</td>
+            <td class="ds-num">+5,1%</td>
+            <td class="ds-num">3,1%</td>
+            <td class="ds-num">78</td>
+          </tr>
+          <tr>
+            <th>Sur 09</th>
+            <td class="ds-num">558</td>
+            <td class="ds-num ds-cell--warning">⚠ -1,4%</td>
+            <td class="ds-num ds-cell--warning">⚠ 4,3%</td>
+            <td class="ds-num">71</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th>Total</th>
+            <td class="ds-num">1.248</td>
+            <td class="ds-num">+4,2%</td>
+            <td class="ds-num">3,6%</td>
+            <td class="ds-num">74</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+</main>
+<!-- Data-state templates for the host application. -->
+<template id="loading"><div class="ds-panel" aria-busy="true"><span class="ds-skeleton" style="height:3rem"></span></div></template>
+<template id="empty"><div class="ds-panel"><div class="ds-empty">Sin resultados para los filtros seleccionados.</div></div></template>
+<template id="error"><div class="ds-panel"><div class="ds-error" role="alert">✕ No se pudo cargar el detalle. Reintenta.</div></div></template>
+<script src="../dist/ds.min.js"></script>
+<script>
+DS.mount(document);
+const filters = document.querySelector('.ds-filter-bar');
+function syncFilters() {
+  for (const combo of filters.querySelectorAll('.ds-combo--chip')) {
+    const selected = [...combo.querySelectorAll('input:checked')];
+    const names = selected.map(input => input.closest('label').textContent.trim());
+    const isStore = combo.querySelector('input[type=checkbox]');
+    combo.querySelector('summary strong').textContent = isStore && names.length === 2 ? 'Ambas (2)' : names.join(', ') || 'Ninguna';
+    combo.classList.toggle('is-filtered', [...combo.querySelectorAll('.ds-options input')].some(input => input.checked !== input.defaultChecked));
+  }
+  filters.querySelector('[type=reset]').disabled = !filters.querySelector('.is-filtered');
+}
+filters.addEventListener('change', syncFilters);
+filters.addEventListener('reset', () => setTimeout(syncFilters));
+</script>
+</body>
+</html>

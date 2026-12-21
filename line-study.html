@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio de líneas · Ventas mensuales</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<link href="graficos/src/charts.css" rel="stylesheet">
+<style>
+@layer app {
+  .ds-grid-2 > * { min-width: 0; }
+  .x-chart { height: 300px; }
+  .x-body { padding:var(--ds-space-4) var(--ds-space-5); display:grid; gap:var(--ds-space-3) }
+  .x-actions { display:flex; gap:var(--ds-space-2); align-items:center }
+  #focusName {color:var(--ds-text-secondary); font-size:var(--ds-font-size-sm)}
+  .x-meta { display:flex; justify-content:space-between; gap:var(--ds-space-3); font-size:var(--ds-font-size-sm); color:var(--ds-text-secondary) }
+  .x-chart:focus-visible { outline:2px solid var(--ds-accent) }
+}
+</style>
+</head>
+<body>
+<header class="ds-app-shell">
+  <div class="ds-masthead ds-shell-inner">
+    <div class="ds-masthead-top"><div>
+      <h1 class="ds-masthead-title">Ventas mensuales<em>.</em></h1>
+      <div class="ds-masthead-meta"><strong>Estudio de líneas</strong><span>Millones de pesos · 2026 · Datos ficticios</span></div>
+    </div></div>
+  </div>
+</header>
+<main class="ds-page ds-shell-inner">
+<section class="ds-panel">
+<div class="ds-panel-head"><h2>01 · Ventas de Centro</h2><div class="x-actions"><button type="button" class="ds-btn ds-btn--sm ds-btn--rect" id="figures" aria-pressed="true">Valores</button></div></div>
+<div class="x-body"><div class="x-meta"><span>$ millones</span><span id="one-note" aria-live="polite"></span></div><div class="x-chart" id="one" role="img"></div><div id="one-table" hidden></div></div></section>
+<section class="ds-panel">
+<div class="ds-panel-head"><h2>02A · Centro frente al año anterior</h2><button type="button" class="ds-btn ds-btn--sm ds-btn--rect" id="annual" aria-pressed="false">Valores</button></div>
+<div class="x-body"><div class="x-meta"><span>$ millones</span><span id="two-note" aria-live="polite"></span></div><div class="x-chart" id="two" role="img"></div><div id="two-table" hidden></div></div></section>
+<section class="ds-panel">
+<div class="ds-panel-head"><h2>02B · Centro frente a Norte</h2><button type="button" class="ds-btn ds-btn--sm ds-btn--rect" id="regional" aria-pressed="false">Valores</button></div>
+<div class="x-body"><div class="x-meta"><span>$ millones</span><span id="peer-note" aria-live="polite"></span></div><div class="x-chart" id="peer" role="img"></div><div id="peer-table" hidden></div></div></section>
+<section class="ds-panel">
+<div class="ds-panel-head"><h2>03 · Ventas por zona</h2><div class="x-actions"><span id="focusName" aria-live="polite"></span><button type="button" class="ds-btn ds-btn--sm ds-btn--rect" id="detail" aria-pressed="false">Valores</button></div></div>
+<div class="x-body"><div class="x-meta"><span>$ millones</span><span id="many-note" aria-live="polite"></span></div><div class="x-chart" id="many" tabindex="0" role="group" aria-description="Pulsa una línea o usa las flechas para destacarla. Escape muestra todas."></div><div id="many-table" hidden></div></div></section>
+</main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let th=DSCharts.theme();
+const months='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ');
+const names=['Centro','Norte','Sur','Costa','Andes'];
+const values=[
+ [62,65,63,82,59,63,64,68,88,72,73,76],
+ [58,54,60,63,68,72,69,66,62,60,65,67],
+ [43,51,47,55,51,59,52,56,52,55,51,54],
+ [78,75,80,76,83,77,82,80,77,85,84,87],
+ [50,44,45,43,53,48,46,49,44,46,48,43]
+];
+const previous=[56,59,66,71,65,57,60,62,74,76,66,65];
+let palette=th.color;
+const textColor=color=>DSCharts.textColor(color,th);
+function zoneTooltip(rows){
+ const month=rows[0]?.dataIndex;
+ if(month==null)return '';
+ return DSCharts.tip({title:months[month]+' · $ millones',rows:names.map((name,i)=>({name,value:values[i][month],color:palette[i],active:state.zone===i}))});
+}
+const seriesTip={trigger:'axis',title:rows=>rows[0].name+' · $ millones'};
+const charts={};
+for(const id of ['one','two','peer','many']){
+ const chart=charts[id]=echarts.init(el(id),null,{renderer:'svg'});
+}
+const modeNotes={all:'Todas las cifras',turns:'Picos, inicio y final',table:'Cifras en la tabla'};
+const none=rows=>({mode:'off',spots:rows.map(()=>new Map())});
+// Decide which figures fit, using the pixels of the chart as drawn.
+function choose(id,on,rows,stacked=false){
+ const chart=charts[id];
+ const points=rows.map(row=>row.map((v,i)=>chart.convertToPixel({gridIndex:0},[i,v])));
+ return on?ChartKit.valueLabels({rows,points,stacked,bounds:{top:0,bottom:300-36}},th):none(rows);
+}
+function report(id,mode,names,rows){
+ const slot=el(id+'-table');
+ el(id+'-note').textContent=modeNotes[mode]||'';
+ slot.hidden=mode!=='table';
+ slot.innerHTML=mode==='table'?ChartKit.valuesTable({corner:['Zona','Mes'],rows:names,columns:months,cells:rows},el(id).clientWidth):'';
+}
+const state={figures:true,detail:false,annual:false,regional:false,zone:-1};
+function draw(id,option){
+ el(id).setAttribute('aria-label',option.series.map(s=>s.name+' de enero a diciembre en millones de pesos '+s.data.map(d=>d?.value??d).join(', ')).join('. '));
+ charts[id].setOption({...option,animation:false},true);
+}
+function single(){
+ const render=figures=>draw('one',ChartKit.trend({name:'Centro',labels:months,data:values[0],
+  width:charts.one.getWidth(),height:charts.one.getHeight(),figures,axis:{min:30,max:100,interval:10},tooltip:seriesTip},th));
+ render(new Map());
+ const {mode,spots}=choose('one',state.figures,[values[0]]);
+ render(spots[0]);
+ report('one',mode,['Centro'],[values[0]]);
+}
+function compare(mode,chosen){
+ const first=values[0],other=mode?values[1]:previous;
+ const show=mode?state.regional:state.annual;
+ const data=[first,other],names=mode?['Centro','Norte']:['2026','2025'];
+ const id=mode?'peer':'two';
+ el(id).setAttribute('aria-label',names.map((name,i)=>name+' de enero a diciembre en millones de pesos '+data[i].join(', ')).join('. '));
+ const option=ChartKit.compareTrends({labels:months,width:charts[id].getWidth(),peer:mode,tooltip:seriesTip,
+  current:{name:names[0],data:first},previous:{name:names[1],data:other},spots:chosen?.spots},th);
+ charts[id].setOption({...option,animation:false},true);
+ if(chosen)report(id,chosen.mode,names,data);
+ else compare(mode,choose(id,show,data));
+}
+function groups(chosen){
+ const shown=state.zone<0?values:[values[state.zone]];
+ const option=ChartKit.multiTrend({labels:months,names,values,width:charts.many.getWidth(),height:charts.many.getHeight(),
+   zone:state.zone,chosen,interactive:true,axis:{min:30,max:100,interval:10},tooltip:{formatter:zoneTooltip}},th);
+ el('focusName').textContent=state.zone<0?'Pulsa una línea':names[state.zone];
+ draw('many',option);
+ if(chosen)report('many',chosen.mode,state.zone<0?names:[names[state.zone]],shown);
+ else groups(choose('many',state.detail,shown,state.zone<0));
+}
+charts.many.on('click',event=>{
+ if(event.componentType!=='series')return;
+ state.zone=state.zone===event.seriesIndex?-1:event.seriesIndex;
+ groups();
+});
+el('many').onkeydown=e=>{
+ if(e.key==='Escape')state.zone=-1;
+ else if(['ArrowRight','ArrowDown'].includes(e.key))state.zone=(state.zone+1)%names.length;
+ else if(['ArrowLeft','ArrowUp'].includes(e.key))state.zone=state.zone<0?names.length-1:(state.zone+names.length-1)%names.length;
+ else return;
+ e.preventDefault();
+ groups();
+};
+const actions={
+ figures:[single,'los valores mensuales'],
+ annual:[()=>compare(false),'los valores de ambos años'],
+ regional:[()=>compare(true),'los valores de ambas zonas'],
+ detail:[()=>groups(),'los valores de las líneas visibles']
+};
+for(const [id,[render,label]] of Object.entries(actions)){
+ const button=el(id);
+ const sync=()=>{
+  button.setAttribute('aria-pressed',String(state[id]));
+  button.title=(state[id]?'Ocultar ':'Mostrar ')+label;
+ };
+ button.onclick=()=>{state[id]=!state[id];sync();render()};
+ sync();
+}
+const renders={one:single,two:()=>compare(false),peer:()=>compare(true),many:()=>groups()};
+for(const [id,render] of Object.entries(renders))
+ new ResizeObserver(()=>{charts[id].resize();render()}).observe(el(id));
+const renderAll=()=>Object.values(renders).forEach(render=>render());
+DSCharts.watch(document.documentElement,next=>{th=next;palette=th.color;renderAll()});
+document.fonts.ready.then(renderAll);
+</script></html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DS · Smoke Test Vue / Lifecycle</title>
+  <link rel="stylesheet" href="../dist/ds.css" data-ds />
+  <style>
+    @layer app {
+      main { max-width: 960px; margin: 0 auto; padding: var(--ds-space-5) clamp(1rem, 4vw, 2rem); display: grid; gap: var(--ds-space-4); }
+      .ds-card { display: grid; gap: var(--ds-space-3); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="ds-topbar">
+      <strong>Smoke Test · Ciclo Vue (mount / destroy)</strong>
+      <div class="ds-row">
+        <button id="toggleMount" class="ds-btn" type="button">Desmontar</button>
+        <button id="toggleTheme" class="ds-btn ds-btn--primary" type="button">Tema oscuro</button>
+      </div>
+    </header>
+    <div id="vueApp" class="ds-card">
+      <div class="ds-row">
+        <span id="mountBadge" class="ds-badge ds-badge--success">✓ Montado</span>
+        <button class="ds-btn" type="button" data-ds-open="vueDlg">Abrir modal</button>
+        <button id="vueToast" class="ds-btn ds-btn--ghost" type="button">Toast</button>
+      </div>
+      <div class="ds-kpi">
+        <span class="ds-muted">Paleta DSCharts</span>
+        <strong class="ds-kpi-value" id="chartColor">--</strong>
+      </div>
+      <dialog id="vueDlg" class="ds-dialog" aria-labelledby="vDlgT">
+        <h2 id="vDlgT">Modal en contenedor montado</h2>
+        <p class="ds-muted">Verifica DS.mount(root) + destroy() sin fugas de listeners.</p>
+        <button class="ds-btn ds-btn--primary" type="button" data-ds-close>Cerrar</button>
+      </dialog>
+    </div>
+  </main>
+  <script src="../dist/tokens.js" data-ds></script>
+  <script src="../dist/ds.js" data-ds></script>
+  <script src="../dist/ds-charts.js" data-ds></script>
+  <script>
+    const app = document.getElementById('vueApp');
+    const badge = document.getElementById('mountBadge');
+    const colorOut = document.getElementById('chartColor');
+    let handle = DS.mount(app);
+    let unwatch = DSCharts.watch(app, cfg => { colorOut.textContent = cfg.color[0]; });
+
+    document.getElementById('toggleMount').addEventListener('click', e => {
+      if (handle) {
+        handle.destroy();
+        handle = null;
+        if (unwatch) { unwatch(); unwatch = null; }
+        badge.className = 'ds-badge ds-badge--off';
+        badge.textContent = '○ Desmontado';
+        e.target.textContent = 'Montar';
+      } else {
+        handle = DS.mount(app);
+        unwatch = DSCharts.watch(app, cfg => { colorOut.textContent = cfg.color[0]; });
+        badge.className = 'ds-badge ds-badge--success';
+        badge.textContent = '✓ Montado';
+        e.target.textContent = 'Desmontar';
+      }
+    });
+
+    document.getElementById('toggleTheme').addEventListener('click', () => {
+      const root = document.documentElement;
+      const dark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    });
+
+    document.getElementById('vueToast').addEventListener('click', () => DS.toast('Smoke Vue OK'));
+  </script>
+</body>
+</html>

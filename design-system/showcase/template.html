@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-motion="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design System · Muestra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../dist/ds.css" data-ds>
+  <link rel="stylesheet" href="../dist/ds-fx.css" data-ds>
+  <style>
+    @layer app {
+      .x-brand { width: 9rem; }
+      section[id], .x-comp { scroll-margin-top: var(--ds-space-4); }
+      .x-comps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-4); align-items: start; grid-auto-flow: dense; }
+      .x-comp > .ds-panel-head code { font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); }
+      .x-wide { grid-column: 1 / -1; }
+      .x-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-3); padding: var(--ds-space-4); }
+      .x-body > h4 { margin-top: var(--ds-space-2); font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); }
+      .x-demo { padding: var(--ds-space-4); background: var(--ds-bg); border-radius: var(--ds-radius-sm); }
+      header[data-ds-nav] .ds-tabs { overflow-x: auto; }
+      header[data-ds-nav] .ds-tabs a { flex: none; white-space: nowrap; padding-inline: var(--ds-space-2); }
+      .x-demo .ds-topbar { position: static; }
+      .x-demo:has(> .ds-topbar, > .ds-app-shell) { padding: 0 0 var(--ds-space-6, 2rem); border: 1px solid var(--ds-stroke); overflow: hidden; }
+      .ds-accordion.x-comp { grid-column: 1 / -1; }
+      .ds-accordion.x-comp > summary code { margin-inline-start: auto; font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); }
+      .x-demo .ds-page { padding: 0; }
+      .x-comp dl { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--ds-space-1) var(--ds-space-3); margin: 0; font-size: var(--ds-font-size-sm); }
+      .x-comp dt { font-weight: 600; color: var(--ds-text-secondary); }
+      .x-comp dd { margin: 0; }
+      .x-more > summary { width: fit-content; }
+      .x-more > :not(summary) { margin-top: var(--ds-space-3); }
+      .x-comp pre { max-height: 20rem; overflow: auto; padding: var(--ds-space-3); border: 1px solid var(--ds-stroke); border-radius: var(--ds-radius-sm); font-size: var(--ds-font-size-xs); white-space: pre-wrap; overflow-wrap: anywhere; }
+      .ds-card { display: grid; gap: var(--ds-space-3); align-content: start; }
+      .x-identity-sample { min-height: 60px; border-radius: var(--ds-radius-sm); padding: var(--ds-space-3); display: flex; align-items: end; }
+      .x-identity-primary { background: var(--ds-primary); color: var(--ds-on-navy); }
+      .x-identity-accent { background: var(--ds-accent); color: var(--ds-on-accent); }
+      .x-identity-red { border: 1px solid var(--ds-stroke); background: var(--ds-elevated); color: var(--ds-heading); font: 700 24px var(--ds-font-head); }
+      .x-identity-red em { color: var(--ds-red); font-style: normal; }
+      .x-type-list { display: grid; padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-4); }
+      .x-type { display: grid; grid-template-columns: 2rem 8rem minmax(0, 1fr); gap: var(--ds-space-3); align-items: baseline; padding-block: var(--ds-space-2); border-bottom: 1px solid var(--ds-stroke-tertiary); }
+      .x-type > span:nth-child(2) { font-family: var(--ds-font-head); font-weight: 600; color: var(--ds-heading); line-height: 1.1; white-space: nowrap; }
+      .x-type:last-child { border-bottom: 0; }
+      .x-swatch { gap: .375rem; background: var(--ds-elevated); border: 1px solid var(--ds-stroke); color: var(--ds-text); }
+      .x-swatch-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+      @media (width < 60rem) { .x-comps { grid-template-columns: minmax(0, 1fr); } }
+      @media (width < 40rem) { .x-comp dl { grid-template-columns: minmax(0, 1fr); } .x-comp dd { margin-bottom: var(--ds-space-2); } }
+    }
+  </style>
+</head>
+<body>
+  <header class="ds-app-shell" data-ds-nav="sticky">
+    <div class="ds-area-bar"><div class="ds-shell-inner">
+      <div class="ds-area-signature"><span class="ds-area-kicker">Componentes</span></div>
+      <nav class="ds-tabs" aria-label="Secciones"><a href="#sec-colors">Colores</a><a href="#sec-type">Letra</a><a href="#sec-motion">Movimiento</a><!-- ds:nav --></nav>
+    </div></div>
+  </header>
+  <div class="ds-app-shell">
+    <div class="ds-masthead ds-shell-inner">
+      <div class="ds-masthead-top">
+        <div>
+          <h1 class="ds-masthead-title">Design System<em>.</em></h1>
+          <div class="ds-masthead-meta"><strong>v1.5.0</strong><span aria-hidden="true">|</span><span><!-- ds:count --> componentes</span></div>
+        </div>
+        <div class="ds-row">
+          <select id="brandSelect" class="ds-input x-brand" aria-label="Marca">
+            <option value="">Base</option>
+            <option value="pronto">Filial A</option>
+            <option value="sbarro">Filial B</option>
+            <option value="streat">Filial C</option>
+            <option value="jv">Filial D</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="ds-page ds-shell-inner">
+    <div class="ds-alert" role="note"><strong>Es una caja de herramientas, no una lista por cumplir.</strong><span>Cada app usa solo las piezas que necesita. Los textos y cifras son de ejemplo. Los componentes salen del mismo archivo que lee la IA. <a href="../recipes/dashboard-kpi-tabla.html">Ver un dashboard armado</a></span></div>
+
+    <section id="sec-colors" class="ds-col" aria-labelledby="colorTitle">
+      <h2 id="colorTitle" class="ds-section-title">Identidad y colores</h2>
+      <div class="ds-grid">
+        <article class="ds-card"><div class="x-identity-sample x-identity-primary"><strong id="primaryValue"></strong></div><h3>Principal</h3><p class="ds-muted">Acciones primarias, títulos y serie protagonista. La marca base sigue a este rol.</p></article>
+        <article class="ds-card"><div class="x-identity-sample x-identity-accent"><strong id="accentValue"></strong></div><h3>Acento</h3><p class="ds-muted">Foco, indicadores activos y acentos de datos.</p><label class="ds-row"><input class="ds-switch" type="checkbox" checked> Control activo</label></article>
+        <article class="ds-card"><div class="x-identity-sample x-identity-red">Design System<em>.</em></div><h3>Rojo editorial <small id="redValue" class="ds-muted"></small></h3><p class="ds-muted">Sello de identidad. El semáforo crítico mantiene un rol independiente.</p></article>
+      </div>
+      <div class="ds-panel"><div class="ds-panel-head"><h3>Paletas de datos</h3></div><div class="ds-col" style="padding:var(--ds-space-3)"><div class="ds-row" id="identityCategories" role="group" aria-label="Ocho categorías"></div><div class="ds-row"><span class="ds-badge ds-badge--success">✓ En meta</span><span class="ds-badge ds-badge--warning">⚠ Atención</span><span class="ds-badge ds-badge--danger">✕ Crítico</span></div></div></div>
+    </section>
+
+    <section id="sec-type" class="ds-col" aria-labelledby="typeTitle">
+      <h2 id="typeTitle" class="ds-section-title">Escala de letra</h2>
+      <div class="ds-panel"><div class="ds-panel-head"><h3>Ocho tamaños, ninguno bajo 12 px</h3><span class="ds-muted">--ds-font-size-*</span></div>
+        <div class="x-type-list">
+            <div class="x-type"><code>xs</code><span style="font-size:var(--ds-font-size-xs)">12 px</span><span class="ds-muted">Etiquetas, notas, encabezados de tabla</span></div>
+            <div class="x-type"><code>sm</code><span style="font-size:var(--ds-font-size-sm)">13 px</span><span class="ds-muted">Botones, campos y tablas compactas</span></div>
+            <div class="x-type"><code>md</code><span style="font-size:var(--ds-font-size-md)">14 px</span><span class="ds-muted">Texto base</span></div>
+            <div class="x-type"><code>lg</code><span style="font-size:var(--ds-font-size-lg)">16 px</span><span class="ds-muted">Título de panel o tarjeta</span></div>
+            <div class="x-type"><code>xl</code><span style="font-size:var(--ds-font-size-xl)">20 px</span><span class="ds-muted">Título de modal</span></div>
+            <div class="x-type"><code>2xl</code><span style="font-size:var(--ds-font-size-2xl)">26 px</span><span class="ds-muted">Título de sección y cifra KPI</span></div>
+            <div class="x-type"><code>3xl</code><span style="font-size:var(--ds-font-size-3xl)">34 px</span><span class="ds-muted">Título de página</span></div>
+            <div class="x-type"><code>4xl</code><span style="font-size:var(--ds-font-size-4xl)">48 px</span><span class="ds-muted">Máximo en portadas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-motion" class="ds-col" aria-labelledby="motionTitle">
+      <h2 id="motionTitle" class="ds-section-title">Ritmo del movimiento</h2>
+      <div class="ds-grid-2">
+        <article class="ds-card">
+          <h3>Equilibrado (por defecto)</h3>
+          <p class="ds-muted">Para pantallas donde se trabaja: filtrar, comparar, editar.</p>
+          <div class="ds-kpi-strip ds-fx-enter" data-replay><article class="ds-kpi-item"><div class="ds-kpi-heading"><span class="ds-kpi-label">Indicador A</span></div><strong class="ds-kpi-value">106%</strong></article></div>
+          <div class="ds-row">
+            <button class="ds-btn ds-btn--sm" type="button" data-replay-btn>Repetir entrada</button>
+            <button class="ds-btn ds-btn--sm" type="button" data-ds-open="motion-balanced">Abrir ventana</button>
+            <label class="ds-row"><input class="ds-switch" type="checkbox" role="switch" /> Interruptor</label>
+          </div>
+          <dialog id="motion-balanced" class="ds-dialog" aria-labelledby="motion-balanced-t"><h2 id="motion-balanced-t">Equilibrado (por defecto)</h2><p class="ds-muted">Misma ventana, distinto ritmo.</p><button class="ds-btn ds-btn--primary" type="button" data-ds-close>Cerrar</button></dialog>
+        </article>
+        <article class="ds-card" data-motion="expressive">
+          <h3>Expresivo</h3>
+          <p class="ds-muted">Para pantallas que se exploran: el inicio o el catálogo de un portal.</p>
+          <div class="ds-kpi-strip ds-fx-enter" data-replay><article class="ds-kpi-item"><div class="ds-kpi-heading"><span class="ds-kpi-label">Indicador A</span></div><strong class="ds-kpi-value">106%</strong></article></div>
+          <div class="ds-row">
+            <button class="ds-btn ds-btn--sm" type="button" data-replay-btn>Repetir entrada</button>
+            <button class="ds-btn ds-btn--sm" type="button" data-ds-open="motion-expressive">Abrir ventana</button>
+            <label class="ds-row"><input class="ds-switch" type="checkbox" role="switch" /> Interruptor</label>
+          </div>
+          <dialog id="motion-expressive" class="ds-dialog" aria-labelledby="motion-expressive-t"><h2 id="motion-expressive-t">Expresivo</h2><p class="ds-muted">Misma ventana, distinto ritmo.</p><button class="ds-btn ds-btn--primary" type="button" data-ds-close>Cerrar</button></dialog>
+        </article>
+      </div>
+      <p class="ds-muted">Una tarjeta puede rebotar al entrar; las barras de un gráfico, nunca. Si el equipo pide menos movimiento, no se anima nada.</p>
+    </section>
+
+<!-- ds:components -->
+  </main>
+
+  <script src="../dist/tokens.js" data-ds></script>
+  <script src="../dist/ds-nav.js" data-ds></script>
+  <script src="../dist/ds.min.js" data-ds></script>
+  <script src="../dist/ds-charts.js" data-ds></script>
+  <script>
+    const root = document.documentElement;
+    DS.mount(document);
+    DSNav.mount(document.querySelector('header[data-ds-nav]'));
+    const params = new URLSearchParams(location.search);
+    if (params.get('theme') === 'dark') root.setAttribute('data-theme', 'dark');
+    if (params.get('motion') === 'reduced') root.setAttribute('data-motion', 'reduced');
+    if (params.get('brand')) root.setAttribute('data-brand', params.get('brand'));
+    document.getElementById('brandSelect').addEventListener('change', e => {
+      if (e.target.value) root.setAttribute('data-brand', e.target.value);
+      else root.removeAttribute('data-brand');
+    });
+    // Example links go nowhere.
+    document.querySelectorAll('.x-demo').forEach(demo => demo.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }));
+
+    const exportDemo = document.querySelector('#c-button .ds-btn-label').parentElement;
+    function disableTemporarily(button) {
+      const hadFocus = document.activeElement === button;
+      button.disabled = true;
+      return () => {
+        button.disabled = false;
+        if (hadFocus && document.activeElement === document.body && document.hasFocus()) button.focus();
+      };
+    }
+    exportDemo.disabled = false;
+    exportDemo.ariaBusy = 'false';
+    exportDemo.addEventListener('click', () => {
+      const restore = disableTemporarily(exportDemo);
+      exportDemo.ariaBusy = 'true';
+      setTimeout(() => {
+        exportDemo.ariaBusy = 'false';
+        restore();
+      }, 1200);
+    });
+    const copyDemo = document.querySelector('#c-button .ds-btn-ic').parentElement;
+    let resetCheck;
+    copyDemo.addEventListener('click', async () => {
+      clearTimeout(resetCheck);
+      copyDemo.classList.remove('is-done');
+      const restore = disableTemporarily(copyDemo);
+      try {
+        await navigator.clipboard.writeText(location.href.split('#')[0] + '#c-button');
+        copyDemo.classList.add('is-done');
+        DS.toast('Enlace copiado');
+        resetCheck = setTimeout(() => copyDemo.classList.remove('is-done'), 1600);
+      } catch {
+        DS.toast('No se pudo copiar el enlace');
+      } finally {
+        restore();
+      }
+    });
+/* ds:js */
+
+    document.querySelectorAll('[data-replay-btn]').forEach(btn => btn.addEventListener('click', () => {
+      const item = btn.closest('.ds-card').querySelector('[data-replay]');
+      item.classList.remove('ds-fx-enter');
+      void item.offsetWidth;
+      item.classList.add('ds-fx-enter');
+    }));
+    DSCharts.watch(root, cfg => {
+      document.getElementById('primaryValue').textContent = cfg.primary;
+      document.getElementById('accentValue').textContent = cfg.tones.accent;
+      document.getElementById('redValue').textContent = getComputedStyle(root).getPropertyValue('--ds-red').trim();
+      const makeSwatch = c => {
+        const chip = document.createElement('span');
+        const dot = document.createElement('i');
+        chip.className = 'ds-badge x-swatch';
+        dot.className = 'x-swatch-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        dot.style.background = c;
+        chip.append(dot, c);
+        return chip;
+      };
+      document.getElementById('identityCategories').replaceChildren(...cfg.color.map(makeSwatch));
+    });
+    document.body.dataset.qaOverflow = String(root.scrollWidth > window.innerWidth);
+    document.body.dataset.qaMetrics = `${window.innerWidth}x${window.innerHeight} scroll=${root.scrollWidth}`;
+  </script>
+</body>
+</html>

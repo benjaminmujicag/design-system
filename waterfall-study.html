@@ -1,0 +1,38 @@
+<!doctype html><html lang="es" data-theme="light" data-brand="base">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventas anuales · Cascada</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/dist/ds.css" data-ds>
+<link rel="stylesheet" href="graficos/src/charts.css">
+<link rel="stylesheet" href="graficos/src/patterns.css">
+<style>@layer app{
+.tools,.ds-panel-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.tools,.ds-panel-head span,output{font-size:var(--ds-font-size-sm);color:var(--ds-text-secondary)}
+}</style>
+<header class="ds-app-shell"><div class="ds-masthead ds-shell-inner"><div class="ds-masthead-top"><div>
+<h1 class="ds-masthead-title">Ventas anuales<em>.</em></h1>
+<div class="ds-masthead-meta"><strong>2025 frente a 2024</strong><span>Millones de pesos · Datos ficticios</span></div>
+</div></div></div></header>
+<main class="ds-page ds-shell-inner gx-waterfall">
+<div class="tools"><span>Cada trimestre muestra la diferencia de ventas frente al mismo trimestre de 2024.</span>
+<div class="ds-segmented ds-segmented--rect" role="group" aria-label="Escenario de prueba"><button aria-pressed="true">Ejemplo base</button><button aria-pressed="false">Cambios pequeños</button></div></div>
+<section class="ds-panel"><div class="ds-panel-head"><h2>01 · Aportes en azul</h2><span>Totales en navy · Variaciones en azul</span></div><figure><svg role="group" aria-label="Cascada en azul"></svg><div class="x-table" hidden></div><output></output></figure></section>
+<section class="ds-panel"><div class="ds-panel-head"><h2>02 · Aportes por signo</h2><span>Verde para aumentos · Rojo para caídas</span></div><figure><svg role="group" aria-label="Cascada por signo"></svg><div class="x-table" hidden></div><output></output></figure></section>
+</main>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script src="graficos/src/patterns.js"></script>
+<script>
+const previous=[62,74,69,95],cases=[[96,53,117,81],[64,73,96,90]];
+const charts=[...document.querySelectorAll('svg')],buttons=[...document.querySelectorAll('button')];
+let scenario=0;
+const tips=charts.map(svg=>DSCharts.floatingTip(svg.parentElement));
+function draw(){
+ ChartKit.waterfall({charts,tips,previous,current:cases[scenario],labels:['Q1','Q2','Q3','Q4'],years:['2024','2025']});
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>{scenario=i;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));draw()});
+DSCharts.watch(document.documentElement,draw);
+document.fonts.ready.then(draw);
+new ResizeObserver(draw).observe(charts[0]);
+</script></html>

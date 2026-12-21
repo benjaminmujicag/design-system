@@ -1,0 +1,130 @@
+@layer dataviz {
+  .ds-kpi, .ds-table { font-variant-numeric: tabular-nums; }
+  .ds-kpi {
+    container-type: inline-size; display: grid; gap: .5rem; align-content: start;
+    & .ds-badge { justify-self: start; }
+    & > span:first-child { font-size: var(--ds-font-size-xs); font-weight: 600; letter-spacing: .01em; color: var(--ds-text-secondary); }
+  }
+  .ds-kpi > strong, .ds-kpi-value {
+    font-family: var(--ds-font-head); font-size: clamp(var(--ds-font-size-2xl), 13cqi, var(--ds-font-size-4xl));
+    font-weight: 700; line-height: 1.1; letter-spacing: -.025em; color: var(--ds-heading);
+  }
+  .ds-table-wrap {
+    max-width: 100%; overflow: auto; container: ds-table / inline-size;
+    border: 1px solid var(--ds-stroke); border-radius: var(--ds-radius-sm);
+    &:has(> .ds-table--cards) { border: 0; border-radius: 0; }
+  }
+  .ds-panel > .ds-table-wrap { border: 0; border-radius: 0 0 var(--ds-radius-sm) var(--ds-radius-sm); }
+  .ds-table-wrap--scroll { max-height: 28rem; }
+  .ds-table {
+    width: 100%; border-spacing: 0; text-align: start; font-size: var(--ds-font-size-md); background: var(--ds-elevated);
+    & :is(th,td) { padding: .8rem 1rem; border-bottom: 1px solid var(--ds-stroke); text-align: inherit; }
+    & :is(thead,tfoot) { background: var(--ds-bg); font-weight: 650; color: var(--ds-heading); }
+    & thead th { font-size: var(--ds-font-size-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--ds-text-secondary); padding-block: .625rem; }
+    & tbody tr:last-child > * { border-bottom: 0; }
+    & tfoot :is(th,td) { border-top: 2px solid var(--ds-stroke); border-bottom: 0; }
+    & tbody tr:is(:hover,:focus-within,[aria-selected=true]) { background: var(--ds-info-bg); }
+  }
+  .ds-table--sticky-col {
+    & :is(th,td) { white-space: nowrap; }
+    & tr > :first-child:not([colspan]) {
+      position: sticky; inset-inline-start: 0; z-index: 1; background: var(--ds-elevated);
+      white-space: normal; min-width: 7rem; max-width: min(14rem,42vw); border-inline-end: 1px solid var(--ds-stroke);
+    }
+    & :is(thead,tfoot) tr > :first-child:not([colspan]) { background: var(--ds-bg); z-index: 3; }
+    & tbody tr:is(:hover,:focus-within,[aria-selected=true]) > :first-child:not([colspan]) {
+      background: linear-gradient(var(--ds-info-bg) 0 0) var(--ds-elevated);
+    }
+  }
+  .ds-table--compact {
+    font-size: var(--ds-font-size-sm);
+    & :is(th,td) { padding: .4375rem .6875rem; }
+    & thead th {
+      position: sticky; top: 0; z-index: 2; padding-block: .4375rem; font-size: var(--ds-font-size-xs);
+      background: var(--ds-bg); box-shadow: inset 0 -1px 0 var(--ds-stroke);
+    }
+    & tfoot :is(th,td) { position: sticky; bottom: 0; z-index: 2; background: var(--ds-bg); }
+  }
+  .ds-tone--success { color: var(--ds-success); font-weight: 600; }
+  .ds-tone--warning { color: var(--ds-warning); font-weight: 600; }
+  .ds-tone--danger { color: var(--ds-danger); font-weight: 600; }
+  .ds-cell--success {
+    --ds-cell-tone: var(--ds-success); color: var(--ds-cell-tone); font-weight: 600;
+    background: linear-gradient(var(--ds-success-bg) 0 0) var(--ds-elevated);
+  }
+  .ds-cell--warning {
+    --ds-cell-tone: var(--ds-warning); color: var(--ds-cell-tone); font-weight: 600;
+    background: linear-gradient(var(--ds-warning-bg) 0 0) var(--ds-elevated);
+  }
+  .ds-cell--danger {
+    --ds-cell-tone: var(--ds-danger); color: var(--ds-cell-tone); font-weight: 600;
+    background: linear-gradient(var(--ds-danger-bg) 0 0) var(--ds-elevated);
+  }
+  .ds-table tbody tr:is(:hover,:focus-within,[aria-selected=true]) > [class*="ds-cell--"] {
+    box-shadow: inset 0 0 0 99rem color-mix(in srgb, var(--ds-accent) 7%, transparent);
+    color: color-mix(in srgb, var(--ds-cell-tone) 80%, var(--ds-text)); /* keeps AA over the tint */
+  }
+  @container ds-table (width < 640px) {
+    .ds-table--cards {
+      display: block; background: transparent;
+      & thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      & :is(tbody,tfoot) { display: grid; gap: .75rem; }
+      & tr { display: block; border: 1px solid var(--ds-stroke); border-radius: var(--ds-radius-sm); background: var(--ds-elevated); }
+      & :is(td,th) { display: flex; justify-content: space-between; gap: .75rem; padding: .65rem .875rem; text-align: end; }
+      & :is(td,th):last-child { border: 0; }
+      & tbody tr:last-child > :not(:last-child) { border-bottom: 1px solid var(--ds-stroke); }
+      & tfoot :is(th,td) { border-top: 0; border-bottom: 1px solid var(--ds-stroke); }
+      & tfoot tr > :last-child { border-bottom: 0; }
+      & [data-label]::before { content: attr(data-label); font-weight: 600; color: var(--ds-text-secondary); text-align: start; }
+    }
+  }
+  /* Unified KPI surface for dense BI dashboards. */
+  .ds-kpi-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    background: var(--ds-elevated); border: 1px solid var(--ds-stroke); border-radius: var(--ds-radius-sm);
+    overflow: hidden; font-variant-numeric: tabular-nums;
+  }
+  .ds-kpi-item {
+    display: flex; flex-direction: column; gap: var(--ds-space-1); min-width: 0;
+    padding: var(--ds-space-4); border-inline-start: 1px solid var(--ds-stroke-tertiary);
+    & > .ds-kpi-value { font-size: var(--ds-font-size-2xl); }
+    &.is-warn { --ds-kpi-tone: var(--ds-warning); --ds-kpi-status-bg: var(--ds-warning-bg); }
+    &.is-danger { --ds-kpi-tone: var(--ds-danger); --ds-kpi-status-bg: var(--ds-danger-bg); }
+    & .ds-kpi-value { color: var(--ds-heading); }
+    & .ds-kpi-status { color: var(--ds-kpi-tone, var(--ds-heading)); }
+  }
+  .ds-kpi-item:first-child { border-inline-start: 0; }
+  .ds-kpi-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-1); min-height: 1.25rem; }
+  .ds-kpi-label { min-width: 0; font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); font-weight: 500; }
+  .ds-kpi-status {
+    flex: none; padding: 1px var(--ds-space-2); border-radius: var(--ds-space-1);
+    background: var(--ds-kpi-status-bg, var(--ds-fill)); font-size: var(--ds-font-size-xs); font-weight: 600; white-space: nowrap;
+  }
+  :where(.ds-kpi-note) { font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); }
+  @media (width < 64rem) {
+    .ds-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-kpi-item:nth-child(odd) { border-inline-start: 0; }
+    .ds-kpi-item:nth-child(n+3) { border-block-start: 1px solid var(--ds-stroke-tertiary); }
+  }
+  /* Chart tooltip. The box matches DSCharts.theme().tooltip; the body comes from DSCharts.tip(). */
+  .ds-chart-tip {
+    position: absolute; z-index: 5; pointer-events: none; width: max-content; max-width: 90%; padding: .625rem .75rem;
+    background: var(--ds-elevated); border: 1px solid var(--ds-stroke); border-radius: 8px; box-shadow: var(--ds-shadow);
+    &[hidden] { display: none; }
+  }
+  .ds-chart-tip-body {
+    display: grid; gap: var(--ds-space-1); min-width: 8.5rem; font: 400 var(--ds-font-size-xs)/1.45 var(--ds-font);
+    font-variant-numeric: tabular-nums; color: var(--ds-text-secondary);
+    & > strong { color: var(--ds-heading); font-weight: 600; }
+    & > div { display: flex; align-items: center; gap: var(--ds-space-2); }
+    & i { flex: none; width: .5rem; height: .5rem; border-radius: 50%; }
+    & b { margin-inline-start: auto; padding-inline-start: var(--ds-space-3); color: var(--ds-text); font-weight: 600; }
+    & .is-active span { color: var(--ds-heading); font-weight: 600; }
+    & small { font-size: var(--ds-font-size-xs); white-space: normal; }
+  }
+  .ds-table--exceptions :is(th,td) { white-space: nowrap; }
+  /* Colored cells need a visible column edge. */
+  .ds-table:is(.ds-table--exceptions, :has([class*="ds-cell--"])):not(.ds-table--cards) :is(th,td):not(:last-child) {
+    border-inline-end: 1px solid var(--ds-stroke);
+  }
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base" data-motion="expressive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catálogo de animaciones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../design-system/dist/ds.css">
+  <link rel="stylesheet" href="../design-system/dist/ds-fx.css">
+  <link rel="stylesheet" href="src/decorativos.css">
+  <style>
+    @layer app {
+      .x-stack { display: flex; flex-direction: column; gap: var(--ds-space-5); }
+      .x-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: var(--ds-space-4); }
+      .x-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-3); }
+      .x-stage {
+        position: relative;
+        min-height: 8.5rem;
+        border: 1px solid var(--ds-stroke-tertiary);
+        border-radius: var(--ds-radius-sm);
+        background: var(--ds-bg);
+        padding: var(--ds-space-4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .x-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2); flex-wrap: wrap; }
+      .x-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--ds-font-size-xs); color: var(--ds-heading); font-weight: 600; }
+      .x-desc { font-size: var(--ds-font-size-sm); color: var(--ds-text-secondary); margin: 0; }
+      .x-hero-mini { width: 100%; padding: var(--ds-space-4); border-radius: var(--ds-radius-sm); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ax-progress" aria-hidden="true"></div>
+
+  <header class="ds-app-shell" data-ds-nav="smart">
+    <div class="ds-area-bar">
+      <div class="ds-shell-inner">
+        <div class="ds-area-signature">
+          <span class="ds-area-kicker">Design System</span>
+          <span class="ds-area-divider" aria-hidden="true"></span>
+          <span class="ds-area-sub">Animaciones</span>
+        </div>
+        <nav class="ds-tabs" aria-label="Categorías">
+          <a href="#portadas" aria-current="page">Portadas</a>
+          <a href="#cta">Botón CTA</a>
+          <a href="#tarjetas">Tarjetas y tiras</a>
+          <a href="#scroll">Scroll narrativo</a>
+        </nav>
+        <div class="ds-area-actions">
+          <a class="ds-link ds-link--back" href="../design-system/showcase/index.html">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            Ver DS
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ds-app-shell">
+    <div class="ds-masthead ds-shell-inner">
+      <div class="ds-masthead-top">
+        <div>
+          <h1 class="ds-masthead-title">Catálogo de animaciones<em>.</em></h1>
+          <div class="ds-masthead-meta">
+            <span>Efectos expresivos opcionales · Para portadas, portales y demos (nunca loops en dashboards BI)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="ds-page ds-shell-inner x-stack">
+    <section id="portadas" class="ds-col">
+      <h2 class="ds-section-title"><span class="ds-number" aria-hidden="true">01</span> Portadas (<code>ds-hero</code>)</h2>
+      <div class="x-grid">
+        <article class="ds-card x-card">
+          <div class="x-stage">
+            <section class="ds-hero x-hero-mini ax-blur-in" id="demo-blur">
+              <h3 style="margin:0;font-size:var(--ds-font-size-lg)">Portal de Analítica</h3>
+              <p style="margin:var(--ds-space-1) 0 0;font-size:var(--ds-font-size-xs)">De desenfocado a nítido.</p>
+            </section>
+          </div>
+          <div class="x-meta">
+            <span class="x-code">ax-blur-in</span>
+            <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-replay="demo-blur" data-cls="ax-blur-in">Repetir</button>
+          </div>
+          <p class="x-desc">Entrada editorial de título y subtítulo en 520 ms.</p>
+        </article>
+
+        <article class="ds-card x-card">
+          <div class="x-stage" id="demo-words">
+            <strong class="ax-words" style="font-size:var(--ds-font-size-lg)">
+              <span style="--i:0">Cada</span> <span style="--i:1">palabra</span> <span style="--i:2">entra</span>
+            </strong>
+          </div>
+          <div class="x-meta">
+            <span class="x-code">ax-words</span>
+            <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-replay="demo-words" data-target=".ax-words" data-cls="ax-words">Repetir</button>
+          </div>
+          <p class="x-desc">Entrada escalonada palabra por palabra (<code>--i</code>).</p>
+        </article>
+
+        <article class="ds-card x-card">
+          <div class="x-stage ds-hero x-hero-mini">
+            <div class="ax-glow" aria-hidden="true"></div>
+            <strong>Resplandor detrás</strong>
+          </div>
+          <div class="x-meta"><span class="x-code">ax-glow</span><span class="ds-badge ds-badge--info">Portada</span></div>
+          <p class="x-desc">Fondo ambiental que respira lento detrás de <code>ds-hero</code>.</p>
+        </article>
+
+        <article class="ds-card x-card">
+          <div class="x-stage">
+            <strong style="font-size:var(--ds-font-size-xl)">Marca <em class="ax-flash" data-text="editorial">editorial</em></strong>
+          </div>
+          <div class="x-meta"><span class="x-code">ax-flash</span><span class="ds-badge ds-badge--info">Portada</span></div>
+          <p class="x-desc">Destello suave periódico sobre palabra en rojo editorial.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cta" class="ds-col">
+      <h2 class="ds-section-title"><span class="ds-number" aria-hidden="true">02</span> Botón CTA único de portada</h2>
+      <div class="x-grid">
+        <article class="ds-card x-card">
+          <div class="x-stage">
+            <button class="ds-btn ds-btn--primary ax-shine" type="button">Empezar ahora</button>
+          </div>
+          <div class="x-meta"><span class="x-code">ax-shine</span><span class="ds-badge ds-badge--info">1 por portada</span></div>
+          <p class="x-desc">Brillo diagonal que cruza el botón principal. No usar en dashboards.</p>
+        </article>
+
+        <article class="ds-card x-card">
+          <div class="x-stage">
+            <button class="ds-btn ds-btn--primary ax-cta" type="button">
+              Explorar catálogo
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="x-meta"><span class="x-code">ax-cta</span><span class="ds-badge ds-badge--info">1 por portada</span></div>
+          <p class="x-desc">Elevación de 1 px y chevron del DS que avanza 3 px. Para enlaces comunes usar <code>ds-link</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tarjetas" class="ds-col">
+      <h2 class="ds-section-title"><span class="ds-number" aria-hidden="true">03</span> Tarjetas y tiras continuas</h2>
+      <div class="x-grid">
+        <article class="ds-card x-card">
+          <div class="x-stage">
+            <article class="ds-card ds-card--compact ax-spotlight" style="width:100%">
+              <strong>Pasa el cursor por encima</strong>
+              <p class="ds-muted" style="margin:var(--ds-space-1) 0 0;font-size:var(--ds-font-size-xs)">Halo que sigue al puntero sin mover la tarjeta.</p>
+            </article>
+          </div>
+          <div class="x-meta"><span class="x-code">ax-spotlight</span><span class="ds-badge ds-badge--info">JS · AX.mount</span></div>
+          <p class="x-desc">Profundidad interactiva al pasar el mouse.</p>
+        </article>
+
+        <article class="ds-card x-card">
+          <div class="x-stage">
+            <div class="ds-card ds-card--compact ax-lift">Pasa el cursor aquí</div>
+          </div>
+          <div class="x-meta"><span class="x-code">ax-lift</span><span class="ds-badge ds-badge--info">Hover</span></div>
+          <p class="x-desc">Sube 3 px y gana sombra al pasar el cursor.</p>
+        </article>
+
+        <article class="ds-card x-card">
+          <div class="x-stage">
+            <div class="ax-marquee">
+              <div class="ax-marquee-track">
+                <span class="ds-badge ds-badge--info">Pronto</span>
+                <span class="ds-badge ds-badge--info">Sbarro</span>
+                <span class="ds-badge ds-badge--info">Streat</span>
+                <span class="ds-badge ds-badge--info">JV</span>
+              </div>
+              <div class="ax-marquee-track" aria-hidden="true">
+                <span class="ds-badge ds-badge--info">Pronto</span>
+                <span class="ds-badge ds-badge--info">Sbarro</span>
+                <span class="ds-badge ds-badge--info">Streat</span>
+                <span class="ds-badge ds-badge--info">JV</span>
+              </div>
+            </div>
+          </div>
+          <div class="x-meta"><span class="x-code">ax-marquee</span><span class="ds-badge ds-badge--info">Continuo</span></div>
+          <p class="x-desc">Cinta continua con bordes desvanecidos, sin pausa al hover.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scroll" class="ds-col ax-reveal">
+      <h2 class="ds-section-title"><span class="ds-number" aria-hidden="true">04</span> Scroll narrativo (prohibido en BI)</h2>
+      <div class="x-grid">
+        <article class="ds-card x-card">
+          <div class="x-stage"><span class="ds-muted" style="font-size:var(--ds-font-size-xs)">Mira la barra azul de 3 px arriba al hacer scroll.</span></div>
+          <div class="x-meta"><span class="x-code">ax-progress</span><span class="ds-badge ds-badge--info">JS · AX.mount</span></div>
+          <p class="x-desc">Avance de lectura en la parte superior.</p>
+        </article>
+
+        <article class="ds-card x-card">
+          <div class="x-stage"><span>Sección revelada al bajar</span></div>
+          <div class="x-meta"><span class="x-code">ax-reveal</span><span class="ds-badge ds-badge--info">JS · AX.mount</span></div>
+          <p class="x-desc">Entrada al entrar en pantalla. Prohibido en dashboards.</p>
+        </article>
+
+        <article class="ds-card x-card">
+          <div class="x-stage"><strong class="ds-kpi-value" data-ax-count="1482">1.482</strong></div>
+          <div class="x-meta"><span class="x-code">data-ax-count</span><span class="ds-badge ds-badge--info">JS · AX.mount</span></div>
+          <p class="x-desc">Cifra que cuenta desde cero al revelarse.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="../design-system/dist/ds.min.js"></script>
+  <script src="../design-system/dist/ds-nav.js"></script>
+  <script src="src/animaciones.js"></script>
+  <script>
+    DS.mount(document);
+    DSNav.mount(document.querySelector('[data-ds-nav]'));
+    AX.mount();
+
+    document.querySelectorAll('[data-replay]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const root = document.getElementById(btn.dataset.replay);
+        const el = btn.dataset.target ? root?.querySelector(btn.dataset.target) : root;
+        if (!el) return;
+        const cls = btn.dataset.cls;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      });
+    });
+  </script>
+</body>
+</html>

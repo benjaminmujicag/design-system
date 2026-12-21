@@ -1,0 +1,12 @@
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="reduced"]) {
+      & .ds-fx-enter {
+        animation: ds-enter var(--ds-dur-slow) var(--ds-ease) backwards;
+        &.ds-hero > :is(h1,h3,p,.ds-row) { animation: ds-enter var(--ds-dur-slow) var(--ds-ease) backwards; }
+        &.ds-hero > p { animation-delay: var(--ds-stagger); }
+        &.ds-hero > .ds-row { animation-delay: calc(var(--ds-stagger) * 2); }
+      }
+    }
+  }
+}

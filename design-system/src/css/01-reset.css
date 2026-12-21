@@ -1,0 +1,8 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, h4, h5, h6, p, figure { margin: 0; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  img, svg, video { max-inline-size: 100%; }
+  button:enabled, summary { cursor: pointer; }
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
+}

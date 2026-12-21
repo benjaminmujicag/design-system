@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventas por zona · Barras y columnas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<link href="graficos/src/charts.css" rel="stylesheet">
+<style>
+@layer app {
+  .x-body {padding:var(--ds-space-4); min-width:0}
+  .x-chart {height:290px}
+  .x-tools {display:flex;align-items:center;gap:var(--ds-space-3);flex-wrap:wrap}
+  .x-tools p,.x-note {color:var(--ds-text-secondary);font-size:var(--ds-font-size-sm)}
+  .x-tools p {margin-right:auto}
+  .x-legend {padding-left:44px;column-gap:var(--ds-space-4)}
+  .x-swatch {display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+  .ds-panel-head {flex-wrap:wrap;gap:var(--ds-space-2)}
+  .x-tools .ds-segmented {flex-wrap:wrap}
+  .x-table {margin-top:var(--ds-space-3)}
+  #rank {height:265px}
+}
+</style>
+</head>
+<body>
+<header class="ds-app-shell">
+  <div class="ds-masthead ds-shell-inner">
+    <div class="ds-masthead-top"><div>
+      <h1 class="ds-masthead-title">Barras y columnas<em>.</em></h1>
+      <div class="ds-masthead-meta"><strong>Ventas por zona</strong><span>Primer semestre de 2026 · Millones de pesos · Datos ficticios · Selectores de prueba</span></div>
+    </div></div>
+  </div>
+</header>
+<main class="ds-page ds-shell-inner">
+<section class="ds-panel">
+<div class="ds-panel-head"><h2>01 · Ventas por zona</h2></div>
+<div class="x-body"><div class="x-tools"><p>Ranking mensual · Elige una barra para explorar esa zona abajo.</p>
+<div class="ds-segmented ds-segmented--rect" role="group" aria-label="Mes del ranking" id="months"></div></div>
+<div class="x-chart" id="rank" role="img"></div></div>
+</section>
+<section class="ds-panel">
+<div class="ds-panel-head"><h2 id="singleTitle"></h2><button class="ds-btn ds-btn--sm ds-btn--rect" id="singleValues" aria-pressed="true">Valores</button></div>
+<div class="x-body"><div class="x-tools"><p>Una zona · Ventas de cada mes</p>
+<div class="ds-segmented ds-segmented--rect" role="group" aria-label="Zona de ambos gráficos mensuales" id="zones"></div></div>
+<div class="x-chart" id="single" role="img"></div><div class="x-table" id="single-table" hidden></div></div>
+</section>
+<section class="ds-panel">
+<div class="ds-panel-head"><h2 id="pairTitle"></h2><button class="ds-btn ds-btn--sm ds-btn--rect" id="pairValues" aria-pressed="true">Valores</button></div>
+<div class="x-body"><div class="x-tools"><p>Dos zonas · Cada par corresponde al mismo mes</p>
+<div class="ds-segmented ds-segmented--rect" role="group" aria-label="Segunda zona" id="partners"></div></div>
+<div class="x-tools x-legend" id="key"></div>
+<div class="x-chart" id="pair" role="img"></div><div class="x-table" id="pair-table" hidden></div></div>
+</section>
+<section class="ds-panel" id="four">
+<div class="ds-panel-head"><h2>04 · ¿Qué zona lideró cada mes?</h2><button class="ds-btn ds-btn--sm ds-btn--rect" id="fourValues" aria-pressed="true">Valores</button></div>
+<div class="x-body"><div class="x-tools x-legend" id="fourKey"></div>
+<div class="x-chart" id="quartet" role="img"></div><div class="x-table" id="quartet-table" hidden></div></div>
+</section></main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let th=DSCharts.theme();
+const format=String;
+
+const months=['Ene','Feb','Mar','Abr','May','Jun'];
+const names=['Centro','Norte','Sur','Costa','Andes'];
+const data=[[62,65,63,82,59,76],[58,54,60,63,68,72],[43,51,47,55,51,59],[78,75,80,76,83,77],[14,21,18,23,16,9]];
+const state={month:5,zone:0,partner:1,singleValues:true,pairValues:true,fourValues:true};
+const axis={max:90,interval:15};
+function ranking(){
+ return ChartKit.ranking({names,data,month:state.month,name:months[state.month],axis,interactive:true,title:months[state.month]+' · $ millones'},th);
+}
+function configFor(id,width){
+ const opts={labels:months,width,axis,fit:false,title:x=>x+' · $ millones'};
+ if(id==='single')return ChartKit.columns({...opts,name:names[state.zone],data:data[state.zone],show:state.singleValues},th);
+ const pair=id==='pair';
+ return ChartKit.groupedColumns({...opts,names,data:data.slice(0,pair?names.length:4),ids:pair?[state.zone,state.partner]:[0,1,2,3],show:pair?state.pairValues:state.fourValues},th);
+}
+const charts={};
+for(const id of ['rank','single','pair','quartet']){
+ const chart=charts[id]=echarts.init(el(id),null,{renderer:'svg'});
+ new ResizeObserver(()=>{
+  chart.resize();
+  if(id==='rank')chart.setOption({...ranking(),animation:false},true);
+  else show(id);
+ }).observe(el(id));
+}
+// All the figures, or a clean chart with the table below.
+function show(id){
+ const width=charts[id].getWidth(),config=configFor(id,width);
+ config.animation=false;
+ const wanted=config.series[0].label.show;
+ const fits=ChartKit.barValuesFit({series:config.series,width:width-config.grid.left-config.grid.right,format},th);
+ for(const s of config.series)s.label.show=wanted&&fits;
+ charts[id].setOption(config,true);
+ const slot=el(id+'-table');
+ slot.hidden=!wanted||fits;
+ slot.innerHTML=slot.hidden?'':ChartKit.valuesTable({corner:['Zona','Mes'],rows:config.series.map(s=>s.name),columns:months,cells:config.series.map(s=>s.data),format},width);
+ return config;
+}
+function chooseZone(i){
+ if(i===state.partner)state.partner=state.zone;
+ state.zone=i;
+ update();
+}
+function buttons(id,labels,action){
+ labels.forEach((text,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.textContent=text;
+  b.onclick=()=>action(i);
+  el(id).append(b);
+ });
+}
+buttons('months',months,i=>{state.month=i;update()});
+buttons('zones',names,chooseZone);
+buttons('partners',names,i=>{state.partner=i;update()});
+charts.rank.on('click',e=>{if(e.data?.zone!=null)chooseZone(e.data.zone)});
+for(const id of ['singleValues','pairValues','fourValues']){
+ el(id).onclick=()=>{state[id]=!state[id];update()};
+}
+function update(){
+ for(const id of ['singleValues','pairValues','fourValues'])el(id).setAttribute('aria-pressed',String(state[id]));
+ for(const [id,choice] of [['months',state.month],['zones',state.zone],['partners',state.partner]]){
+  [...el(id).children].forEach((b,i)=>{
+   b.setAttribute('aria-pressed',String(choice===i));b.disabled=id==='partners'&&i===state.zone;
+  });
+ }
+ el('singleTitle').textContent='02 · ¿Cómo vendió '+names[state.zone]+' mes a mes?';
+ el('pairTitle').textContent='03 · ¿En qué meses '+names[state.zone]+' superó a '+names[state.partner]+'?';
+ const r=ranking();
+ el('rank').setAttribute('aria-label',months[state.month]+' · '+r.series[0].data.map(d=>names[d.zone]+' '+d.value).join(', '));
+ charts.rank.setOption(r,true);
+ for(const id of ['single','pair','quartet']){
+  const config=show(id);
+  if(id!=='single'){
+   const key=id==='pair'?'key':'fourKey';
+   el(key).innerHTML=config.series.map(s=>'<span class="x-note"><i class="x-swatch" style="background:'+s.itemStyle.color+'"></i>'+s.name+'</span>').join('');
+  }
+  el(id).setAttribute('aria-label',config.series.map(s=>s.name+' '+s.data.map((v,i)=>months[i]+' '+v).join(', ')).join('. '));
+ }
+}
+DSCharts.watch(document.documentElement,next=>{th=next;update()});
+document.fonts.ready.then(update);
+</script></html>

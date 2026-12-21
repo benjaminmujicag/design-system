@@ -1,0 +1,4 @@
+# Generated assets are checked byte for byte against the Python build.
+dist/*.js text eol=lf
+dist/*.css text eol=lf
+showcase/index.html text eol=lf

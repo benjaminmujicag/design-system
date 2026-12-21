@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="design-system/dist/ds.css" data-ds>
+<style>
+  @layer app {
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; margin: 0; }
+    .x-view { flex: 1; width: 100%; border: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="ds-topbar">
+  <strong>Design System</strong>
+  <nav class="ds-tabs" aria-label="Catálogos">
+    <a href="design-system/showcase/index.html">Componentes</a>
+    <a href="chart-catalog.html">Catálogo de gráficos</a>
+    <a href="graficos/index.html">Gráficos</a>
+    <a href="animaciones/index.html">Animaciones</a>
+  </nav>
+</header>
+<iframe class="x-view" name="view" title="Catálogo"></iframe>
+<script>
+  // The hash keeps the open catalog on reload and in shared links.
+  const tabs = [...document.querySelectorAll('.ds-tabs a')], view = document.querySelector('.x-view');
+  const open = () => {
+    const tab = tabs.find(a => '#' + a.getAttribute('href') === location.hash) || tabs[0];
+    tabs.forEach(a => a.toggleAttribute('aria-current', a === tab));
+    tab.setAttribute('aria-current', 'page');
+    if (view.getAttribute('src') !== tab.getAttribute('href')) view.setAttribute('src', tab.getAttribute('href'));
+  };
+  tabs.forEach(a => a.addEventListener('click', e => { e.preventDefault(); location.hash = a.getAttribute('href'); }));
+  addEventListener('hashchange', open);
+  open();
+</script>
+</body>
+</html>

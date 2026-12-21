@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de gráficos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../design-system/dist/ds.css" data-ds>
+<link rel="stylesheet" href="src/charts.css">
+<style>
+@layer app {
+  .x-body { padding: var(--ds-space-4) var(--ds-space-5) var(--ds-space-5); }
+  .x-scroll { overflow-x: auto; }
+  .ds-grid-2 > * { min-width: 0; }
+  .x-scroll td { width: 7%; }
+  .x-small { height: 250px; }
+  .x-use { font-size: var(--ds-font-size-sm); color: var(--ds-text-secondary); }
+}
+</style>
+</head>
+<body>
+<header class="ds-app-shell">
+  <div class="ds-masthead ds-shell-inner">
+    <div class="ds-masthead-top">
+      <div>
+        <h1 class="ds-masthead-title">Catálogo de gráficos<em>.</em></h1>
+        <div class="ds-masthead-meta"><strong id="version"></strong><span aria-hidden="true">|</span><span>Empresa A · octubre 2026</span><span aria-hidden="true">|</span><span>Datos inventados</span></div>
+      </div>
+      <button id="toggleTheme" class="ds-btn ds-btn--sm ds-btn--rect" type="button" aria-pressed="false">Tema oscuro</button>
+    </div>
+  </div>
+</header>
+<main class="ds-page ds-shell-inner">
+  <section class="ds-panel" aria-label="Pestañas de métrica">
+    <div id="metrics" class="gx-metrics" role="group" aria-label="Métrica"></div>
+    <p id="note" class="gx-note"></p>
+    <div id="main" class="gx-chart" role="img"></div>
+  </section>
+  <div class="ds-grid-2">
+    <section class="ds-panel">
+      <div class="ds-panel-head"><h2>Dotación por negocio</h2><span class="x-use">Barras con riel</span></div>
+      <div id="bars" class="gx-bars x-body"></div>
+    </section>
+    <section class="ds-panel">
+      <div class="ds-panel-head"><h2>Ausentismo por negocio</h2><span class="x-use">Mapa de calor · % mensual</span></div>
+      <div class="x-body x-scroll" tabindex="0" role="region" aria-label="Ausentismo por negocio"><table id="heat" class="gx-heatmap"></table></div>
+    </section>
+  </div>
+  <section class="ds-panel">
+    <div class="ds-panel-head"><h2>Dotación activa mensual</h2><span class="x-use">Línea única · 22 meses</span></div>
+    <div id="single" class="gx-chart x-small" role="img" aria-label="Dotación activa, enero 2025 a octubre 2026"></div>
+  </section>
+  <section class="ds-panel">
+    <div class="ds-panel-head"><h2>Gráficos simples, sin librería</h2><span class="x-use">Tendencia mínima · columnas · barra apilada</span></div>
+    <div class="x-body ds-grid-2">
+      <div class="ds-col">
+        <svg class="gx-sparkline" viewBox="0 0 120 32" preserveAspectRatio="none" role="img" aria-label="Tendencia semanal al alza"><polyline vector-effect="non-scaling-stroke" points="2,26 22,20 42,22 62,14 82,16 102,8 118,5"/></svg>
+        <div class="gx-stack" role="img" aria-label="Tienda 60%, digital 30%, mayorista 10%"><span style="width:60%"></span><span style="width:30%"></span><span style="width:10%"></span></div>
+        <p class="ds-muted">Tienda 60% · Digital 30% · Mayorista 10%</p>
+      </div>
+      <div>
+        <div class="gx-vbars" role="img" aria-label="Evolución trimestral: 68, 79, 92 y 86"><div class="gx-vcol"><b>68</b><i style="height:68%"></i></div><div class="gx-vcol"><b>79</b><i style="height:79%"></i></div><div class="gx-vcol"><b>92</b><i style="height:92%"></i></div><div class="gx-vcol"><b>86</b><i style="height:86%"></i></div></div>
+        <div class="gx-vlabels"><span>T1</span><span>T2</span><span>T3</span><span>T4</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="vendor/echarts.min.js"></script>
+<script src="../design-system/dist/tokens.js" data-ds></script>
+<script src="../design-system/dist/ds-charts.js" data-ds></script>
+<script src="src/charts.js"></script>
+<script src="demo-data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

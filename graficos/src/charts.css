@@ -1,0 +1,78 @@
+/* Chart patterns that are plain HTML. Colors come only from the Design System. */
+@layer app {
+  .gx-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); border-bottom: 1px solid var(--ds-stroke); }
+  .gx-metrics button {
+    position: relative; padding: var(--ds-space-4) var(--ds-space-5) var(--ds-space-3); text-align: start; font: inherit; font-size: 13px; cursor: pointer;
+    color: var(--ds-text-secondary); background: color-mix(in srgb, var(--ds-bg) 45%, var(--ds-elevated));
+    border: 0; border-inline-end: 1px solid var(--ds-stroke);
+  }
+  .gx-metrics button:last-child { border-inline-end: 0; }
+  .gx-metrics button:is(:hover, [aria-pressed=true]) { background: var(--ds-elevated); }
+  .gx-metrics button[aria-pressed=true]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--ds-accent); }
+  .gx-metrics button:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: -4px; }
+  .gx-metrics strong { display: block; font: 700 1.875rem/1.25 var(--ds-font-head); letter-spacing: -.025em; color: var(--ds-heading); }
+
+  .gx-bars { display: grid; gap: var(--ds-space-4); }
+  .gx-bar { display: grid; gap: 6px; font-size: 13px; }
+  .gx-bar > :first-child { display: flex; justify-content: space-between; align-items: baseline; }
+  .gx-bar strong { color: var(--ds-heading); font-size: 14px; }
+  .gx-bar small { margin-inline-start: var(--ds-space-2); font-size: 12px; color: var(--ds-text-secondary); }
+  .gx-track { height: 12px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--ds-accent) 12%, var(--ds-elevated)); }
+  .gx-fill { height: 100%; border-radius: 4px; background: var(--ds-accent); transform-origin: left; transition: transform var(--ds-dur-slow) var(--ds-ease-flat); }
+  @media (prefers-reduced-motion: no-preference) {
+    :root.ax-js:not([data-motion="reduced"]) .ax-reveal:not(.is-in) .gx-fill { transform: scaleX(0); }
+  }
+
+  /* Simple HTML charts that used to live in the Design System. */
+  .gx-bars, .gx-vbars, .gx-heatmap { font-variant-numeric: tabular-nums; }
+  .gx-sparkline { width: 100%; height: 3rem; fill: none; stroke: var(--ds-accent); stroke-width: 2; }
+  .gx-stack { display: flex; overflow: hidden; min-height: .75rem; background: var(--ds-fill); border-radius: var(--ds-radius-pill); }
+  .gx-stack > span { background: var(--ds-accent); }
+  .gx-stack > span:nth-child(2) { background: var(--ds-cat-2); }
+  .gx-stack > span:nth-child(3) { background: var(--ds-cat-3); }
+  .gx-stack > span:nth-child(4) { background: var(--ds-cat-4); }
+  .gx-vbars {
+    display: flex; align-items: flex-end; gap: .625rem; height: 7rem; padding-top: 1.5rem; /* room for the value above a 100% bar */
+    border-bottom: 1px solid var(--ds-stroke);
+    background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--ds-stroke-tertiary) calc(25% - 1px) 25%) content-box;
+  }
+  .gx-vcol {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: .25rem;
+    & b, & i { flex: none; } /* shrinking would break the proportion */
+    & b { font-size: var(--ds-font-size-xs); line-height: 1.25rem; color: var(--ds-text-secondary); transition: color var(--ds-dur-fast) var(--ds-ease); }
+    & i {
+      width: 64%; max-width: 2.25rem; border-radius: .45rem .45rem 0 0; background: var(--ds-accent);
+      transform-origin: bottom; transform: scaleY(1); transition: transform var(--ds-dur-slow) var(--ds-ease-flat), filter var(--ds-dur-fast) var(--ds-ease);
+    }
+    &:hover b { color: var(--ds-heading); }
+    &:hover i { filter: brightness(1.12) saturate(1.1); }
+    &:nth-child(2) i { background: var(--ds-lvl-2); }
+    &:nth-child(3) i { background: var(--ds-lvl-3); }
+    &:nth-child(4) i { background: var(--ds-lvl-4); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root.ax-js:not([data-motion="reduced"]) .ax-reveal:not(.is-in) .gx-vcol i { transform: scaleY(0); }
+  }
+  .gx-vlabels { display: flex; gap: .625rem; margin-top: .375rem; font-size: var(--ds-font-size-xs); color: var(--ds-text-tertiary); text-align: center; }
+  .gx-vlabels span { flex: 1; }
+  .gx-heatmap { width: 100%; border-spacing: .25rem; font-size: var(--ds-font-size-md); }
+  .gx-heatmap th { font-size: var(--ds-font-size-xs); font-weight: 600; letter-spacing: .04em; color: var(--ds-text-tertiary); }
+  .gx-heatmap thead th { padding-bottom: .125rem; }
+  .gx-heatmap tbody th { text-align: start; padding-inline-end: .25rem; }
+  .gx-heatmap td {
+    padding: .5rem .25rem; text-align: center; border-radius: .45rem; color: var(--ds-heading); font-weight: 600;
+    background: color-mix(in srgb, var(--ds-accent) calc(var(--ds-intensity, 0%) * .4), var(--ds-elevated));
+    transition: box-shadow var(--ds-dur-fast) var(--ds-ease);
+    &:hover { box-shadow: inset 0 0 0 2px var(--ds-accent); }
+  }
+
+  .gx-values {
+    max-height: 29rem; /* a year fits whole; longer periods scroll under the header */
+    & .ds-table :is(th, td) { padding-inline: calc(var(--ds-space-1) / 2); text-align: center; font-variant-numeric: tabular-nums; }
+    & .ds-table tr > :first-child { text-align: start; padding-inline-start: var(--ds-space-2); }
+    & .ds-table thead th { text-transform: none; letter-spacing: 0; }
+  }
+
+  .gx-chart { height: 340px; padding-inline: var(--ds-space-3); }
+  .gx-note { padding: var(--ds-space-3) var(--ds-space-5) 0; font-size: 13px; color: var(--ds-text-secondary); }
+}

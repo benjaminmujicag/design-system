@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distribución · Ventas por tienda</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<link href="graficos/src/charts.css" rel="stylesheet">
+<style>
+@layer app {
+.ds-panel-head,.x-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.x-body{padding:var(--ds-space-4);min-width:0}
+#hist{height:290px}
+#table{margin-top:var(--ds-space-3)}
+#note{font-size:var(--ds-font-size-sm);color:var(--ds-text-secondary);margin:8px 0 0}
+}
+</style>
+<header class="ds-app-shell"><div class="ds-masthead ds-shell-inner"><div class="ds-masthead-top"><div>
+<h1 class="ds-masthead-title">Ventas por tienda<em>.</em></h1>
+<div class="ds-masthead-meta"><strong>60 tiendas · Junio 2026</strong><span>Millones de pesos · Datos ficticios</span></div>
+</div></div></div></header>
+<main class="ds-page ds-shell-inner">
+<section class="ds-panel"><div class="ds-panel-head"><h2>01 · Tiendas por rango de ventas</h2>
+<div class="x-tools"><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Ancho del intervalo en millones">
+<button aria-pressed="true">10 M</button><button aria-pressed="false">5 M</button></div>
+<button class="ds-btn ds-btn--sm ds-btn--rect" id="values" aria-pressed="true">Valores</button></div></div>
+<div class="x-body"><div id="hist" role="img" aria-label="Histograma de ventas"></div><div id="table" hidden></div><p id="note" aria-live="polite"></p></div>
+</section></main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script src="graficos/src/patterns.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let th=DSCharts.theme();
+
+const groups=[
+ ['Express',[7,10,12,13,14,15,16,17,17,18,18,19,20,21,22,23,24,25,29,48]],
+ ['Barrio',[12,16,17,20,21,22,23,24,25,26,28,28,29,31,32,34,36,38,42,46]],
+ ['Ruta',[16,21,24,26,29,30,31,33,35,36,38,41,42,44,48,51,53,56,60,76]]
+];
+const stores=groups.flatMap(([,values])=>values);
+const buttons=[...document.querySelectorAll('.ds-segmented button')];
+const chart=echarts.init(el('hist'),null,{renderer:'svg'});
+let step=10,values=true;
+function draw(){
+ const width=chart.getWidth();
+ if(!width)return;
+ const {option,table,description,max,lo}=ChartKit.histogram({data:stores,width,step,maximum:80,values,name:'Tiendas',measure:'ventas',unit:'M',columnTitle:'$ millones'},th);
+ el('table').hidden=!table;
+ el('table').innerHTML=table;
+ chart.setOption(option,true);
+ el('hist').setAttribute('aria-label',description);
+ el('note').textContent='El tramo con más tiendas reúne '+max+' de '+stores.length+', entre $'+lo+' y menos de $'+(lo+step)+' millones.';
+}
+buttons.forEach(b=>b.onclick=()=>{step=parseInt(b.textContent);buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));draw()});
+el('values').onclick=()=>{values=!values;el('values').setAttribute('aria-pressed',String(values));draw()};
+DSCharts.watch(document.documentElement,next=>{th=next;draw()});
+document.fonts.ready.then(draw);
+new ResizeObserver(()=>{chart.resize();draw()}).observe(el('hist'));
+</script>
+</html>
