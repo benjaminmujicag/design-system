@@ -825,14 +825,14 @@
   }
   .ds-kpi-item {
     display: flex; flex-direction: column; gap: var(--ds-space-1); min-width: 0;
-    padding: var(--ds-space-4); border-inline-start: 1px solid var(--ds-stroke-tertiary);
+    /* Lines on every row and column at any width: the strip hides the outer ones. */
+    margin: -1px 0 0 -1px; padding: var(--ds-space-4); border: 1px solid var(--ds-stroke-tertiary); border-width: 1px 0 0 1px;
     & .ds-kpi-value { font-size: var(--ds-font-size-2xl); }
     &.is-warn { --ds-kpi-tone: var(--ds-warning); --ds-kpi-status-bg: var(--ds-warning-bg); }
     &.is-danger { --ds-kpi-tone: var(--ds-danger); --ds-kpi-status-bg: var(--ds-danger-bg); }
     & .ds-kpi-value { color: var(--ds-heading); }
     & .ds-kpi-status { color: var(--ds-kpi-tone, var(--ds-heading)); }
   }
-  .ds-kpi-item:first-child { border-inline-start: 0; }
   .ds-kpi-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-1); min-height: 1.25rem; }
   .ds-kpi-label { min-width: 0; font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); font-weight: 500; }
   .ds-kpi-row { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--ds-space-2); }
@@ -851,8 +851,6 @@
   :where(.ds-kpi-note) { font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); }
   @media (width < 64rem) {
     .ds-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ds-kpi-item:nth-child(odd) { border-inline-start: 0; }
-    .ds-kpi-item:nth-child(n+3) { border-block-start: 1px solid var(--ds-stroke-tertiary); }
     .ds-kpi-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   /* Chart tooltip. The box matches DSCharts.theme().tooltip; the body comes from DSCharts.tip(). */
