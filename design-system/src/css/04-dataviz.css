@@ -110,7 +110,7 @@
   .ds-kpi-item {
     display: flex; flex-direction: column; gap: var(--ds-space-1); min-width: 0;
     padding: var(--ds-space-4); border-inline-start: 1px solid var(--ds-stroke-tertiary);
-    & > .ds-kpi-value { font-size: var(--ds-font-size-2xl); }
+    & .ds-kpi-value { font-size: var(--ds-font-size-2xl); }
     &.is-warn { --ds-kpi-tone: var(--ds-warning); --ds-kpi-status-bg: var(--ds-warning-bg); }
     &.is-danger { --ds-kpi-tone: var(--ds-danger); --ds-kpi-status-bg: var(--ds-danger-bg); }
     & .ds-kpi-value { color: var(--ds-heading); }
@@ -119,6 +119,15 @@
   .ds-kpi-item:first-child { border-inline-start: 0; }
   .ds-kpi-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-1); min-height: 1.25rem; }
   .ds-kpi-label { min-width: 0; font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); font-weight: 500; }
+  .ds-kpi-row { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--ds-space-2); }
+  /* The change since the previous period: the only color next to a figure. */
+  .ds-kpi-delta {
+    font-size: var(--ds-font-size-sm); font-weight: 600; white-space: nowrap; color: var(--ds-text-secondary);
+    &.is-good { color: var(--ds-success); }
+    &.is-bad { color: var(--ds-danger); }
+  }
+  .ds-kpi-gap { font-weight: 600; color: var(--ds-danger); }
+  /* Legacy tag, kept for apps that still use it. */
   .ds-kpi-status {
     flex: none; padding: 1px var(--ds-space-2); border-radius: var(--ds-space-1);
     background: var(--ds-kpi-status-bg, var(--ds-fill)); font-size: var(--ds-font-size-xs); font-weight: 600; white-space: nowrap;
@@ -128,6 +137,7 @@
     .ds-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ds-kpi-item:nth-child(odd) { border-inline-start: 0; }
     .ds-kpi-item:nth-child(n+3) { border-block-start: 1px solid var(--ds-stroke-tertiary); }
+    .ds-kpi-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   /* Chart tooltip. The box matches DSCharts.theme().tooltip; the body comes from DSCharts.tip(). */
   .ds-chart-tip {

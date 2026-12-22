@@ -14,12 +14,13 @@ Lee solo este archivo, salvo que te mande a otro. El diseño ya está decidido: 
 5. Una categoría conserva su color en toda la página: pásala en el mismo orden en `names` de cada gráfico. Dos gráficos lado a lado con la misma unidad comparten escala, y se emparejan los de alto parecido: el alto de un `ranking` o de `barras-apiladas` depende de sus filas.
 6. Revisa (abajo). Para enviarlo o publicarlo en un solo archivo: `python <DS>/scripts/build.py inline tablero.html salida.html` (incluye ECharts; sin internet solo cambia la letra, por la del sistema).
 
-**Tres llamados y nada más:**
+**Cuatro llamados y nada más:**
 
 | Necesitas | Usa | No hagas |
 |---|---|---|
 | Un gráfico | `ChartKit.mount(el, 'columnas', { ... })` y `.update({ ... })` al filtrar | `echarts.init`, `setOption`, SVG o barras con `div` |
 | Filtros (`ds.py show filter-bar`) | `DSFilters.bar(el, campos, pintar)`: `pintar` recibe `{ clave: lista }`, o un texto si el campo es `single` | Armar los botones o las listas a mano |
+| Los KPI de arriba (`ds.py show kpi-strip`) | `ChartKit.kpis(el, [{ label, value, format, previous, better }])` | Etiquetas de «Atención», cifras de color, notas de relleno |
 | Cifras con formato | `ChartKit.format({ prefix, suffix, decimals, scale })` | `toFixed` o separadores a mano |
 
 Color, ejes, curva, animación, etiquetas, tabla de respaldo, vacío y teclado ya vienen dentro. Si `mount` rechaza una opción, esa opción no está permitida: no la rodees. Si ningún gráfico sirve, dilo y propone; no lo inventes.
@@ -29,7 +30,7 @@ Color, ejes, curva, animación, etiquetas, tabla de respaldo, vacío y teclado y
 - **Metas, umbrales, semáforos y alertas.** Solo si los dio el usuario o ya estaban en el producto. Sin eso, las cifras van neutras y las barras de un solo color. Con regla, `alert` pinta en rojo las barras que la incumplen (`ranking` y `columnas`). Cítala: `<meta name="ds-rule" content="Rotación: meta 4 % (la dio Benjamín)">`.
 - **Interacciones.** Los gráficos informan al pasar el cursor. Un clic no filtra salvo que lo pidan o la app ya lo hiciera (`onSelect`).
 - **Filtros, cifras y secciones que nadie pidió.** Propónlos aparte.
-- **Datos.** Un dato que falta es `null`, no cero. Ordena los períodos como fecha, no como texto (`2025-2` queda después de `2025-10`: usa `2025-02`), y no saltes ninguno. Compara períodos equivalentes: si el año va en noviembre, contra enero a noviembre, y dilo. Una razón agregada divide las sumas (personas ÷ plazas), no promedia porcentajes. Los textos y números de los ejemplos son de relleno.
+- **Datos.** Un dato que falta es `null`, no cero. Ordena los períodos como fecha, no como texto (`2025-2` queda después de `2025-10`: usa `2025-02`), y no saltes ninguno. Compara períodos equivalentes: si el año va en noviembre, contra enero a noviembre, y dilo. La variación de un KPI va contra el **período anterior** del mismo largo que el filtrado: mes contra mes, trimestre contra trimestre, año contra año; un mes a medias, contra los mismos días del anterior. En un negocio estacional, contra el mismo período del año anterior. Escribe en la cabecera cuál es («Variación contra mayo 2026») y cámbialo con el filtro. Si no hay uno comparable, `previous` es `null` y no hay flecha. Una razón agregada divide las sumas (personas ÷ plazas), no promedia porcentajes. Los textos y números de los ejemplos son de relleno.
 - **Botones y opciones rectos** en tableros y apps de trabajo: `ds-btn--rect` y `ds-segmented--rect`.
 - **Estilo.** Solo clases `ds-*` y `var(--ds-*)`: sin colores, tamaños ni sombras propias. Lo que no exista va en `@layer app` con prefijo `x-`. Páginas nuevas solo en modo claro, salvo que la persona pida modo oscuro (`ds.py find "modo oscuro"`). Sin logos ni datos internos.
 

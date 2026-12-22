@@ -212,12 +212,13 @@ def new(target, kind=""):
 
 # Decisions already taken by the DS. A page that takes them again is drifting, even if it looks fine.
 OWN_WORK = (
+    (r"\bds-kpi-status\b", "etiqueta de estado retirada: usa ChartKit.kpis (ds.py show kpi-strip)"),
     (r"\becharts\s*\.\s*init\s*\(|<v-chart\b|<VChart\b|\bnew\s+Chart\s*\(", "gráfico armado a mano: usa ChartKit.mount (ds.py find <pregunta>)"),
     (r"\btype\s*:\s*[\"'](?:line|bar|pie|scatter|heatmap|treemap|sankey|radar|gauge|funnel)[\"']", "serie de gráfico armada a mano: usa ChartKit.mount"),
-    (r"ChartKit\.(?!mount\b|format\b|types\b|version\b)\w+", "pieza interna de ChartKit: usa ChartKit.mount"),
+    (r"ChartKit\.(?!mount\b|kpis\b|format\b|types\b|version\b)\w+", "pieza interna de ChartKit: usa ChartKit.mount"),
     (r"[\"'\s]ds-combo--chip\b", "filtro armado a mano: usa DSFilters.bar (ds.py show filter-bar)"),
 )
-STATUS = r"\b(?:is-warn|is-danger|ds-kpi-status|ds-cell--(?:warning|danger|success)|ds-tone--(?:warning|danger|success)|ds-badge--(?:warning|danger)|signIsGood)\b|\btarget\s*:\s*\{\s*(?:value|label)\s*:[^}]*\b(?:value|label)\s*:|\balert\s*:\s*\{\s*(?:above|below|rule)\s*:|(?i:(?<![<\w-])meta\s*(?:[≥≤<>:=]\s*)?\d)|⚠"
+STATUS = r"\b(?:is-warn|is-danger|ds-kpi-status|ds-cell--(?:warning|danger|success)|ds-tone--(?:warning|danger|success)|ds-badge--(?:warning|danger)|signIsGood)\b|\btarget\s*:\s*\{\s*(?:value|label)\s*:[^}]*\b(?:value|label)\s*:|ChartKit\.kpis\([^;]*?\btarget\s*:|\bbetter\s*:\s*[\"'](?:up|down)[\"']\s*,\s*target\s*:|\bds-kpi-gap\b|\balert\s*:\s*\{\s*(?:above|below|rule)\s*:|(?i:(?<![<\w-])meta\s*(?:[≥≤<>:=]\s*)?\d)|⚠"
 KIT_FILES = {"ds.js", "ds.min.js", "ds-bi.js", "ds-kit.js", "ds-charts.js", "ds-filters.js", "ds-nav.js", "tokens.js", "charts.js", "patterns.js", "mount.js", "animaciones.js", "DsChart.js"}
 
 

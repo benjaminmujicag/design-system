@@ -15,7 +15,7 @@
   <div class="ds-masthead ds-shell-inner">
     <div class="ds-masthead-top"><div>
       <h1 class="ds-masthead-title">Dotación<em>.</em></h1>
-      <div class="ds-masthead-meta"><strong>Enero a junio de 2026</strong><span aria-hidden="true">|</span><span>Datos ficticios</span></div>
+      <div class="ds-masthead-meta"><strong>Enero a junio de 2026</strong><span aria-hidden="true">|</span><span id="versus"></span><span aria-hidden="true">|</span><span>Datos ficticios</span></div>
     </div></div>
     <div id="filters" aria-label="Filtros del tablero"></div>
   </div>
@@ -51,7 +51,7 @@ const centers = [
 ];
 const sum = list => list.reduce((total, n) => total + n, 0);
 const number = ChartKit.format();
-const percent = ChartKit.format({ scale: 100, decimals: 1, suffix: ' %' });
+const rate = { scale: 100, decimals: 1, suffix: ' %' }, percent = ChartKit.format(rate);
 const byId = id => document.getElementById(id);
 
 // 2. Filters. Centro depends on Región and keeps what is still valid.
@@ -69,11 +69,14 @@ const rank = ChartKit.mount(byId('rank'), 'ranking', { name: 'Personas', names: 
 function render({ month, center }) {
   const at = months.indexOf(month), rows = centers.filter(c => center.includes(c.name));
   const people = sum(rows.map(c => c.people[at])), seats = sum(rows.map(c => c.seats));
-  kpi([
-    ['Personas', rows.length ? number(people) : '–', 'Corte ' + month + ' 2026'],
-    ['Plazas', rows.length ? number(seats) : '–', 'En ' + rows.length + ' centros'],
-    ['Cobertura', seats ? percent(people / seats) : '–', 'Personas sobre plazas']
+  // The previous period has the length of the chosen one. The first month has none: no arrow.
+  const before = at && rows.length ? sum(rows.map(c => c.people[at - 1])) : null;
+  ChartKit.kpis(byId('kpis'), [
+    { label: 'Personas', value: rows.length ? people : null, previous: before },
+    { label: 'Plazas', value: rows.length ? seats : null },
+    { label: 'Cobertura', value: seats ? people / seats : null, previous: before && before / seats, format: rate, better: 'up' }
   ]);
+  byId('versus').textContent = at ? 'Variación contra ' + months[at - 1] + ' 2026' : 'Sin mes anterior para comparar';
   trend.update({ data: months.map((_, i) => rows.length ? sum(rows.map(c => c.people[i])) : null), highlight: [month] });
   rank.update({ names: rows.map(c => c.name), data: rows.map(c => c.people[at]) });
   byId('rankNote').textContent = byId('tableNote').textContent = 'Corte ' + month + ' 2026';
@@ -87,17 +90,6 @@ function render({ month, center }) {
       row.append(cell);
     });
     return row;
-  }));
-}
-function kpi(items) {
-  byId('kpis').replaceChildren(...items.map(([label, value, note]) => {
-    const item = document.createElement('article');
-    item.className = 'ds-kpi-item';
-    item.innerHTML = '<div class="ds-kpi-heading"><span class="ds-kpi-label"></span></div><strong class="ds-kpi-value"></strong><span class="ds-kpi-note"></span>';
-    item.querySelector('.ds-kpi-label').textContent = label;
-    item.querySelector('.ds-kpi-value').textContent = value;
-    item.querySelector('.ds-kpi-note').textContent = note;
-    return item;
   }));
 }
 DS.mount(document);

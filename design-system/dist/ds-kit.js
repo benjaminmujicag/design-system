@@ -2023,7 +2023,46 @@ kit.DS_TOKENS={
     }
   });
   addEventListener('afterprint', () => { printing = false; while (paper.length) paper.pop()(); });
-  Object.assign(ChartKit, { mount, format: formatter, types: Object.keys(TYPES) });
+  // A strip of figures. The figure never carries color: the change does, and the distance to a target if there is one.
+  // Each item: { label, value, format, previous, better: 'up' | 'down', target, note }. Without previous or target, nothing takes their place.
+  function kpis(el, items) {
+    el.classList.add('ds-kpi-strip');
+    el.replaceChildren(...items.map(item => {
+      const { label, value, format, previous, better, target, note } = item;
+      const extra = Object.keys(item).filter(k => !['label', 'value', 'format', 'previous', 'better', 'target', 'note'].includes(k));
+      if (extra.length) throw new TypeError('kpis no admite ' + extra.join(', ') + '. Opciones: label, value, format, previous, better, target, note');
+      if (better != null && !['up', 'down'].includes(better)) throw new TypeError("kpis: better es 'up' si subir es bueno o 'down' si es malo. Si no está claro, omítelo");
+      if (target != null && !(isNumber(target) && better)) throw new TypeError("kpis: target es un número y necesita better ('up' o 'down')");
+      const write = formatter(format), rate = String(format?.suffix ?? '').includes('%');
+      const points = formatter({ ...format, sign: false, suffix: '\u00a0pts' });
+      const box = node('article', 'ds-kpi-item'), heading = node('div', 'ds-kpi-heading'), row = node('div', 'ds-kpi-row');
+      heading.append(node('span', 'ds-kpi-label', label));
+      row.append(node('strong', 'ds-kpi-value', isNumber(value) ? write(value) : '–'));
+      box.append(heading, row);
+      if (isNumber(value) && isNumber(previous)) {
+        // Percentages change in points; amounts, in percent, unless there is no base to divide by.
+        const gap = value - previous, size = Math.abs(gap);
+        const change = rate ? points(size) : previous > 0 ? formatter({ scale: 100, decimals: 1, suffix: '\u00a0%' })(size / previous) : write(size);
+        const flat = !gap || !/[1-9]/.test(change), delta = node('span', 'ds-kpi-delta' + (flat || !better ? '' : gap > 0 === (better === 'up') ? ' is-good' : ' is-bad'));
+        if (flat) delta.textContent = 'Sin cambio';
+        else {
+          const arrow = node('span', '', gap > 0 ? '↑' : '↓');
+          arrow.setAttribute('aria-hidden', 'true');
+          delta.append(arrow, node('span', 'ds-sr-only', gap > 0 ? 'Subió' : 'Bajó'), ' ' + change);
+        }
+        row.append(delta);
+      }
+      if (isNumber(value) && target != null) {
+        const line = node('span', 'ds-kpi-note'), out = better === 'up' ? value < target : value > target, far = Math.abs(value - target), apart = rate ? points(far) : write(far), goal = write(target).replace(/,0+(?!\d)/, '');
+        if (out && !/[1-9]/.test(apart)) line.textContent = 'Justo en la meta de ' + goal; // never «0,0 pts over»
+        else if (out) line.append(node('span', 'ds-kpi-gap', apart), (better === 'up' ? ' bajo' : ' sobre') + ' la meta de ' + goal);
+        else line.textContent = 'Cumple la meta de ' + goal;
+        box.append(line);
+      } else if (note) box.append(node('span', 'ds-kpi-note', note));
+      return box;
+    }));
+  }
+  Object.assign(ChartKit, { mount, kpis, format: formatter, types: Object.keys(TYPES) });
 })();
 
 if (own) globalThis.DSCharts = own;
