@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dotación</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../dist/ds-bi.css">
+</head>
+<body>
+<header class="ds-app-shell">
+  <div class="ds-area-bar"><div class="ds-shell-inner">
+    <div class="ds-area-signature"><span class="ds-area-kicker">Área</span><span class="ds-area-divider" aria-hidden="true"></span><span class="ds-area-sub">Equipo</span></div>
+  </div></div>
+  <div class="ds-masthead ds-shell-inner">
+    <div class="ds-masthead-top"><div>
+      <h1 class="ds-masthead-title">Dotación<em>.</em></h1>
+      <div class="ds-masthead-meta"><strong>Enero a junio de 2026</strong><span aria-hidden="true">|</span><span>Datos ficticios</span></div>
+    </div></div>
+    <div id="filters" aria-label="Filtros del tablero"></div>
+  </div>
+</header>
+<main class="ds-page ds-shell-inner">
+  <div class="ds-kpi-strip" id="kpis" aria-label="Indicadores"></div>
+  <div class="ds-grid-2">
+    <section class="ds-panel"><div class="ds-panel-head"><h2>Personas por mes</h2><span class="ds-muted">Semestre completo</span></div><div id="trend"></div></section>
+    <section class="ds-panel"><div class="ds-panel-head"><h2>Personas por centro</h2><span class="ds-muted" id="rankNote"></span></div><div id="rank"></div></section>
+  </div>
+  <section class="ds-panel">
+    <div class="ds-panel-head"><h2>Detalle por centro</h2><span class="ds-muted" id="tableNote"></span></div>
+    <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Detalle por centro">
+      <table class="ds-table ds-table--compact ds-table--sticky-col">
+        <thead><tr><th>Centro</th><th>Región</th><th class="ds-num">Personas</th><th class="ds-num">Plazas</th><th class="ds-num">Cobertura</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="../../graficos/vendor/echarts.min.js"></script>
+<script src="../dist/ds-bi.js"></script>
+<script>
+// 1. Data. One row per center; people holds one value per month.
+const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'];
+const centers = [
+  { name: 'Bosque', region: 'Sur', seats: 90, people: [80, 82, 85, 84, 87, 89] },
+  { name: 'Lago', region: 'Sur', seats: 70, people: [61, 62, 64, 63, 64, 65] },
+  { name: 'Pampa', region: 'Norte', seats: 95, people: [84, 86, 88, 87, 89, 91] },
+  { name: 'Puerto', region: 'Norte', seats: 80, people: [73, 75, 77, 76, 78, 80] },
+  { name: 'Parque', region: 'Centro', seats: 135, people: [117, 121, 124, 122, 126, 127] },
+  { name: 'Valle', region: 'Centro', seats: 110, people: [100, 104, 105, 105, 106, 108] }
+];
+const sum = list => list.reduce((total, n) => total + n, 0);
+const number = ChartKit.format();
+const percent = ChartKit.format({ scale: 100, decimals: 1, suffix: ' %' });
+const byId = id => document.getElementById(id);
+
+// 2. Filters. Centro depends on Región and keeps what is still valid.
+const filters = DSFilters.bar(byId('filters'), [
+  { key: 'month', label: 'Corte', options: months, selected: 'Jun', single: true },
+  { key: 'region', label: 'Región', options: ['Norte', 'Centro', 'Sur'], feminine: true },
+  { key: 'center', label: 'Centro', search: true, options: chosen => centers.filter(c => chosen.region.includes(c.region)).map(c => c.name) }
+], render);
+
+// 3. Charts. Everything visual is already decided; here go only data and names.
+const trend = ChartKit.mount(byId('trend'), 'una-linea', { name: 'Personas', labels: months, data: months.map(() => null) });
+const rank = ChartKit.mount(byId('rank'), 'ranking', { name: 'Personas', names: [], data: [] });
+
+// 4. One function redraws the page for any filter.
+function render({ month, center }) {
+  const at = months.indexOf(month), rows = centers.filter(c => center.includes(c.name));
+  const people = sum(rows.map(c => c.people[at])), seats = sum(rows.map(c => c.seats));
+  kpi([
+    ['Personas', rows.length ? number(people) : '–', 'Corte ' + month + ' 2026'],
+    ['Plazas', rows.length ? number(seats) : '–', 'En ' + rows.length + ' centros'],
+    ['Cobertura', seats ? percent(people / seats) : '–', 'Personas sobre plazas']
+  ]);
+  trend.update({ data: months.map((_, i) => rows.length ? sum(rows.map(c => c.people[i])) : null), highlight: [month] });
+  rank.update({ names: rows.map(c => c.name), data: rows.map(c => c.people[at]) });
+  byId('rankNote').textContent = byId('tableNote').textContent = 'Corte ' + month + ' 2026';
+  byId('rows').replaceChildren(...[...rows].sort((a, b) => b.people[at] - a.people[at]).map(c => {
+    const row = document.createElement('tr');
+    [c.name, c.region, number(c.people[at]), number(c.seats), percent(c.people[at] / c.seats)].forEach((text, i) => {
+      const cell = document.createElement(i ? 'td' : 'th');
+      if (!i) cell.scope = 'row';
+      if (i > 1) cell.className = 'ds-num';
+      cell.textContent = text;
+      row.append(cell);
+    });
+    return row;
+  }));
+}
+function kpi(items) {
+  byId('kpis').replaceChildren(...items.map(([label, value, note]) => {
+    const item = document.createElement('article');
+    item.className = 'ds-kpi-item';
+    item.innerHTML = '<div class="ds-kpi-heading"><span class="ds-kpi-label"></span></div><strong class="ds-kpi-value"></strong><span class="ds-kpi-note"></span>';
+    item.querySelector('.ds-kpi-label').textContent = label;
+    item.querySelector('.ds-kpi-value').textContent = value;
+    item.querySelector('.ds-kpi-note').textContent = note;
+    return item;
+  }));
+}
+DS.mount(document);
+render(filters.values());
+</script>
+</body>
+</html>

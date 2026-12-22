@@ -12,6 +12,8 @@
     padding: var(--ds-space-5) clamp(1rem, 3vw, 1.75rem) var(--ds-space-6);
     display: flex; flex-direction: column; gap: var(--ds-space-4);
   }
+  /* A tab panel spaces its panels like the page does. */
+  .ds-page [role=tabpanel]:not([hidden]):has(> :is(.ds-panel, .ds-grid-2, .ds-kpi-strip)) { display: flex; flex-direction: column; gap: var(--ds-space-4); }
   .ds-page.ds-shell-inner { max-width: 84rem; padding-inline: clamp(var(--ds-space-4), 3vw, 1.75rem); }
   .ds-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: var(--ds-space-4); }
   .ds-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11.5rem),1fr)); gap: var(--ds-space-3); }
@@ -21,6 +23,13 @@
   }
   .ds-grid > *, .ds-kpi-grid > *, .ds-grid-2 > *, .ds-row > *, .ds-col > * { min-width: 0; }
   .ds-defer { content-visibility: auto; contain-intrinsic-size: auto 32rem; }
+  @media print {
+    * { print-color-adjust: exact; }
+    :is(.ds-panel, .ds-card, .ds-kpi, .ds-kpi-strip, .ds-alert, tr) { break-inside: avoid; }
+    :is(h2, h3, .ds-panel-head) { break-after: avoid; }
+    [data-ds-nav] { position: static; }
+    .ds-toast { display: none; }
+  }
   [data-motion="reduced"], [data-motion="reduced"] *,
   [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
     animation: none !important; transition: none !important; scroll-behavior: auto !important;

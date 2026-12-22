@@ -138,6 +138,40 @@
       else list[i - 1].focus();
     });
 
+    // Sideways only: scrollIntoView could also move the page.
+    function showTab(list, tab) {
+      const box = list.getBoundingClientRect(), at = tab.getBoundingClientRect();
+      if (at.left < box.left) list.scrollLeft -= box.left - at.left + 16;
+      else if (at.right > box.right) list.scrollLeft += at.right - box.right + 16;
+    }
+    for (const tab of root.querySelectorAll('[data-ds-tabs] [aria-selected=true]')) showTab(tab.closest('[data-ds-tabs]'), tab);
+    // Opt-in with data-ds-tabs: an app with its own tabs keeps them.
+    function openTab(list, tab) {
+      for (const t of list.querySelectorAll('[role=tab]')) {
+        t.setAttribute('aria-selected', String(t === tab));
+        t.tabIndex = t === tab ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = t !== tab;
+      }
+      showTab(list, tab);
+      list.dispatchEvent(new CustomEvent('ds-tab', { bubbles: true, detail: tab.getAttribute('aria-controls') }));
+    }
+    root.addEventListener('click', ev => {
+      const tab = ev.target.closest?.('[data-ds-tabs] [role=tab]:not([aria-disabled=true])');
+      if (tab) openTab(tab.closest('[data-ds-tabs]'), tab);
+    }, { signal });
+    root.addEventListener('keydown', ev => {
+      const tab = ev.target.closest?.('[data-ds-tabs] [role=tab]');
+      if (!tab || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      const list = tab.closest('[data-ds-tabs]'), tabs = [...list.querySelectorAll('[role=tab]:not(:disabled,[aria-disabled=true])')], i = tabs.indexOf(tab);
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
+      if (to === undefined) return;
+      ev.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      next.focus();
+      openTab(list, next);
+    }, { signal });
+
     function clearIndicator(group) {
       group.classList.remove('is-sliding');
       group.querySelector('[data-ds-pill]')?.remove();

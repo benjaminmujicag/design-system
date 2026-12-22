@@ -272,7 +272,7 @@ function sheet(id) {
   const c = charts[id];
   return `<main class="ds-page ds-shell-inner x-page">
 <section class="ds-panel" aria-label="Ejemplo"><div class="x-body"><picture><source width="${sw}" height="${sh}" media="(width < 48rem)" srcset="graficos/thumbs/${id}-small.webp"><img class="x-big" width="${lw}" height="${lh}" src="graficos/thumbs/${id}-large.webp" alt="Ejemplo con datos ficticios: ${low(c.title)}"></picture></div></section>
-<section class="ds-card" aria-label="Cuándo usarlo"><dl class="x-facts">
+<section class="ds-panel" aria-label="Cuándo usarlo"><dl class="x-facts x-body">
 <div><dt>Úsalo para</dt><dd>${c.use}</dd></div>
 <div><dt>Evítalo para</dt><dd>${c.avoid}</dd><dd>Mejor: <a class="ds-link ds-link--inline" href="${link(c.instead)}">${low(charts[c.instead].title)}</a>.</dd></div>
 <div><dt>Qué datos necesita</dt><dd>${c.needs}</dd></div>

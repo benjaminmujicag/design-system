@@ -1,6 +1,6 @@
 /* ds tokens (generated). Fallback for charts without DOM. */
 globalThis.DS_TOKENS={
- "version": "1.5.0",
+ "version": "1.7.0",
  "static": {
   "font": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
   "font-head": "\"Inter Tight\", \"Inter\", system-ui, sans-serif",

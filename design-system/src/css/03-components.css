@@ -69,6 +69,8 @@
     & a:hover { background: var(--ds-info-bg); color: var(--ds-heading); }
     & [aria-current] { font-weight: 600; background: var(--ds-info-bg); color: var(--ds-heading); }
   }
+  .ds-panel > .ds-filter-bar { padding: var(--ds-space-3) var(--ds-space-4); }
+  .ds-panel > .ds-search { margin: var(--ds-space-3) var(--ds-space-4); }
   .ds-segmented {
     flex-wrap: nowrap; white-space: nowrap; flex-shrink: 0;
     padding: 3px; gap: 2px;
@@ -152,6 +154,13 @@
   :is(.ds-tabs, .ds-segmented) :is(button,a) { color: var(--ds-text-secondary); }
   .ds-tabs :is(button,a):is(:hover,.active,[aria-selected=true],[aria-current=page],[aria-pressed=true]),
   .ds-segmented :is(button,a):hover:not(.active,[aria-selected=true],[aria-pressed=true]) { color: var(--ds-heading); }
+  /* On a phone the views stay on one line and slide. */
+  @media (width < 48rem) {
+    .ds-page > .ds-tabs {
+      flex-wrap: nowrap; overflow: auto hidden; scrollbar-width: none; padding-bottom: 1px;
+      & > :is(button,a) { flex: none; &:focus-visible { outline-offset: -3px; } }
+    }
+  }
   .ds-tabs :is(button,a) {
     position: relative; padding-inline: .75rem; border-radius: var(--ds-radius-sm) var(--ds-radius-sm) 0 0;
     &::after {
@@ -603,11 +612,12 @@
     &:disabled { color: var(--ds-text-tertiary); cursor: default; }
     &[hidden] { display: none; }
   }
-  /* Takes its room even while there is nothing to reset. */
+  /* Takes its room even while there is nothing to reset. On a phone that room is an empty row: there it goes away. */
   .ds-btn--reset {
     color: var(--ds-heading);
     &::after { content: "×"; font-size: var(--ds-font-size-lg); line-height: 1; font-weight: 400; }
     &:disabled { visibility: hidden; }
+    @media (max-width: 600px) { &:disabled { display: none; } }
   }
   .ds-chip-key { color: var(--ds-text-secondary); font-weight: 500; white-space: nowrap; }
   .ds-chip-key::after { content: " ·"; }
@@ -617,7 +627,9 @@
     & :is(button,a) { min-height: 26px; padding: var(--ds-space-1) var(--ds-space-3); border-radius: calc(var(--ds-space-2) - 2px); font-size: var(--ds-font-size-xs); font-weight: 500; }
     & :is(.active,[aria-pressed=true],[aria-selected=true]) { background: none; color: var(--ds-heading); -webkit-text-stroke: .45px; border-color: var(--ds-heading); box-shadow: none; }
   }
-  .ds-segmented { position: relative; }
+  .ds-segmented { position: relative; max-width: 100%; }
+  /* On a narrow screen every option stays in sight, in two rows if needed, instead of pushing the page sideways. */
+  @media (max-width: 900px) { .ds-segmented { flex-wrap: wrap; border-radius: var(--ds-space-3); } .ds-segmented--rect { border-radius: var(--ds-space-2); } }
   .ds-segmented > [data-ds-pill] {
     position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0;
     border-radius: var(--ds-radius-pill); background: var(--ds-elevated);
@@ -629,11 +641,16 @@
   .ds-segmented--rect > [data-ds-pill] { background: none; border-color: var(--ds-heading); border-radius: calc(var(--ds-space-2) - 2px); box-shadow: none; }
   .ds-segmented.is-sliding > :is(button,a) { position: relative; z-index: 1; }
   .ds-segmented.is-sliding > :is(.active,[aria-pressed=true],[aria-selected=true]) { background: transparent; border-color: transparent; box-shadow: none; }
+  /* A dashboard (header with filters) uses one shape everywhere, dialogs and notices included. */
+  :where(:root:has(:is(body, #app, #root) > .ds-app-shell .ds-filter-bar)) {
+    & :is(.ds-btn, .ds-toast) { border-radius: var(--ds-space-2); }
+    & .ds-empty { border-radius: var(--ds-radius-sm); }
+  }
   .ds-panel { min-width: 0; background: var(--ds-elevated); border: 1px solid var(--ds-stroke); border-radius: var(--ds-radius-sm); }
   .ds-panel-head {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-3);
     padding: var(--ds-space-3) var(--ds-space-4); border-bottom: 1px solid var(--ds-stroke-tertiary);
-    & :is(h2,h3) { font: 600 var(--ds-font-size-lg)/1.2 var(--ds-font-head); }
+    & :is(h2,h3) { font: 600 var(--ds-font-size-lg)/1.2 var(--ds-font-head); letter-spacing: 0; }
     & .ds-muted { font-size: var(--ds-font-size-xs); }
   }
   @media (width < 64rem) {

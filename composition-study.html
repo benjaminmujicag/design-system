@@ -61,7 +61,7 @@ const data=[[62,65,63,82,59,76],[58,54,60,63,68,72],[43,51,47,55,51,59],[78,75,8
 
 let palette=th.color;
 const pct=v=>v.toFixed(1).replace('.',',')+'\u00a0%';
-const signed=v=>(v>0?'+':'')+pct(v);
+const signed=v=>(v>0?'+':v<0?'−':'')+pct(Math.abs(v));
 function snapshot(m){
  const total=data.reduce((sum,row)=>sum+row[m],0);
  const rows=data.map((row,i)=>({i,name:names[i],value:row[m],share:100*row[m]/total,delta:100*(row[m]/row[m-1]-1)})).sort((a,b)=>b.value-a.value);
@@ -83,7 +83,7 @@ function network(m){
    const value=sales(m),prev=sales(m-1);
    return {name:'Tienda '+pad(code),value,prev,delta:100*(value/prev-1)};
   });
-  return aggregate('HOP '+pad(i+1),stores);
+  return aggregate('Grupo '+pad(i+1),stores);
  });
  return aggregate('Red',hops);
 }
@@ -117,10 +117,10 @@ function drawMap(){
  el('next').disabled=index>=groups.length-1;
  el('prev').onclick=()=>open(groups[index-1]);
  el('next').onclick=()=>open(groups[index+1]);
- const count=group.children.length+(index<0?' HOPs':' tiendas');
+ const count=group.children.length+(index<0?' grupos':' tiendas');
  el('summary').textContent=months[month]+' · '+group.name+' · '+count+' · '+money(group.value)+' · '+signed(group.delta);
  el('guide').textContent='Área por ventas · Variación frente a '+months[month-1]+' · A mayor cambio, mayor intensidad.';
- const hint=index<0?'Selecciona un HOP para ver sus tiendas.':'Pasa el cursor o usa Tab para consultar cada tienda.';
+ const hint=index<0?'Selecciona un grupo para ver sus tiendas.':'Pasa el cursor o usa Tab para consultar cada tienda.';
  el('detail').textContent=hint;
  const describe=item=>group.name+' · '+item.name+' · '+months[month]+' '+money(item.value)+' · '+months[month-1]+' '+money(item.prev)+' · '+signed(item.delta);
  const content=item=>({title:item.name,rows:[{name:'Ventas',value:money(item.value)},{name:'Del total',value:pct(100*item.value/group.value)},{name:'Ventas '+months[month-1],value:money(item.prev)},{name:'Variación',value:signed(item.delta)}]});

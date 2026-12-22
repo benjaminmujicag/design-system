@@ -2,6 +2,8 @@
 
   python scripts/build.py [--strict]          -> dist/
   python scripts/build.py inline in.html out.html  -> standalone HTML (GAS-safe)
+  python scripts/build.py kit <carpeta> [--ds]  -> what an app needs to carry in its own folder: charts, ECharts and the Vue component;
+                                                  --ds adds the whole DS (ds.css, ds.min.js, ds-filters.js)
 """
 import gzip
 import html
@@ -75,6 +77,24 @@ def tokens_css(t):
         out.append(f'[data-brand="{name}"]{{--{p}-brand:{b["color"]};--{p}-on-brand:{b["on"]};--{p}-brand-text:{b["text"]};}}')
     out.append("}")
     return "\n".join(out) + "\n"
+
+
+def kit_tokens(t):
+    """What the approved charts need and an older DS may lack or define differently. Font, text and surfaces stay the app's."""
+    own = lambda theme: {k: v for k, v in theme.items() if re.fullmatch(r"primary|accent|cat-\d", k)}
+    rest = lambda theme: {k: v for k, v in theme.items() if k not in own(theme)}
+    sizes = {k: v for k, v in t["static"].items() if re.match(r"font-size|space|dur|ease|spring", k)}
+    p = t["prefix"]
+    return (f".gx-mount{{{decls(sizes, p)}{decls(own(resolved_theme(t, 'light')), p)}}}\n"
+            f".gx-mount[data-ds-dark]{{{decls(own(resolved_theme(t, 'dark')), p)}}}\n"
+            # An app without any DS color: mount.js marks it and sets the surface it finds behind the chart.
+            f".gx-mount[data-ds-bare]{{{decls(rest(resolved_theme(t, 'light')), p)}}}\n"
+            f".gx-mount[data-ds-bare][data-ds-dark]{{{decls(rest(resolved_theme(t, 'dark')), p)}}}\n")
+
+
+def tip_css():
+    css = (ROOT / "src/css/04-dataviz.css").read_text(encoding="utf-8")
+    return "@layer dataviz{\n" + css[css.index("  .ds-chart-tip {"):css.index("  .ds-table--exceptions :is(th,td)")] + "}\n"
 
 
 def tokens_js(t):
@@ -175,10 +195,25 @@ def read_all(paths):
     return "\n".join(p.read_text(encoding="utf-8") for p in paths)
 
 
-def build(strict=False):
+def copy_kit(outputs, target, whole):
+    """Write the kit into an app, straight from the sources: no path to this computer stays in the app."""
+    names = ["ds-kit.css", "ds-kit.js"] + (["ds.css", "ds.min.js", "ds-filters.js"] if whole else [])
+    files = {name: outputs[name] for name in names}
+    files["echarts.min.js"] = (ROOT.parent / "graficos/vendor/echarts.min.js").read_text(encoding="utf-8")
+    files["DsChart.js"] = (ROOT / "vue/DsChart.js").read_text(encoding="utf-8")
+    target.mkdir(parents=True, exist_ok=True)
+    for name, text in files.items():
+        (target / name).write_text(text, encoding="utf-8", newline="\n")
+    print(f"OK kit en {target}:", ", ".join(files))
+    print("Se carga en este orden: ds-kit.css, echarts.min.js, ds-kit.js. DsChart.js es solo para Vue. Para actualizarlo, repite el comando.")
+    return 0
+
+
+def build(strict=False, kit_to=None, whole=False):
     t = load()
     dist = ROOT / "dist"
-    dist.mkdir(exist_ok=True)
+    if not kit_to:
+        dist.mkdir(exist_ok=True)
     css_files = sorted(p for p in (ROOT / "src" / "css").glob("0*.css"))
     fx = ROOT / "src" / "css" / "ds-fx.css"
     js = ROOT / "src" / "js" / "ds.js"
@@ -206,9 +241,25 @@ def build(strict=False):
     outputs["tokens.js"] = tokens_js(t)
     outputs["ds.css"] = LAYERS + "\n" + outputs["tokens.css"] + read_all(css_files)
     outputs["ds.min.css"] = minify_css(outputs["ds.css"])
+    # One script and one style for BI pages: DS, filters, navigation and the approved charts.
+    kit = ROOT.parent / "graficos" / "src"
+    parts = [kit / n for n in ("charts.js", "patterns.js", "mount.js", "charts.css", "patterns.css")]
+    if all(p.exists() for p in parts) and js.exists():
+        charts = "\n".join([outputs["tokens.js"], outputs["ds-charts.js"], *(p.read_text(encoding="utf-8") for p in parts[:3])])
+        # Charts for an app that keeps its DS version: own palette and sizes, and its globals untouched.
+        outputs["ds-kit.js"] = ("(() => {\nconst kit = {}, own = globalThis.DSCharts, before = globalThis.ChartKit;\n" + charts.replace("globalThis.DS_TOKENS", "kit.DS_TOKENS")
+                                + "\nif (own) globalThis.DSCharts = own;\nif (before) globalThis.ChartKit = { ...globalThis.ChartKit, ...before, mount: globalThis.ChartKit.mount, format: globalThis.ChartKit.format, types: globalThis.ChartKit.types };\n})();\n")
+        outputs["ds-kit.css"] = kit_tokens(t) + tip_css() + read_all(parts[3:])
+        outputs["ds-bi.js"] = "\n".join([outputs["ds.min.js"], outputs["ds-filters.js"], outputs["ds-nav.js"], charts])
+        outputs["ds-bi.css"] = outputs["ds.css"] + "\n" + read_all(parts[3:])
+    elif strict:
+        print("FAIL missing graficos/src for ds-bi")
+        return 1
     for name, text in outputs.items():
         if name.endswith(".js") and find_js_string_slashes(text, 1):
             raise ValueError(f"{name}: '//' inside a string literal (GAS unsafe)")
+    if kit_to:
+        return copy_kit(outputs, Path(kit_to), whole)
     catalog = ROOT / "catalog.json"
     template = ROOT / "showcase/template.html"
     files = {dist / name: text for name, text in outputs.items()}
@@ -249,18 +300,19 @@ class AssetParser(HTMLParser):
         name = Path(parts.path).name
         if name == "ds.js":
             name = "ds.min.js"
-        if name == "ds.min.js":
+        if name in ("ds.min.js", "ds-bi.js"):
             if self.core_seen:
                 raise ValueError("Duplicate DS core")
             self.core_seen = True
-        assets = {"script": {"ds.min.js", "ds-filters.js", "ds-charts.js", "ds-nav.js", "tokens.js"},
-                  "link": {"ds.css", "ds.min.css", "ds-fx.css", "tokens.css"}}
+        assets = {"script": {"ds.min.js", "ds-filters.js", "ds-charts.js", "ds-nav.js", "tokens.js", "ds-bi.js", "ds-kit.js", "echarts.min.js"},
+                  "link": {"ds-bi.css", "ds-kit.css", "ds.css", "ds.min.css", "ds-fx.css", "tokens.css"}}
         if name not in assets[tag]:
             raise ValueError(f"Bundle local dependency before inline: {url}")
         line, col = self.getpos()
         start = self.starts[line - 1] + col
         end = start + len(self.get_starttag_text())
-        text = (ROOT / "dist" / name).read_text(encoding="utf-8")
+        home = ROOT.parent / "graficos" / "vendor" if name == "echarts.min.js" else ROOT / "dist"
+        text = (home / name).read_text(encoding="utf-8")
         if tag == "script":
             close = re.match(r"\s*</script\s*>", self.page[end:], re.I)
             if not close or attr.get("type") == "module" or "async" in attr or "defer" in attr:
@@ -274,13 +326,15 @@ class AssetParser(HTMLParser):
 
 
 def inline(src, dst):
-    page = Path(src).read_text(encoding="utf-8")
+    raw = Path(src).read_bytes().decode("utf-8")
+    eol = "\r\n" if raw.count("\r\n") * 2 > raw.count("\n") else "\n"  # keep the file's own line ends
+    page = raw.replace("\r\n", "\n")
     parser = AssetParser(page)
     parser.feed(page)
     parser.close()
     for start, end, replacement in reversed(parser.edits):
         page = page[:start] + replacement + page[end:]
-    Path(dst).write_text(page, encoding="utf-8", newline="\n")
+    Path(dst).write_text(page, encoding="utf-8", newline=eol)
     print("OK inline:", dst, len(page), "B")
     return 0
 
@@ -289,6 +343,11 @@ def main():
     a = sys.argv[1:]
     if a and a[0] == "inline" and len(a) == 3:
         sys.exit(inline(a[1], a[2]))
+    if a and a[0] == "kit" and (len(a) == 2 or a[2:] == ["--ds"]) and not a[1].startswith("-"):
+        sys.exit(build(kit_to=a[1], whole="--ds" in a))
+    if a not in ([], ["--strict"]):
+        print(__doc__)
+        sys.exit(2)
     sys.exit(build("--strict" in a))
 
 if __name__ == "__main__":

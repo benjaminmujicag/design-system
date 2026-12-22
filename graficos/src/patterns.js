@@ -27,7 +27,7 @@
    const description=bins.map((n,i)=>range(i)+' · '+n +' '+name.toLowerCase()).join(', ');
    return {option,table,description,max,lo};
   }
-  function relationship(k,{data:stores,width,selected=-1,interactive=false,trend,target,rate,xAxis={},yAxis={},xTitle='',sizeBase=100,
+  function relationship(k,{data:stores,width,selected=-1,interactive=false,names=false,trend,target,rate,xAxis={},yAxis={},xTitle='',sizeBase=100,
    horizontal=['X inferior','X superior'],vertical=['Y superior','Y inferior'],
    tip=([name,x,y,s])=>DSCharts.tip({title:name,rows:[{name:'X',value:x},{name:'Y',value:y},...(k===1?[{name:'Tamaño',value:s}]:[])]})},th=DSCharts.theme()){
    if(k===2&&![target,rate].every(Number.isFinite))throw new RangeError('Two explicit quadrant references required');
@@ -46,7 +46,8 @@
      graphic:quad?corners:[],tooltip:{...th.tooltip,trigger:'item',confine:true,formatter:p=>tip(stores[p.dataIndex])},
      xAxis:DSCharts.valueAxis({...xAxis,name:xTitle,nameLocation:'middle',nameGap:quad?94:34,nameTextStyle:{color:th.heading}},th),
      yAxis:DSCharts.valueAxis({...yAxis},th),
-     series:[{type:'scatter',cursor:interactive?'pointer':'default',markLine:quad||k===0&&trend?marks:undefined,data,encode:{x:0,y:1},emphasis:{disabled:true}}]};
+     series:[{type:'scatter',cursor:interactive?'pointer':'default',
+      label:{show:names,formatter:p=>p.name,position:'top',distance:5,fontSize:12,fontWeight:600,color:th.heading,textBorderColor:th.backgroundColor,textBorderWidth:3,opacity:1},z:6,labelLayout:{hideOverlap:true},markLine:quad||k===0&&trend?marks:undefined,data,encode:{x:0,y:1},emphasis:{disabled:true}}]};
   }
   const scatter=(opts,th)=>relationship(0,opts,th);
   const bubbles=(opts,th)=>relationship(1,opts,th);
@@ -63,7 +64,7 @@
       itemStyle:{borderColor:th.backgroundColor,borderWidth:2},emphasis:{disabled:true},
       labelLine:{length:small?9:17,length2:small?5:15,lineStyle:{color:th.tones.neutral}},
       label:{color:th.heading,fontSize:small?11:14,fontWeight:600,formatter:p=>p.name+(small?'\n':' · ')+prefix+number(p.value)},
-      data:rows.map((r,i)=>({name:r.name,value:r.value,itemStyle:{color:palette[r.i??i]}}))}]};
+      data:rows.map((r,i)=>({name:r.name,value:r.value,itemStyle:{color:palette[r.i??i]},...(r.value===0&&total>0?{label:{show:false},labelLine:{show:false}}:{})}))}]};  // an empty part has no slice to point at
    }
   // Center the combined ink bounds of the amount and unit, not their baselines.
   function centerText(canvas,width,height,total,number,prefix,unit,th){
@@ -98,31 +99,41 @@
    const dx=w>=h?w*a/sum:w,dy=w>=h?h:h*a/sum;
    return layout(items.slice(0,i),dx,dy,x,y).concat(layout(items.slice(i),w>=h?w-dx:w,w>=h?h:h-dy,w>=h?x+dx:x,w>=h?y:y+dy));
   }
-  function shade(delta,limit,th){
-   const tone=delta>0?th.tones.success:delta<0?th.tones.danger:th.tones.neutral;
-
+  function shade(delta,limit,th,invert){
+   const sign=invert?-delta:delta,tone=sign>0?th.tones.success:sign<0?th.tones.danger:th.tones.neutral;
    const ratio=.06+.26*Math.min(1,Math.abs(delta)/limit);
    return [ratio,ratio+.07].map(part=>DSCharts.mix(tone,part,th.backgroundColor));
   }
   function bySize(items){
    return [...items].sort((a,b)=>b.value-a.value);
   }
-  function treemap(panel,{items,limit,describe,content,open,signed=String,money=String},th=DSCharts.theme()){
+  // Parts too small to read go together in one box, instead of making the whole map taller.
+  function gather(items,count){
+   const sorted=bySize(items),tail=sorted.slice(-count),value=tail.reduce((s,i)=>s+i.value,0),before=tail.reduce((s,i)=>s+i.value/(1+(i.delta||0)/100),0);
+   return [...sorted.slice(0,-count),{name:'Otros ('+count+')',value,delta:Number.isFinite(before)&&before?100*(value/before-1):0,rest:tail.map(i=>i.name),children:tail}];
+  }
+  function treemap(panel,{items,limit,invert=false,nested=false,describe,content,open,signed=String,money=String},th=DSCharts.theme()){
    panel.replaceChildren();
    const width=panel.clientWidth;
    if(!width||!items.length)return;
    let height=panel.clientHeight;
-   const sorted=bySize(items);
+   const base=height,sorted=bySize(items);
    let boxes=layout(sorted,width,height);
-   while(height<850&&boxes.some(b=>b.w<80||b.h<52)){
+   const tiny=()=>boxes.some(b=>b.w<80||b.h<52);
+   while(height<(nested?700:520)&&tiny()){
     height+=40;
     boxes=layout(sorted,width,height);
+   }
+   // The fewest parts that make every box readable; none is hidden, the box opens them.
+   if(!nested&&items.length>2&&tiny()){
+    height=base;
+    for(let count=2;count<items.length&&tiny();count++)boxes=layout(bySize(gather(items,count)),width,height);
    }
    panel.style.height=height+'px';
    const tip=DSCharts.floatingTip(panel);
    for(const {item,x,y,w,h} of boxes){
-    const tile=document.createElement(item.children&&open?'button':'div');
-    const [rest,active]=shade(item.delta,limit,th);
+    const tile=document.createElement(item.children&&open&&!(nested&&item.rest)?'button':'div');
+    const [rest,active]=shade(item.delta,limit,th,invert);
     const mini=w<156||h<88;
     tile.className='x-tile'+(mini?' x-mini':'');
     Object.assign(tile.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',color:th.heading});
@@ -133,7 +144,7 @@
      const label=document.createElement(tag);label.textContent=text;tile.append(label);
     }
     tip.bind(tile,content(item));
-    if(item.children&&open)tile.onclick=()=>open(item);
+    if(tile.tagName==='BUTTON')tile.onclick=()=>open(item);
     else tile.tabIndex=0;
     panel.append(tile);
     // Keep the amount whenever the box has room for it.
@@ -141,16 +152,16 @@
     if(amount.offsetWidth+14>w||tall+8>h)amount.remove();
    }
   }
-  function heatColor(v,k,th,limit=k===1?20:25){
+  function heatColor(v,k,th,limit=k===1?20:25,invert=false){
   const mix=(color,ratio)=>DSCharts.mix(color,ratio,th.backgroundColor);
-  const fill=(v,k)=>{const {accent,success,danger}=th.tones;return k===1?mix(v<0?danger:success,Math.min(1,Math.abs(v)/limit)*.82):mix(accent,k===2?[.04,.24,.45,.7,1][Math.min(4,Math.max(0,Math.floor(5*v/limit)))]:Math.max(0,Math.min(1,v/limit)))};
+  const fill=(v,k)=>{const {accent,success,danger}=th.tones;return k===1?mix((v<0)!==invert?danger:success,Math.min(1,Math.abs(v)/limit)*.82):mix(accent,k===2?[.04,.24,.45,.7,1][Math.min(4,Math.max(0,Math.floor(5*v/limit)))]:Math.max(0,Math.min(1,v/limit)))};
   return fill(v,k);
   }
   function bind(tip,el,title,rows){
    el.setAttribute('aria-label',title+' · '+rows.map(([name,value])=>name+' '+value).join(' · '));
    tip.bind(el,{title,rows:rows.map(([name,value])=>({name,value}))});
   }
-  function matrix(table,{names,days,cells,corner='Tienda',tip,limit,format,details},k,th){
+  function matrix(table,{names,days,cells,corner='Tienda',tip,limit,format,details,invert},k,th){
    table.innerHTML='<thead><tr><th>'+escape(corner)+'</th>'+days.map(d=>'<th>'+escape(d)+'</th>').join('')+'</tr></thead>';
    const body=table.createTBody();
    cells.forEach((row,i)=>{
@@ -158,9 +169,9 @@
     row.forEach((v,d)=>{
      const cell=tr.insertCell();
      if(!Number.isFinite(v)){cell.textContent='–';return}
-     const bg=heatColor(v,k,th,limit);
+     const bg=heatColor(v,k,th,limit,invert);
      cell.style.background=bg;cell.style.color=DSCharts.ink(bg,th);cell.tabIndex=0;
-     cell.textContent=format?format(v):k===1?(v>0?'+':'')+v+'%':v;
+     cell.textContent=format?format(v):k===1?(v>0?'+':v<0?'−':'')+Math.abs(v)+'\u00a0%':v;
      if(tip)bind(tip,cell,names[i]+' · '+days[d],details?details(i,d):[['Valor',cell.textContent]]);
     });
    });
@@ -179,7 +190,7 @@
    data.forEach((v,j)=>{
     const date=new Date(year,0,j+1),m=months[date.getMonth()],week=Math.floor((j+offset)/7),x=2+week%cols,y=1+8*Math.floor(week/cols);
     if(date.getDate()===1)add(x,y,m);
-    const el=add(x,y+1+(j+offset)%7,'');el.className='day';el.tabIndex=-1;el.style.background=heatColor(v,2,th,limit);
+    const el=add(x,y+1+(j+offset)%7,'');el.className='day';el.tabIndex=-1;if(v==null)el.style.boxShadow='inset 0 0 0 1px '+th.valueAxis.splitLine.lineStyle.color;else el.style.background=heatColor(v,2,th,limit);
     if(dayTip)bind(dayTip,el,name+' · '+date.getDate()+' '+m,[[measure,format(v)]]);
    });
   }
@@ -189,10 +200,10 @@
    const step=[.1,.2,.25,.5,1,2,2.5,5].map(n=>n*base).find(n=>max/n<=4.5);
    return {step,high:Math.ceil(max/step)*step};
   }
-  function waterfall({charts,tips=charts.map(s=>DSCharts.floatingTip(s.parentElement)),previous,current,labels,years,measure='Ventas',unit='mill.',bySign=false},th=DSCharts.theme()){
+  function waterfall({charts,tips=charts.map(s=>DSCharts.floatingTip(s.parentElement)),previous,current,labels,years,measure='Ventas',unit='mill.',bySign=false,invert=false,money:write,number:plain,axis:tickText},th=DSCharts.theme()){
    if(!previous.length||previous.length!==current.length||labels.length!==previous.length)throw new RangeError('Invalid waterfall periods');
    const total=a=>a.reduce((s,n)=>s+n,0);
-   const number=n=>n.toLocaleString('es-CL');
+   const number=plain??(n=>n.toLocaleString('es-CL'));
    const signed=n=>(n>0?'+':n<0?'−':'')+number(Math.abs(n));
    tips.forEach(tip=>tip.hide());
 
@@ -200,31 +211,39 @@
    const delta=current.map((v,i)=>v-previous[i]);
    const levels=[start];
    delta.forEach(v=>levels.push(levels.at(-1)+v));
-   const summary='Variación anual de '+signed(end-start)+' millones ('+signed(Math.round((end/start-1)*1000)/10).replace('.',',')+' %).';
+   const change=start>0?' ('+(end>=start?'+':'−')+Math.abs(Math.round((end/start-1)*1000)/10).toLocaleString('es-CL')+' %)':'';
+   const summary=write?'Variación total de '+(end>=start?'+':'−')+write(Math.abs(end-start))+change+'.':'Variación anual de '+signed(end-start)+' millones'+change+'.';
    const {step:tick,high}=scale(Math.max(1,...levels));
    charts.forEach((svg,k)=>{
-    const w=svg.clientWidth,size=w<500?11/12:13/12,left=Math.max(w<500?31:45,Math.ceil(ChartKit.figureWidth(number(high),th)*Math.min(1,size))+10),step=(w-left-8)/(labels.length+2),b=Math.min(100,step*.57);
+    const w=svg.clientWidth,size=w<500?11/12:13/12;let left=Math.max(w<500?31:45,Math.ceil(ChartKit.figureWidth(number(high),th)*Math.min(1,size))+10),step=(w-left-8)/(labels.length+2),b=Math.min(100,step*.57);
     const y=v=>236-v*207/high;
     // All the figures, or a clean chart with the table below.
     const fits=[start,end].map(number).concat(delta.map(signed)).every(v=>ChartKit.figureWidth(v,th)*size+4<=step);
     const text=(x,h,t,c='',anchor='middle')=>`<text x="${x}" y="${h}" class="${c}" text-anchor="${anchor}">${t}</text>`;
     const line=(x,u,h,c)=>`<line x1="${x}" x2="${u}" y1="${h}" y2="${h}" class="${c}"/>`;
+    // Names that do not fit side by side go tilted, and the drawing grows to hold them.
+    const ruler=document.createElementNS('http://www.w3.org/2000/svg','text');svg.append(ruler);
+    const wides=[years[0],...labels,years[1]].map(n=>{ruler.textContent=n;return ruler.getComputedTextLength()});ruler.remove();
+    const tilt=wides.some((n,i)=>i&&(n+wides[i-1])/2+4>step),drop=tilt?Math.ceil(Math.max(...wides)*.64):0;
+    svg.style.height=drop?275+drop+'px':'';
+    if(tilt)for(let k=0;k<3;k++){left+=Math.max(0,...wides.map((n,i)=>n*.77-left-step*(i+.5)));step=(w-left-8)/(labels.length+2);b=Math.min(100,step*.57)}
+    const ticks=tickText?.(tick)??number;
     let html='';
-    for(let n=0;n<=high;n+=tick)html+=line(left,w-8,y(n),'grid')+text(left-7,y(n)+4,number(n),'','end');
-    const details=[],money=n=>'$'+number(n)+' '+unit;
+    for(let n=0;n<=high;n+=tick)html+=line(left,w-8,y(n),'grid')+text(left-7,y(n)+4,ticks(n),'','end');
+    const details=[],money=write??(n=>'$'+number(n)+' '+unit),gap=write?n=>(n>0?'+':n<0?'−':'')+write(Math.abs(n)):n=>signed(n)+' '+unit;
     [years[0],...labels,years[1]].forEach((name,i)=>{
      const annual=i===0||i===labels.length+1,v=annual?(i?end:start):delta[i-1];
      const from=annual?0:levels[i-1],to=from+v,x=left+step*(i+.5);
      const top=y(Math.max(from,to)),bottom=y(Math.min(from,to));
-     const tone=annual?'primary':!(bySign||k)?'accent':v>=0?'success':'danger';
-     const desc=annual?name+' · Ventas de '+money(v):name+' · '+years[0]+' '+money(previous[i-1])+' · '+years[1]+' '+money(current[i-1])+' · Diferencia '+signed(v)+' '+unit;
+     const tone=annual?'primary':!(bySign||k)?'accent':(v>=0)!==invert?'success':'danger';
+     const desc=annual?name+' · '+measure+' '+money(v):name+' · '+years[0]+' '+money(previous[i-1])+' · '+years[1]+' '+money(current[i-1])+' · Diferencia '+gap(v);
      const row=(name,value)=>({name,value});
      details.push(annual?{title:measure+' · '+name,rows:[row('Total',money(v))]}:
-      {title:name+' · '+measure,rows:[row(years[0],money(previous[i-1])),row(years[1],money(current[i-1])),row('Diferencia',signed(v)+' '+unit)]});
+      {title:name+' · '+measure,rows:[row(years[0],money(previous[i-1])),row(years[1],money(current[i-1])),row('Diferencia',gap(v))]});
      if(i<labels.length+1)html+=line(x+b/2,x+step-b/2,y(to),'join');
      html+=`<g tabindex="0" aria-label="${escape(desc)}"><rect x="${x-b/2}" y="${top}" width="${b}" height="${bottom-top}" rx="2" fill="var(--ds-${tone})"/>`+
-      (fits?text(x,v<0?bottom+17:top-8,annual?number(v):signed(v),'value'):'')+text(x,258,escape(name))+
-      `<rect x="${x-step/2}" width="${step}" y="0" height="270" fill="transparent"/></g>`;
+      (fits?text(x,v<0?bottom+17:top-8,annual?number(v):signed(v),'value'):'')+(tilt?`<text x="${x+4}" y="252" text-anchor="end" transform="rotate(-40 ${x+4} 252)">${escape(name)}</text>`:text(x,258,escape(name)))+
+      `<rect x="${x-step/2}" width="${step}" y="0" height="${270+drop}" fill="transparent"/></g>`;
     });
     svg.innerHTML=`<rect width="${step}" y="18" height="218" fill="var(--ds-primary)" opacity="0" pointer-events="none"/>`+html;
     const band=svg.firstElementChild,slot=svg.nextElementSibling;
@@ -289,7 +308,7 @@
   function figures(short){
    svg.querySelectorAll('.figure').forEach(el=>el.remove());
    if(chosen<0)return;
-   const th=DSCharts.theme(),tone=getComputedStyle(document.documentElement).getPropertyValue('--ds-cat-'+(chosen+1)).trim();
+   const th=DSCharts.theme(),tone=getComputedStyle(svg).getPropertyValue('--ds-cat-'+(chosen+1)).trim();
    const ink=DSCharts.ink(DSCharts.mix(tone,.82,th.backgroundColor),th);
    const taken=[...svg.querySelectorAll('text,rect')].map(el=>el.getBBox()),flows=[...svg.querySelectorAll('.flow[data-source="'+chosen+'"]')];
    const free=(a,width)=>a.x>=0&&a.x+a.width<=width&&!taken.some(b=>a.x<b.x+b.width+4&&a.x+a.width+4>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y);

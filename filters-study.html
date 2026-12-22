@@ -1,0 +1,240 @@
+<!doctype html><html lang="es" data-theme="light" data-brand="base">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filtros · Propuesta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<link href="graficos/src/charts.css" rel="stylesheet">
+<style>@layer app{
+.x-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-space-4)}
+.x-body{padding:var(--ds-space-3) var(--ds-space-4) var(--ds-space-4)}
+.x-chart{height:270px}
+#stores{height:310px}
+.x-chips{display:flex;flex-wrap:wrap;gap:var(--ds-space-2)}
+#pageChips{display:contents}
+.x-alone .x-dash{display:none}
+.x-alone .x-grid{grid-template-columns:minmax(0,1fr)}
+.x-key{min-height:1.125rem;font-size:var(--ds-font-size-xs);line-height:1.125rem;color:var(--ds-text-secondary)}
+.x-ytd{min-height:15rem}
+.x-ytd :is(th,td):not(:first-child){text-align:end}
+.x-ytd th small{display:block;font-weight:500;text-transform:none;letter-spacing:0}
+@media(max-width:760px){.x-grid{grid-template-columns:minmax(0,1fr)}}
+}</style>
+<header class="ds-app-shell"><div class="ds-masthead ds-shell-inner"><div class="ds-masthead-top"><div>
+<h1 class="ds-masthead-title">Ventas de tiendas<em>.</em></h1>
+<div class="ds-masthead-meta"><span>Millones de pesos · Datos ficticios</span></div>
+</div><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Dónde se usa" id="place"><button type="button" aria-pressed="true">En un tablero</button><button type="button" aria-pressed="false">Gráfico solo</button></div></div>
+<div class="ds-filter-bar x-dash" id="bar"><div class="x-chips" id="pageChips"></div></div>
+</div></header>
+<main class="ds-page ds-shell-inner"><div class="x-grid">
+<section class="ds-panel x-dash"><div class="ds-panel-head"><h2>Ventas por mes</h2><span class="ds-muted">Muestra el año completo</span></div>
+<div class="x-body"><div class="x-key" id="year-key"></div><div class="x-chart" id="year" role="img"></div></div></section>
+<section class="ds-panel x-dash"><div class="ds-panel-head"><h2>Ventas por zona</h2></div>
+<div class="x-body"><div class="x-key" id="zones-key"></div><div class="x-chart" id="zones" role="img"></div></div></section>
+<section class="ds-panel"><div class="ds-panel-head"><h2>Ventas por tienda</h2><div class="x-chips" id="ownChips"></div></div>
+<div class="x-body"><div class="x-key" id="stores-key"></div><div class="x-chart" id="stores" role="img"></div></div></section>
+<section class="ds-panel x-dash"><div class="ds-panel-head"><h2>Acumulado frente al año anterior</h2></div>
+<div class="ds-table-wrap x-ytd" id="ytd"></div></section>
+</div></main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="design-system/dist/ds.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let th=DSCharts.theme();
+const months='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ');
+const zones=['Centro','Norte','Sur','Costa'],formats=['Calle','Mall','Ruta'],categories=['Todas','Comida','Café','Bebidas'];
+const stores=[['Alameda',0,0,48],['Bellavista',0,1,39],['Estación',0,0,31],['Norte Grande',1,2,44],['Huechuraba',1,1,27],['Gran Avenida',2,0,36],['La Ruta',2,2,29],['Puerto',3,0,41],['Mirador',3,1,23]];
+const share=[1,.46,.31,.23];
+const LAST={year:2026,month:10};// Latest month with data.
+const sale=(s,m,c=0,y=2026)=>Math.round((1+(y-2026)*(.05+.07*Math.sin(s*2.3+1))+.05*Math.sin(m*1.3+s+y))*stores[s][3]*(1+.2*Math.sin(m*.8+s*1.7)+.012*m)*share[c]*(c?1+.16*Math.cos(s*2.1+c):1));
+
+// Newest first: the usual choice is at the top.
+const periods=[LAST.year,LAST.year-1].flatMap(year=>months.map((_,month)=>({year,month})).filter(p=>p.year<LAST.year||p.month<=LAST.month).reverse());
+// Only the chosen month, or everything from January up to it.
+function spanFilter(){
+ const chip=document.createElement('div');
+ chip.className='ds-segmented ds-segmented--rect';
+ chip.setAttribute('role','group');chip.setAttribute('aria-label','Mes o acumulado del año');
+ chip.innerHTML='<button type="button">Mes</button><button type="button" title="Desde enero hasta el mes elegido">YTD</button>';
+ const buttons=[...chip.children];let now=0;
+ const f={chip,custom:true,get:()=>[now],changed:()=>now!==0,set([i]){now=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}};
+ buttons.forEach((b,i)=>b.onclick=()=>{f.set([i]);update()});
+ f.set([0]);
+ return f;
+}
+// One definition per filter. The same chip goes in the page bar or in the head of a chart.
+const filters={
+ month:{name:'Mes',options:periods.map(p=>months[p.month]+' '+p.year),single:true,start:[0]},
+ span:spanFilter(),
+ zone:{name:'Zona',options:zones,all:'Todas'},
+ format:{name:'Formato',options:formats,all:'Todos'},
+ category:{name:'Categoría',options:categories,single:true,start:[0]}
+};
+for(const [id,f] of Object.entries(filters)){
+ if(f.custom)continue;
+ f.start??=f.options.map((_,i)=>i);
+ const chip=f.chip=document.createElement('details');
+ chip.className='ds-combo ds-combo--pop ds-combo--chip';
+ chip.innerHTML='<summary><span class="ds-chip-key">'+f.name+'</span><strong></strong></summary><div class="ds-combo-panel"><div class="ds-options">'+
+  f.options.map((o,i)=>'<div data-ds-option><label><input type="'+(f.single?'radio':'checkbox')+'" name="'+id+'" value="'+i+'"> '+o+'</label>'+(f.single?'':'<button type="button" data-ds-only>Solo este</button>')+'</div>').join('')+'</div><button type="button" class="ds-combo-clear">Restablecer</button></div>';
+ f.inputs=[...chip.querySelectorAll('input')];
+ f.text=list=>f.single?f.options[list[0]]:list.length===f.options.length?f.all:list.length===1?f.options[list[0]]:list.length?list.length+' de '+f.options.length:'Sin elegir';
+ f.set=list=>f.inputs.forEach((input,i)=>input.checked=list.includes(i));
+ f.get=()=>f.inputs.flatMap((input,i)=>input.checked?[i]:[]);
+ f.changed=()=>String(f.get())!==String(f.start);
+ chip.addEventListener('change',update);
+ chip.querySelector('.ds-combo-clear').hidden=id!=='category';
+ chip.querySelector('.ds-combo-clear').onclick=()=>{f.set(f.start);update();chip.open=false;chip.querySelector('summary').focus()};
+ f.set(f.start);
+}
+const charts=Object.fromEntries(['year','zones','stores'].map(id=>[id,echarts.init(el(id),null,{renderer:'svg'})]));
+let alone=false;
+// One button for everything in its row. A chart's own filter resets from its list.
+const reset=document.createElement('button');
+reset.type='button';reset.className='ds-btn ds-btn--ghost ds-btn--sm ds-btn--rect ds-btn--reset';reset.dataset.reset='';reset.textContent='Restablecer';
+const inRow=()=>[filters.month,filters.span,filters.zone,alone?filters.category:filters.format];
+function put(){
+ const shared=[filters.month.chip,filters.span.chip,filters.zone.chip];
+ el('pageChips').replaceChildren(...(alone?[]:[...shared,filters.format.chip,reset]));
+ el('ownChips').replaceChildren(...(alone?[reset,...shared]:[]),filters.category.chip);
+ for(const f of Object.values(filters))if(!f.custom)f.chip.open=false;
+ document.body.classList.toggle('x-alone',alone);
+ filters.category.chip.querySelector('.ds-combo-clear').hidden=alone;
+ // Reserve the longest value so the row never moves.
+ for(const f of Object.values(filters)){
+  if(f.custom||!f.chip.isConnected)continue;
+  const label=f.chip.querySelector('strong'),now=label.textContent;
+  label.style.minWidth='';
+  const texts=f.single?f.options:[f.all,...f.options,'2 de '+f.options.length,'Sin elegir'];
+  const widest=Math.max(...texts.map(t=>{label.textContent=t;return label.getBoundingClientRect().width}));
+  label.textContent=now;label.style.minWidth=Math.ceil(widest)+'px';
+ }
+}
+const sum=list=>list.reduce((a,b)=>a+b,0);
+const empty=()=>({animation:false,title:{text:alone?'Elige al menos una zona':'Elige al menos una\nzona y un formato',left:'center',top:'middle',textStyle:{...th.textStyle,fontSize:13,fontWeight:500,color:th.tones.neutral}},series:[]});
+const nice=(max,ticks=5)=>{const base=10**Math.floor(Math.log10(max)),step=[.2,.25,.5,1,2,5].map(n=>n*base).find(n=>max*1.08/n<=ticks);return {min:0,max:Math.ceil(max*1.08/step)*step,interval:step}};
+const format=v=>v.toLocaleString('es-CL',{useGrouping:'always'});
+const change=(now,before)=>{const p=Math.round((now/before-1)*100);return (p>0?'+':p<0?'−':'')+Math.abs(p)+' %'};
+const tip=extra=>DSCharts.tooltip({trigger:'axis',title:rows=>rows[0].name+' · $ millones',format,...extra},th);
+// What the reader is seeing, in dates.
+const note=(id,text)=>{el(id+'-key').textContent=text};
+const shade=()=>({type:'shadow',shadowStyle:{color:th.primary,opacity:.055}});
+
+// Limit the tangent at a turning point to preserve each monthly peak.
+function sample(data,i,t){
+ const a=data[i],b=data[i+1],d=b-a;
+ const slope=x=>x*d>0?Math.sign(d)*Math.min(Math.abs(d),Math.abs(x)):0;
+ const left=i?slope(a-data[i-1]):d;
+ const right=i+2<data.length?slope(data[i+2]-b):d;
+ return a+d*t*t*(3-2*t)+t*(1-t)*((1-t)*left-t*right);
+}
+function geometry(first,other){
+ const curves=[[],[]],bands=[];
+ let side,top=[],bottom=[];
+ function finish(){if(top.length>1)bands.push({side,points:top.concat(bottom.reverse())});}
+ for(let k=0;k<=(first.length-1)*32;k++){
+  const x=k/32,i=Math.min(first.length-2,Math.floor(x));
+  const [a,b]=[first,other].map(row=>sample(row,i,x-i));
+  const next=a>=b?0:1;
+  if(k&&side!==next){
+   const u=curves[0].at(-1),v=curves[1].at(-1);
+   const t=(u[1]-v[1])/(u[1]-v[1]-a+b);
+   const cross=[u[0]+t/32,u[1]+t*(a-u[1])];
+   top.push(cross);finish();top=[cross];bottom=[];
+  }
+  side=next;
+  top.push([x,a]);bottom.push([x,b]);
+  curves[0].push([x,a]);curves[1].push([x,b]);
+ }
+ finish();
+ return {curves,bands};
+}
+// The approved pair of lines: this year, and the previous one dashed.
+function drawYear(ids,{year,month}){
+ const chart=charts.year,line=y=>months.map((_,m)=>y===LAST.year&&m>LAST.month?null:sum(ids.map(s=>sale(s,m,0,y))));
+ const row=line(year),past=line(year-1),real=row.filter(v=>v!=null),names=[String(year),String(year-1)],colors=[th.primary,th.color[1]];
+ const {curves,bands}=geometry(real,past);
+ if(real.length<12)curves[1]=geometry(past,past).curves[0];
+ const all=[...real,...past],range=Math.max(...all)-Math.min(...all),step=[5,10,20,25,50,100].find(n=>range*1.3/n<=5);
+ const low=Math.floor((Math.min(...all)-range*.12)/step)*step,high=Math.ceil((Math.max(...all)+range*.08)/step)*step;
+ note('year',names.join(' frente a '));
+ el('year').setAttribute('aria-label',[row,past].map((list,j)=>'Ventas '+names[j]+': '+list.map((v,i)=>months[i]+' '+(v??'sin dato')).join(', ')).join('. '));
+ const layer={type:'custom',silent:true,data:[0],tooltip:{show:false},renderItem:(params,api)=>{
+  const left=api.coord([0,low])[0],wide=api.coord([1,low])[0]-left,project=([x,y])=>[left+wide*x,api.coord([0,y])[1]];
+  return {type:'group',children:[
+   ...bands.map(b=>({type:'polygon',shape:{points:b.points.map(project)},style:{fill:colors[b.side],opacity:b.side?.24:.16}})),
+   ...curves.map((curve,j)=>({type:'polyline',shape:{points:curve.map(project)},style:{fill:null,stroke:colors[j],lineWidth:j?2.5:3,lineDash:j?[7,5]:null,lineJoin:'round'}}))]};
+ }};
+ // The names leave their side when both ends are close.
+ const end=i=>row[i]??real.at(-1),apart=real.length<12?99:Math.abs(row[11]-past[11])/(high-low)*215;
+ const push=apart<16?(16-apart)/2*(row[11]>=past[11]?-1:1):0;
+ const anchors=[row,past].map((list,j)=>({type:'line',name:names[j],symbol:'circle',showSymbol:true,showAllSymbol:true,z:4,
+  data:list.map((value,i)=>value==null?null:{value,symbolSize:!j&&i===month?10:0}),
+  lineStyle:{opacity:0},itemStyle:{color:colors[j],borderColor:th.backgroundColor,borderWidth:j?0:1.5},emphasis:{disabled:true},
+  endLabel:{show:j||real.length===12,formatter:names[j],color:colors[j],fontWeight:600,distance:10,offset:[0,j?-push:push]},
+  markPoint:!j&&real.length<12?{silent:true,symbol:'circle',symbolSize:1,itemStyle:{color:colors[0]},label:{show:true,formatter:names[0],position:end(real.length-1)>=past[real.length-1]?'top':'bottom',distance:8,color:colors[0],fontWeight:600,fontSize:12},data:[{coord:[real.length-1,real.at(-1)]}]}:undefined}));
+ chart.setOption({animation:false,textStyle:th.textStyle,grid:{left:44,right:50,top:24,bottom:30},tooltip:tip(),
+  xAxis:DSCharts.categoryAxis(months,{maxLabels:chart.getWidth()<420?5:12},th),
+  yAxis:DSCharts.valueAxis({min:low,max:high,interval:step,axisLabel:{margin:15,formatter:format}},th),series:[...anchors,layer]},true);
+}
+function drawZones(ids,view){
+ const shown=filters.zone.get(),row=shown.map(z=>sum(ids.filter(s=>stores[s][1]===z).map(s=>view.total(s))));
+ note('zones',view.name);
+ el('zones').setAttribute('aria-label','Ventas por zona, '+view.name+': '+row.map((v,i)=>zones[shown[i]]+' '+format(v)).join(', '));
+ charts.zones.setOption({animation:false,textStyle:th.textStyle,grid:{left:44,right:12,top:26,bottom:30},tooltip:tip({axisPointer:shade()}),
+  xAxis:DSCharts.categoryAxis(shown.map(z=>zones[z]),{boundaryGap:true,axisLabel:{interval:0}},th),
+  yAxis:DSCharts.valueAxis({...nice(Math.max(...row,1)),axisLabel:{formatter:format}},th),
+  series:[ChartKit.barSeries({name:view.name,data:row,barWidth:'53%',barMaxWidth:72,cursor:'default',emphasis:{disabled:true},label:{show:true,formatter:p=>format(p.value),position:'top',distance:7,fontSize:13,fontWeight:600,color:th.primary}},th)]},true);
+}
+function drawStores(ids,view,category){
+ const rows=ids.map(s=>({name:stores[s][0],value:view.total(s,category)})).sort((a,b)=>b.value-a.value);
+ note('stores',view.name);
+ el('stores').setAttribute('aria-label','Ventas por tienda, '+view.name+': '+rows.map(r=>r.name+' '+format(r.value)).join(', '));
+ charts.stores.setOption({animation:false,textStyle:th.textStyle,grid:{left:96,right:44,top:6,bottom:28},tooltip:tip({axisPointer:shade()}),
+  xAxis:DSCharts.valueAxis({...nice(Math.max(...rows.map(r=>r.value)),charts.stores.getWidth()<420?3:5),splitLine:{show:true},axisLabel:{formatter:format}},th),
+  yAxis:DSCharts.categoryAxis(rows.map(r=>r.name),{inverse:true,boundaryGap:true,axisLabel:{interval:0,fontSize:13,color:th.heading,margin:12}},th),
+  series:[ChartKit.barSeries({name:view.name,data:rows.map(r=>r.value),barWidth:'56%',barMaxWidth:26,cursor:'default',emphasis:{disabled:true},label:{show:true,formatter:p=>format(p.value),position:'right',distance:8,fontSize:13,fontWeight:600,color:th.heading}},th,th.primary,true)]},true);
+}
+// Both years side by side, as in the People Data matrix: the comparison needs no filter.
+function drawYtd(ids,{year,month}){
+ const total=(list,y)=>sum(list.flatMap(s=>months.slice(0,month+1).map((_,m)=>sale(s,m,0,y))));
+ const rows=filters.zone.get().map(z=>{const list=ids.filter(s=>stores[s][1]===z);return [zones[z],total(list,year-1),total(list,year)]});
+ const cells=([name,before,now])=>'<th scope="row">'+name+'</th><td>'+format(before)+'</td><td>'+format(now)+'</td><td>'+(before?change(now,before):'–')+'</td>';
+ const dates=y=>'<small>'+stretch(0,month).toLowerCase()+' '+y+'</small>';
+ el('ytd').innerHTML='<table class="ds-table ds-table--compact"><thead><tr><th scope="col">Zona</th><th scope="col">YTD-1'+dates(year-1)+'</th><th scope="col">YTD'+dates(year)+'</th><th scope="col">Cambio</th></tr></thead><tbody>'+
+  rows.map(row=>'<tr>'+cells(row)+'</tr>').join('')+'</tbody><tfoot><tr>'+cells(['Total',sum(rows.map(row=>row[1])),sum(rows.map(row=>row[2]))])+'</tr></tfoot></table>';
+}
+const stretch=(a,b)=>a===b?months[a]:months[a]+'–'+months[b];
+function update(){
+ for(const f of Object.values(filters)){
+  if(f.custom)continue;
+  f.chip.querySelector('strong').textContent=f.text(f.get());
+  f.chip.classList.toggle('is-filtered',f.changed());
+  f.chip.querySelector('.ds-combo-clear').disabled=!f.changed();
+ }
+ const {month,span,zone,format:shape,category}=filters;
+ reset.disabled=!inRow().some(f=>f.changed());
+ const inZone=zone.get(),inFormat=alone?shape.start:shape.get(),now=periods[month.get()[0]],from=span.get()[0]?0:now.month;
+ const ids=stores.flatMap(([,z,f],i)=>inZone.includes(z)&&inFormat.includes(f)?[i]:[]);
+ for(const chart of Object.values(charts))if(chart.getDom().clientWidth)chart.resize();
+ const view={...now,name:stretch(from,now.month)+' '+now.year,total:(s,c=0)=>sum(months.slice(from,now.month+1).map((_,i)=>sale(s,from+i,c,now.year)))};
+ drawYtd(ids,now);
+ if(!ids.length){
+  for(const [id,chart] of Object.entries(charts)){chart.setOption(empty(),true);note(id,'');el(id).setAttribute('aria-label','Sin datos para esta selección')}
+  return;
+ }
+ if(!alone){drawYear(ids,now);drawZones(ids,view)}
+ drawStores(ids,view,category.get()[0]);
+}
+reset.onclick=()=>{for(const f of inRow())f.set(f.start??[0]);update();filters.month.chip.querySelector('summary').focus()};
+[...el('place').children].forEach((button,i,all)=>button.onclick=()=>{
+ alone=i===1;all.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));put();update();
+});
+DS.mount(document);
+put();
+DSCharts.watch(document.documentElement,next=>{th=next;update()});
+document.fonts.ready.then(()=>{put();update()});
+new ResizeObserver(update).observe(document.querySelector('main'));
+</script></html>

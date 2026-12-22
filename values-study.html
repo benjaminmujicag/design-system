@@ -1,0 +1,86 @@
+<!doctype html><html lang="es" data-theme="light" data-brand="base"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba de Valores</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" data-ds href="design-system/dist/ds.css">
+<link rel="stylesheet" href="graficos/src/charts.css">
+<style>@layer app {
+.x-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-space-5);align-items:start}
+.x-wide{grid-column:1/-1}
+.x-phone{width:343px;max-width:100%;justify-self:center}
+.x-body{padding:var(--ds-space-4);display:grid;gap:var(--ds-space-3);min-width:0}
+.x-chart{height:290px;min-width:0}
+.x-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--ds-space-1) var(--ds-space-3);font-size:var(--ds-font-size-sm);color:var(--ds-text-secondary)}
+@media(max-width:800px){.x-row{grid-template-columns:minmax(0,1fr)}}
+}</style></head><body>
+<header class="ds-app-shell"><div class="ds-masthead ds-shell-inner"><div class="ds-masthead-top"><div>
+<h1 class="ds-masthead-title">Prueba de Valores<em>.</em></h1>
+<div class="ds-masthead-meta"><strong>Ventas mensuales</strong><span>Millones de pesos · Datos ficticios</span></div>
+</div></div></div></header>
+<main class="ds-page ds-shell-inner"><div class="x-row" id="cases"></div></main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script>
+const months='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ');
+const year=[62,65,63,82,59,63,64,68,88,72,73,76];
+const peaks=[58,60,61,62,63,62,64,63,65,66,68,94,61,62,60,63,64,66,65,67,41,66,68,99,64,65,67,66,68,69,70,69,71,70,73,97];
+const calm=[52,53,52,54,55,54,56,55,57,58,57,59,58,60,61,60,62,61,63,64,63,65,64,66,67,66,68,69,68,70,69,71,72,71,73,74];
+const cases=[
+ {title:'01 · 12 meses, pantalla grande',cls:'x-wide',data:year,from:2026},
+ {title:'02 · 12 meses, celular',cls:'x-wide x-phone',data:year,from:2026},
+ {title:'03 · 36 meses, con picos',cls:'',data:peaks,from:2024},
+ {title:'04 · 36 meses, sin picos',cls:'',data:calm,from:2024}
+];
+
+const notes={all:'Todas las cifras',turns:'Picos, inicio y final',table:'Cifras en la tabla'};
+function table({data,from,format},width){
+ const years=Array.from({length:data.length/12},(_,i)=>from+i);
+ return ChartKit.valuesTable({corner:['Año','Mes'],rows:years,columns:months,cells:years.map((_,i)=>data.slice(i*12,i*12+12)),format},width);
+}
+
+function mount(item,k){
+ const panel=document.createElement('section');
+ panel.className='ds-panel '+item.cls;
+ panel.innerHTML='<div class="ds-panel-head"><h2>'+item.title+'</h2><button type="button" class="ds-btn ds-btn--sm ds-btn--rect" aria-pressed="true" aria-controls="table-'+k+'">Valores</button></div>'+
+  '<div class="x-body"><div class="x-meta"><span>$ millones</span><span data-note aria-live="polite"></span></div><div class="x-chart" role="img"></div><div id="table-'+k+'" data-table hidden></div></div>';
+ document.querySelector('#cases').append(panel);
+ const box=panel.querySelector('.x-chart'),button=panel.querySelector('button'),slot=panel.querySelector('[data-table]'),note=panel.querySelector('[data-note]');
+ const {data,from,format=String}=item,labels=data.map((_,i)=>months[i%12]+(data.length>12?' '+(from+Math.floor(i/12)):''));
+ box.setAttribute('aria-label','Ventas en millones de pesos. '+data.map((v,i)=>labels[i]+' '+v).join(', '));
+ const chart=echarts.init(box,null,{renderer:'svg'});
+ const low=Math.floor((Math.min(...data)-5)/10)*10,high=Math.ceil((Math.max(...data)+5)/10)*10;
+ let on=true,th;
+ function draw(){
+  const width=chart.getWidth();
+  if(!width||!th)return;
+  const half=Math.max(...data.map(v=>ChartKit.figureWidth(format(v),th)))/2;
+  const margin=Math.max(16,Math.ceil(half)+6);
+  const grid={left:Math.ceil(Math.max(46,ChartKit.figureWidth(String(high),th)+margin+4)),right:Math.ceil(Math.max(data.length>12?32:22,half+2)),top:16,bottom:34};
+  const x=i=>grid.left+(width-grid.left-grid.right)*i/(data.length-1);
+  const y=v=>grid.top+(box.clientHeight-grid.top-grid.bottom)*(high-v)/(high-low);
+  const step=x(1)-x(0),points=data.map((v,i)=>[x(i),y(v)]);
+  const {mode,spots:[spots]}=on?ChartKit.valueLabels({rows:[data],points:[points],bounds:{top:0,bottom:box.clientHeight-grid.bottom},format},th):{mode:'off',spots:[new Map()]};
+  const size=step>=30?8:step>=18?5:0;
+  const series=ChartKit.lineSeries({name:'Ventas',smooth:.22,smoothMonotone:'x',showSymbol:true,showAllSymbol:true,
+   lineStyle:{width:3},emphasis:{scale:1.3},
+   data:data.map((value,i)=>({value,symbolSize:spots.get(i)?Math.max(size,8):size,
+    itemStyle:spots.get(i)||size>=8?{borderColor:th.backgroundColor,borderWidth:1.5}:{},
+    label:{show:!!spots.get(i),formatter:format(value),position:spots.get(i)||'top',distance:5,color:th.primary,fontWeight:600,fontSize:12}}))},th);
+  chart.setOption({animation:false,textStyle:th.textStyle,grid,
+   tooltip:DSCharts.tooltip({trigger:'axis',title:rows=>rows[0].name+' · $ millones'},th),
+   xAxis:DSCharts.categoryAxis(labels,{maxLabels:Math.max(3,Math.floor(width/(data.length>12?95:48)))},th),
+   yAxis:DSCharts.valueAxis({min:low,max:high,interval:10*Math.ceil((high-low)/60),axisLabel:{margin}},th),series:[series]},true);
+  panel.dataset.mode=mode;
+  note.textContent=notes[mode]||'';
+  slot.hidden=mode!=='table';
+  slot.innerHTML=mode==='table'?table(item,width):'';
+ }
+ button.onclick=()=>{on=!on;button.setAttribute('aria-pressed',String(on));draw()};
+ DSCharts.watch(document.documentElement,next=>{th=next;draw()});
+ new ResizeObserver(()=>{chart.resize();draw()}).observe(box);
+ document.fonts.ready.then(draw);
+}
+cases.forEach(mount);
+</script></body></html>

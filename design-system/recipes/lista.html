@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitudes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../dist/ds-bi.css">
+</head>
+<body>
+<header class="ds-app-shell">
+  <div class="ds-area-bar"><div class="ds-shell-inner">
+    <div class="ds-area-signature"><span class="ds-area-kicker">Área</span><span class="ds-area-divider" aria-hidden="true"></span><span class="ds-area-sub">Equipo</span></div>
+  </div></div>
+  <div class="ds-masthead ds-shell-inner">
+    <div class="ds-masthead-top"><div>
+      <h1 class="ds-masthead-title">Solicitudes<em>.</em></h1>
+      <div class="ds-masthead-meta"><strong>Junio de 2026</strong><span aria-hidden="true">|</span><span>Datos ficticios</span></div>
+    </div><button class="ds-btn ds-btn--primary ds-btn--rect" type="button" data-ds-open="create">Nueva solicitud</button></div>
+    <div id="filters" aria-label="Filtros de la lista"></div>
+  </div>
+</header>
+<main class="ds-page ds-shell-inner">
+  <div class="ds-kpi-strip" id="kpis" aria-label="Indicadores"></div>
+  <section class="ds-panel">
+    <div class="ds-panel-head"><h2>Lista</h2><span class="ds-muted" id="count" role="status"></span></div>
+    <div class="ds-search"><input id="search" type="search" aria-label="Buscar por título o persona" placeholder="Título o persona"></div>
+    <div class="ds-table-wrap" id="list" tabindex="0" role="region" aria-label="Solicitudes">
+      <table class="ds-table ds-table--list">
+        <thead><tr><th>Solicitud</th><th>Persona</th><th>Creada</th><th>Estado</th><th><span class="ds-sr-only">Acciones</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="ds-empty" id="empty" hidden><p><strong>Sin resultados</strong></p><p class="ds-muted">Ninguna solicitud cumple la búsqueda y los filtros.</p><button class="ds-btn ds-btn--rect" type="button" id="clear">Limpiar todo</button></div>
+  </section>
+</main>
+
+<dialog class="ds-drawer" id="detail" aria-labelledby="detailTitle">
+  <h2 id="detailTitle"></h2>
+  <p class="ds-muted" id="detailMeta"></p>
+  <h3>Historia</h3>
+  <ul class="ds-timeline" id="history"></ul>
+  <div class="ds-row"><button class="ds-btn ds-btn--primary ds-btn--rect" type="button" id="askClose">Cerrar solicitud</button><button class="ds-btn ds-btn--rect" type="button" data-ds-close>Volver</button></div>
+</dialog>
+
+<dialog class="ds-dialog" id="create" aria-labelledby="createTitle">
+  <h2 id="createTitle">Nueva solicitud</h2>
+  <form class="ds-col" id="form" novalidate>
+    <div class="ds-field"><label for="title">Título</label><input class="ds-input" id="title" name="title" autocomplete="off" aria-describedby="titleError"><p class="ds-error" id="titleError" hidden></p></div>
+    <div class="ds-field"><label for="person">Persona</label><select class="ds-input" id="person" name="person" aria-describedby="personError"><option value="">Elige una persona</option></select><p class="ds-error" id="personError" hidden></p></div>
+    <div class="ds-field"><label for="date">Fecha</label><input class="ds-input" id="date" name="date" type="date" aria-describedby="dateError"><p class="ds-error" id="dateError" hidden></p></div>
+  </form>
+  <div class="ds-row"><button class="ds-btn ds-btn--rect" type="button" data-ds-close>Cancelar</button><button class="ds-btn ds-btn--primary ds-btn--rect" type="submit" form="form">Crear solicitud</button></div>
+</dialog>
+
+<dialog class="ds-dialog" id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">¿Cerrar esta solicitud?</h2>
+  <p class="ds-muted" id="confirmText"></p>
+  <div class="ds-row"><button class="ds-btn ds-btn--rect" type="button" data-ds-close>Cancelar</button><button class="ds-btn ds-btn--primary ds-btn--rect" type="button" id="doClose">Cerrar solicitud</button></div>
+</dialog>
+
+<script src="../dist/ds-bi.js"></script>
+<script>
+// 1. Data. today is fixed because the data is an example.
+const today = '2026-06-30';
+const people = ['Ana Rojas', 'Bruno Díaz', 'Carla Soto', 'Diego Mena'];
+let items = ['Cambio de turno', 'Acceso a sistema', 'Compra de sillas', 'Permiso especial', 'Curso de ventas', 'Traslado de equipo', 'Uniforme nuevo', 'Reparación de aire'].map((title, i) => {
+  const date = `2026-06-${String(4 + i * 3).padStart(2, '0')}`, open = i % 3 !== 0;
+  return { id: i + 1, title, person: people[i % 4], date, open, history: [[date, 'Creada'], ...(open ? [] : [['2026-06-28', 'Cerrada']])] };
+});
+const byId = id => document.getElementById(id);
+const day = text => new Date(text + 'T00:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
+const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const node = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
+const state = item => item.open ? node('span', 'Abierta', 'ds-badge ds-badge--info') : node('span', '✓ Cerrada', 'ds-badge ds-badge--success');
+let current;
+
+// 2. Filters and search.
+const filters = DSFilters.bar(byId('filters'), [
+  { key: 'state', label: 'Estado', options: ['Abierta', 'Cerrada'] },
+  { key: 'person', label: 'Persona', options: people, feminine: true }
+], render);
+byId('search').addEventListener('input', render);
+byId('clear').addEventListener('click', () => { byId('search').value = ''; filters.reset(); render(); byId('search').focus(); });
+
+// 3. Everything on screen comes from items.
+function render() {
+  const { state: states, person } = filters.values(), q = plain(byId('search').value.trim());
+  const shown = items.filter(i => states.includes(i.open ? 'Abierta' : 'Cerrada') && person.includes(i.person) && plain(i.title + ' ' + i.person).includes(q));
+  byId('count').textContent = `${shown.length} de ${items.length}`;
+  byId('list').hidden = !shown.length;
+  byId('empty').hidden = !!shown.length;
+  byId('kpis').replaceChildren(...[['Abiertas', items.filter(i => i.open).length], ['Cerradas', items.filter(i => !i.open).length]].map(([label, value]) => {
+    const item = node('div', '', 'ds-kpi-item');
+    item.append(node('span', label, 'ds-kpi-label'), node('span', value, 'ds-kpi-value'));
+    return item;
+  }));
+  byId('rows').replaceChildren(...shown.map(item => {
+    const row = document.createElement('tr'), open = node('button', 'Ver', 'ds-btn ds-btn--sm ds-btn--rect');
+    open.type = 'button';
+    open.dataset.item = item.id;
+    open.setAttribute('aria-label', 'Ver ' + item.title);
+    for (const [label, content] of [['Solicitud', item.title], ['Persona', item.person], ['Creada', day(item.date)], ['Estado', state(item)], ['', open]]) {
+      const cell = document.createElement('td');
+      if (label) cell.dataset.label = label;
+      cell.append(content);
+      row.append(cell);
+    }
+    return row;
+  }));
+}
+
+// 4. Detail, creation and confirmation. showModal() traps the focus and gives it back when it closes.
+byId('rows').addEventListener('click', e => {
+  const button = e.target.closest('[data-item]');
+  if (!button) return;
+  current = items.find(i => i.id === Number(button.dataset.item));
+  byId('detailTitle').textContent = current.title;
+  byId('detailMeta').replaceChildren(current.person + ' ', state(current));
+  byId('history').replaceChildren(...current.history.map(([date, text]) => node('li', `${day(date)}: ${text}`)));
+  byId('askClose').hidden = !current.open;
+  byId('detail').showModal();
+});
+byId('askClose').addEventListener('click', () => {
+  byId('confirmText').textContent = `«${current.title}», de ${current.person}, dejará de aparecer como abierta.`;
+  byId('confirm').showModal();
+});
+byId('doClose').addEventListener('click', () => {
+  current.open = false;
+  current.history.push([today, 'Cerrada']);
+  byId('confirm').close();
+  byId('detail').close();
+  render();
+  (document.querySelector(`[data-item="${current.id}"]`) ?? byId('search')).focus(); // the row was drawn again, or left with a filter
+  DS.toast('Solicitud cerrada');
+});
+byId('person').append(...people.map(name => new Option(name)));
+function say(errors) {
+  for (const key in errors) {
+    byId(key).setAttribute('aria-invalid', !!errors[key]);
+    byId(key + 'Error').hidden = !errors[key];
+    byId(key + 'Error').textContent = errors[key] && '✕ ' + errors[key];
+  }
+}
+byId('create').addEventListener('close', () => { byId('form').reset(); say({ title: '', person: '', date: '' }); });
+byId('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const { title, person, date } = Object.fromEntries(new FormData(e.target));
+  const errors = { title: title.trim() ? '' : 'Escribe un título.', person: person ? '' : 'Elige una persona.', date: !date ? 'Elige una fecha.' : date > today ? 'La fecha no puede ser futura.' : '' };
+  say(errors);
+  const wrong = Object.keys(errors).find(key => errors[key]);
+  if (wrong) return byId(wrong).focus();
+  items = [{ id: Math.max(...items.map(i => i.id)) + 1, title: title.trim(), person, date, open: true, history: [[date, 'Creada']] }, ...items];
+  byId('create').close();
+  render();
+  DS.toast('Solicitud creada');
+});
+DS.mount(document);
+render();
+</script>
+</body>
+</html>

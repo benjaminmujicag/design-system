@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pirámide · Personas por nivel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<link href="graficos/src/charts.css" rel="stylesheet">
+<style>
+@layer app {
+.x-body{padding:var(--ds-space-4);min-width:0}
+#note{margin:0 0 var(--ds-space-3);font-size:var(--ds-font-size-sm);color:var(--ds-text-secondary)}
+#levels{height:300px}
+}
+</style>
+<header class="ds-app-shell"><div class="ds-masthead ds-shell-inner"><div class="ds-masthead-top"><div>
+<h1 class="ds-masthead-title">Pirámide<em>.</em></h1>
+<div class="ds-masthead-meta"><strong>710 personas</strong><span>Datos ficticios</span></div>
+</div></div></div></header>
+<main class="ds-page ds-shell-inner">
+<section class="ds-panel"><div class="ds-panel-head"><h2>01 · Personas por nivel</h2>
+<div class="ds-segmented ds-segmented--rect" role="group" aria-label="Grupo" id="groups"></div></div>
+<div class="x-body"><p id="note" aria-live="polite"></p><div id="levels" role="img"></div></div></section>
+</main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const names=['Gerentes','Subgerentes','Jefaturas','Profesionales','Analistas','Operarios'];
+const groups=[['Empresa',[14,32,78,124,196,266]],['Planta',[3,9,31,28,64,215]],['Oficina',[11,23,47,96,132,51]]];
+const pct=v=>(v*100).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1})+'\u00a0%';
+const chart=echarts.init(el('levels'),null,{renderer:'svg'});
+let th=DSCharts.theme(),chosen=0;
+function draw(){
+ const width=el('levels').clientWidth;
+ if(!width)return;
+ const [group,data]=groups[chosen];
+ chart.resize();
+ chart.setOption(ChartKit.pyramid({names,data,name:'Personas',format:v=>v.toLocaleString('es-CL'),pct,width},th));
+ el('levels').setAttribute('aria-label',group+'. '+names.map((n,i)=>n+' '+data[i]).join(', '));
+ el('note').textContent=data.reduce((a,b)=>a+b,0)+' personas';
+}
+el('groups').innerHTML=groups.map(([g],i)=>'<button type="button" aria-pressed="'+!i+'">'+g+'</button>').join('');
+const buttons=[...el('groups').children];
+buttons.forEach((b,i)=>b.onclick=()=>{chosen=i;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+DSCharts.watch(document.documentElement,next=>{th=next;draw()});
+document.fonts.ready.then(draw);
+new ResizeObserver(draw).observe(el('levels'));
+</script>
+</html>

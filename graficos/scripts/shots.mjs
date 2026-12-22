@@ -52,7 +52,12 @@ try {
       // Small shots go without figures so the shape reads first.
       if (size === 'small') await run(`document.querySelectorAll('.ds-btn[aria-pressed=true]').forEach(b => b.textContent.trim() === 'Valores' && b.click())`);
       await wait(700);
-      const box = await run(`(() => { const r = document.querySelector(${JSON.stringify(shot)}).getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY + 3, width: r.width, height: r.height - 3 }; })()`);
+      // The large shot includes the line above the chart: its scale, or what the vertical axis and the size mean.
+      const box = await run(`(() => {
+        const chart = document.querySelector(${JSON.stringify(shot)}), r = chart.getBoundingClientRect(), above = chart.previousElementSibling;
+        const top = ${size === 'large'} && above?.matches('.meta, .legend, .x-info') ? above.getBoundingClientRect().top - 3 : r.top + 3;
+        return { x: r.x + scrollX, y: top + scrollY, width: r.width, height: r.bottom - top };
+      })()`);
       const { data } = await send('Page.captureScreenshot', { format: 'webp', quality: 88, captureBeyondViewport: true, clip: { ...box, scale: 1 } });
       await writeFile(join(OUT, `${id}-${size}.webp`), Buffer.from(data, 'base64'));
       console.log(id, size, Math.round(box.width) + 'x' + Math.round(box.height));

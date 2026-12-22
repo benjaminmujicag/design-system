@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-brand="base">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apilados · Partes de un total</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<link href="graficos/src/charts.css" rel="stylesheet">
+<style>
+@layer app {
+.x-body{padding:var(--ds-space-4);min-width:0}
+#note{margin:0 0 var(--ds-space-3);font-size:var(--ds-font-size-sm);color:var(--ds-text-secondary)}
+.x-key{display:flex;flex-wrap:wrap;gap:var(--ds-space-1) var(--ds-space-4);font-size:var(--ds-font-size-sm);color:var(--ds-text-secondary);margin-bottom:var(--ds-space-2)}
+.x-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px}
+#rows{height:236px}#columns{height:300px}
+}
+</style>
+<header class="ds-app-shell"><div class="ds-masthead ds-shell-inner"><div class="ds-masthead-top"><div>
+<h1 class="ds-masthead-title">Apilados<em>.</em></h1>
+<div class="ds-masthead-meta"><strong>Partes de un total</strong><span>Datos ficticios</span></div>
+</div></div></div></header>
+<main class="ds-page ds-shell-inner">
+<div class="ds-grid-2">
+<section class="ds-panel"><div class="ds-panel-head"><h2>01 · Reparto de cada grupo</h2><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Escala" data-for="rows"><button type="button" aria-pressed="false">Cantidad</button><button type="button" aria-pressed="true">100 %</button></div></div>
+<div class="x-body"><div class="x-key"></div><div id="rows" role="img"></div></div></section>
+<section class="ds-panel"><div class="ds-panel-head"><h2>02 · Total y partes por período</h2><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Escala" data-for="columns"><button type="button" aria-pressed="true">Cantidad</button><button type="button" aria-pressed="false">100 %</button></div></div>
+<div class="x-body"><div class="x-key"></div><div id="columns" role="img"></div></div></section>
+</div>
+</main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script>
+const examples={rows:{labels:['Operaciones','Comercial','Finanzas','Personas','Tecnología'],names:['Gerentes','Jefaturas','Profesionales','Analistas','Apoyo'],data:[[4,3,2,1,1],[14,9,4,3,5],[22,18,12,9,17],[31,24,11,8,6],[38,12,3,4,0]],share:true},
+ columns:{labels:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],names:['Renuncia','Fin de contrato','Despido'],data:[[18,22,16,24,19,21,17,23,20,25,18,16],[12,9,14,11,16,10,13,9,12,8,11,14],[5,7,4,6,3,8,5,6,4,7,5,3]],share:false}};
+const pct=v=>Math.round(v*100)+'\u00a0%';
+let th=DSCharts.theme();
+for(const [id,spec] of Object.entries(examples)){
+ const el=document.getElementById(id),chart=echarts.init(el,null,{renderer:'svg'}),keys=el.previousElementSibling;
+ const draw=()=>{
+  if(!el.clientWidth)return;
+  chart.resize();
+  const colors=ChartKit.partColors(spec.names.length,th),{sums,...option}=ChartKit.stacked({...spec,colors,pct,rows:id==='rows',width:el.clientWidth,height:el.clientHeight,left:92},th);
+  option.tooltip.formatter=list=>DSCharts.tip({title:list[0].name,rows:spec.names.map((name,j)=>({name,color:colors[j],value:spec.data[j][list[0].dataIndex]}))});
+  chart.setOption(option,{notMerge:true});
+  keys.replaceChildren(...spec.names.map((name,i)=>{const item=document.createElement('span'),dot=document.createElement('i');dot.style.background=colors[i];item.append(dot,name);return item}));
+  el.setAttribute('aria-label',spec.names.map((n,j)=>n+' '+spec.data[j].join(', ')).join('. '));
+ };
+ const buttons=[...document.querySelectorAll('[data-for='+id+'] button')];
+ buttons.forEach((b,i)=>b.onclick=()=>{spec.share=!!i;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+ DSCharts.watch(document.documentElement,next=>{th=next;draw()});
+ document.fonts.ready.then(draw);
+ new ResizeObserver(draw).observe(el);
+}
+</script>
+</html>

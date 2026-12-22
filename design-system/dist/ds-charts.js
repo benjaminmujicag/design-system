@@ -51,8 +51,16 @@
     };
   }
 
+  // Any CSS color: an app may write #fff, a name or hsl().
+  function plain(color) {
+    if (/^(#[0-9a-f]{6}$|rgba?\()/i.test(color) || !globalThis.document) return color;
+    const pen = document.createElement('canvas').getContext('2d');
+    pen.fillStyle = '#000000';
+    pen.fillStyle = color;
+    return pen.fillStyle;
+  }
   const channels = color => {
-    const hex = /^#([0-9a-f]{6})$/i.exec(color);
+    const hex = /^#([0-9a-f]{6})$/i.exec(color = plain(color));
     return hex ? hex[1].match(/../g).map(part => parseInt(part, 16)) : color.match(/[\d.]+/g).slice(0, 3).map(Number);
   };
   const luminance = color => channels(color).reduce((sum, value, i) => {
@@ -75,9 +83,15 @@
     return [th.heading, '#FFFFFF', '#000000'].find(color => contrast(color, background) >= 4.5);
   }
 
-  // Series color for text, or the heading color when the series is too light to read.
+  // Series color for text. A color too light to read keeps its hue and gets the contrast it lacks.
   function textColor(color, th = theme()) {
-    return contrast(color, th.backgroundColor) >= 4.5 ? color : th.heading;
+    const surface = th.backgroundColor;
+    const end = contrast('#000000', surface) > contrast('#ffffff', surface) ? '#000000' : '#ffffff';
+    for (let part = 1; part > .3; part -= .05) {
+      const text = part === 1 ? color : mix(color, part, end);
+      if (contrast(text, surface) >= 4.5) return text;
+    }
+    return th.heading;
   }
 
   const escape = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -149,7 +163,7 @@
     const { maxLabels = 6, axisLabel = {}, ...rest } = options;
     const step = Math.max(1, Math.ceil((data.length - 1) / Math.max(1, maxLabels - 1)));
     const interval = index => index === 0 || index === data.length - 1 ||
-      (index % step === 0 && data.length - 1 - index >= Math.ceil(step / 2));
+      (index % step === 0 && data.length - 1 - index >= step * .8);
     return {
       type: 'category', data, boundaryGap: false,
       ...rest,
@@ -230,16 +244,22 @@
   }
 
   function watch(root, apply) {
-    const update = () => apply(theme(root));
-    const observer = new MutationObserver(update);
+    const own = ['data-brand', 'data-theme', 'data-motion'], look = () => JSON.stringify(theme(root));
+    let last;
+    const update = () => { apply(theme(root)); last = look(); };
+    // Apps switch to dark in their own way: any other change counts only if the colors changed.
+    const compare = () => { if (look() !== last) update(); };
+    const observer = new MutationObserver(list => list.some(m => own.includes(m.attributeName)) ? update() : compare());
     for (let el = root; el; el = el.parentElement) {
-      observer.observe(el, { attributeFilter: ['data-brand', 'data-theme', 'data-motion'] });
+      observer.observe(el, { attributeFilter: [...own, 'class', 'style'] });
     }
-    const preference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const preference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'), scheme = globalThis.matchMedia?.('(prefers-color-scheme: dark)');
     preference?.addEventListener('change', update);
+    scheme?.addEventListener('change', compare);
     update();
     return () => {
       preference?.removeEventListener('change', update);
+      scheme?.removeEventListener('change', compare);
       observer.disconnect();
     };
   }

@@ -1,8 +1,18 @@
 # ChartKit (`bandeja/graficos`)
 
-Utilidades opcionales para ECharts y CSS de apoyo (`src/charts.js` `0.3.3`, `src/charts.css`). Requiere el Design System `1.1` o posterior.
+Los gráficos aprobados del Design System (`src/`, versión `0.4.0`). **Para usar uno en una página, `ChartKit.mount` es el único llamado:**
 
-**Para elegir qué gráfico usar:** la fuente única es `catalog.json` (genera `../chart-catalog.html`), junto con los estudios aprobados (`../*-study.html`) y `../catalogo-graficos-inventario.md`. Este archivo documenta solo las utilidades reutilizables de `ChartKit`; no es una biblioteca obligatoria ni restringe configuraciones de ECharts.
+```js
+const chart = ChartKit.mount(el, 'columnas', { name: 'Personas', labels, data });
+chart.update({ data: otra });   // al filtrar: misma instancia, con transición
+chart.destroy();
+```
+
+`python ../design-system/scripts/ds.py show columnas` da el llamado listo de cada tipo; los ejemplos están en `examples.json`. Claves comunes: `format` (`{ prefix, suffix, decimals, scale, sign }` o función), `label` (texto accesible), `height`, `values` y `empty`. Una clave desconocida da error. Carga ECharts y `design-system/dist/ds-bi.*`, o `ds-kit.*` si la app conserva su DS.
+
+Lo que sigue documenta las piezas internas, para mantener el catálogo y los estudios. Las páginas no las llaman.
+
+**Para elegir qué gráfico usar:** la fuente única es `catalog.json` (genera `../chart-catalog.html`), junto con los estudios aprobados (`../*-study.html`) y `../catalogo-graficos-inventario.md`. Este archivo documenta solo las utilidades reutilizables de `ChartKit`.
 
 **Regla de separación:** el DS define cómo se ve un gráfico (colores, ejes, tooltip, etiquetas). `ChartKit` nunca declara colores propios y recibe `th` desde `DSCharts.watch`.
 
@@ -47,12 +57,14 @@ Usa `DSCharts.motion('bar')` para columnas. En `targetColumns` pasa `width: char
 ## Elección del patrón
 
 - `ChartKit.columns({ labels, data, name, format, width: chart.getWidth() }, th)` usa columnas uniformes del color primario, ancho del 53 % y máximo de 85 px. Si `option.series[0].label.show` es falso, muestra las cifras debajo con `ChartKit.valuesTable`. Para valores positivos conserva el origen en cero.
+- `ChartKit.stacked({ labels, names, data, colors, format, pct, share, rows, width, height }, th)` apila partes de un total, por grupo (`rows: true`) o por período. `ChartKit.partColors(n, th)` da los tonos: parten del color principal y se aclaran con pasos parejos. La cifra va dentro solo si cabe en la mayoría; el total va al final.
+- `ChartKit.pyramid({ names, data, name, format, pct, width }, th)` centra una barra por nivel, en el orden recibido, con cantidad y porcentaje en una columna a la derecha. No reordena ni admite negativos.
 - `ChartKit.compareTrends({ labels, current, previous, width: chart.getWidth(), minStep: 1 }, th)` compara dos años sin área con el mismo eje ajustado a ambas series. Cada serie recibe `{ name, data }`. Para magnitudes continuas omite el paso mínimo de 1. Reserva `yearCompare` para el área con origen en cero.
 - Los dos patrones ya incluyen movimiento. Los gráficos informan al pasar el puntero. No conectes clics a filtros por iniciativa propia. Una meta exige fuente, valor y criterio de cumplimiento. En ausencia de esos datos usa columnas simples.
 
 ## Reglas de trazado
 
-- Para una evolución usa `ChartKit.trend({ name, labels, data, width: chart.getWidth(), height: chart.getHeight(), selected: [5] }, th)`. Devuelve la opción completa del estudio de una línea, con suavizado 0,22 monótono en X, trazo de 3 px, marcadores de 5 u 8 px y etiquetas adaptativas. `selected` contiene índices de meses para destacar en el eje. El suavizado no agrega observaciones. Conserva los nulos.
+- Para una evolución usa `ChartKit.trend({ name, labels, data, width: chart.getWidth(), height: chart.getHeight(), selected: [5] }, th)`. Devuelve la opción completa del estudio de una línea, con suavizado 0,45 monótono en X, trazo de 3 px, marcadores de 5 u 8 px y etiquetas adaptativas. `selected` contiene índices de meses para destacar en el eje. El suavizado no agrega observaciones. Conserva los nulos.
 - Llama una vez a `chart.setOption` por actualización. Conecta `const stop = ChartKit.observeSize(chart, render)` para recalcular solo al cambiar de tamaño y ejecuta `stop()` antes de desmontar. La primera notificación de tamaño sin cambios interrumpe el trazado si llamas directamente a `resize()`. Comprueba en pantalla que el trazo avance durante 700 ms y que no haya animación con movimiento reducido.
 - Con relleno, el eje parte en cero (`yearCompare` y `targetColumns` ya lo hacen).
 - La meta es una línea punteada con nombre. No usar franjas de fondo.

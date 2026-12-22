@@ -39,7 +39,13 @@ Usa `feminine: true` para «Solo esta» y `selected` para elegir el conjunto ini
 |---|---|
 | Regenerar dist/ | `python scripts/build.py --strict` |
 | Buscar / ver componente | `python scripts/ds.py find <txt>` / `show <nombre>` |
+| Empezar un tablero | `python scripts/ds.py new tablero.html` |
+| Empezar una lista con formularios | `python scripts/ds.py new app.html --lista` |
 | Validar una página | `python scripts/ds.py lint pagina.html` |
+| Ver solo lo que agregó un cambio | `python scripts/ds.py lint ahora.html --base antes.html` |
+| Llevar el DS a una app | `python scripts/build.py kit carpeta [--ds]` |
+| Revisar en Chrome y sacar capturas | `node scripts/check.mjs pagina.html carpeta` |
+| Gráficos, filtros y tablero inicial | `node tests/test_bi.mjs` |
 | HTML único para GAS | `python scripts/build.py inline in.html out.html` |
 | Contraste AA | `python scripts/test_contrast.py` |
 | Builds/Vue/GAS | `python tests/test_builds.py` |

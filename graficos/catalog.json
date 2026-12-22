@@ -4,7 +4,7 @@
   "una-linea": {
    "helper": "ChartKit.trend",
    "title": "Una línea", "family": "Líneas",
-   "alias": ["linea", "tendencia", "evolucion", "serie de tiempo"],
+   "alias": ["linea", "tendencia", "evolucion", "serie de tiempo", "mes a mes", "en el tiempo", "por semana"],
    "question": "¿Cómo evoluciona una medida?",
    "use": "Ver la tendencia de una medida a lo largo del tiempo.",
    "avoid": "Comparar categorías en un solo momento.", "instead": "ranking",
@@ -17,7 +17,7 @@
   "dos-lineas": {
    "helper": "ChartKit.compareTrends",
    "title": "Dos líneas con franja", "family": "Líneas",
-   "alias": ["comparacion anual", "interanual", "año anterior", "brecha"],
+   "alias": ["comparacion anual", "interanual", "año anterior", "brecha", "contra el anterior", "un año contra el anterior", "contra el año anterior", "año contra año", "un año contra otro", "actual contra anterior"],
    "question": "¿Cómo va una medida frente a otra referencia?",
    "use": "Comparar con el año anterior, o dos categorías entre sí.",
    "avoid": "Comparar tres o más categorías.", "instead": "varias-lineas",
@@ -31,7 +31,7 @@
   "varias-lineas": {
    "helper": "ChartKit.multiTrend",
    "title": "Varias líneas con foco", "family": "Líneas",
-   "alias": ["multiples series", "lineas por categoria"],
+   "alias": ["multiples series", "lineas por categoria", "por region en el tiempo", "varias lineas"],
    "question": "¿Cómo evoluciona cada categoría?",
    "use": "Seguir una categoría sin perder de vista las demás.",
    "avoid": "Leer la cifra exacta de muchas categorías.", "instead": "matriz-magnitudes",
@@ -44,7 +44,7 @@
   "histograma": {
    "helper": "ChartKit.histogram",
    "title": "Histograma", "family": "Distribución",
-   "alias": ["distribucion", "frecuencia", "rangos", "tramos"],
+   "alias": ["que tan distintos", "distribucion", "frecuencia", "rangos", "tramos"],
    "question": "¿En qué rangos se concentran los casos?",
    "use": "Ver cuántos casos caen en cada tramo de una medida.",
    "avoid": "Saber quién es cada caso.", "instead": "ranking",
@@ -57,7 +57,7 @@
   "ranking": {
    "helper": "ChartKit.ranking",
    "title": "Ranking", "family": "Barras",
-   "alias": ["barras horizontales", "top", "comparar categorias", "porcentaje por categoria"],
+   "alias": ["embudo", "etapas", "se caen", "barras horizontales", "top", "comparar categorias", "porcentaje por categoria", "por gerencia", "por area", "por local", "por tienda", "por region", "por negocio", "por centro", "por cargo", "que locales", "que tiendas", "mayor a menor"],
    "question": "¿Qué categoría lidera?",
    "use": "Comparar categorías en un mismo momento.",
    "avoid": "Mostrar la evolución en el tiempo.", "instead": "una-linea",
@@ -66,6 +66,46 @@
    "mistake": "Ordenar las barras por nombre.", "fix": "Ordénalas de mayor a menor y deja la cifra siempre visible.",
    "similar": ["dona", "columnas"],
    "study": "bar-study.html", "shot": "#rank"
+  },
+  "piramide": {
+   "helper": "ChartKit.pyramid",
+   "title": "Pirámide", "family": "Barras",
+   "alias": ["piramide", "piramide organizacional", "por nivel", "por nivel jerarquico", "niveles de cargo", "jerarquia", "forma de la organizacion", "capas", "estructura de la dotacion"],
+   "question": "¿Qué forma tiene la organización?",
+   "use": "Ver cuántas personas hay en cada nivel, de arriba hacia abajo.",
+   "avoid": "Comparar cantidades con precisión o categorías sin un orden propio.", "instead": "ranking",
+   "needs": "Una cantidad por nivel, con los niveles en orden. Ejemplo: personas por cargo.",
+   "fits": [{"time": 0, "measures": 1, "groups": 1}],
+   "mistake": "Ordenar los niveles por cantidad para que parezca una pirámide.",
+   "fix": "Respeta el orden real: si la organización es ancha al medio, eso es lo que hay que ver.",
+   "similar": ["ranking", "columnas"],
+   "study": "pyramid-study.html", "shot": "#levels"
+  },
+  "barras-apiladas": {
+   "helper": "ChartKit.stacked",
+   "title": "Barras apiladas", "family": "Composición",
+   "alias": ["apilado", "apiladas", "stacked", "barras 100", "100 %", "mix", "mezcla", "composicion por grupo", "participacion por grupo", "genero", "hombres y mujeres", "sexo"],
+   "question": "¿Cómo se reparte cada grupo?",
+   "use": "Comparar de qué se compone cada grupo: el mix de cargos por gerencia, las ventas por canal de cada zona.",
+   "avoid": "Un solo total o partes que hay que comparar con precisión.", "instead": "dona",
+   "needs": "Una medida, un grupo y hasta 6 partes que suman el total de ese grupo.",
+   "fits": [{"time": 0, "measures": 1, "groups": 2}],
+   "mistake": "Comparar porcentajes de grupos muy chicos como si fueran iguales.", "fix": "Con share, el cursor muestra las cantidades. Si un grupo tiene pocas personas, dilo.",
+   "similar": ["dona", "matriz-magnitudes"],
+   "study": "stacked-study.html#rows", "shot": "#rows"
+  },
+  "columnas-apiladas": {
+   "helper": "ChartKit.stacked",
+   "title": "Columnas apiladas", "family": "Composición",
+   "alias": ["apilado por mes", "apiladas en el tiempo", "mezcla en el tiempo", "composicion por periodo", "por motivo", "motivos por mes", "apilado"],
+   "question": "¿Cómo cambia el total y de qué se compone?",
+   "use": "Ver el total de cada período y sus partes a la vez: bajas por motivo, dotación ocupada y vacante.",
+   "avoid": "Seguir la tendencia de cada parte.", "instead": "varias-lineas",
+   "needs": "Una fecha, una medida y hasta 6 partes que suman el total del período.",
+   "fits": [{"time": 1, "measures": 1, "groups": 1}],
+   "mistake": "Poner arriba la parte más importante: sin base común no se compara.", "fix": "La parte que más importa va primero en names: queda pegada al eje.",
+   "similar": ["varias-lineas", "columnas-agrupadas"],
+   "study": "stacked-study.html#columns", "shot": "#columns"
   },
   "columnas": {
    "helper": "ChartKit.columns",
@@ -182,6 +222,7 @@
    "needs": "Una medida en dos momentos, para uno o dos grupos.",
    "fits": [{"time": 1, "measures": 1, "groups": 1}, {"time": 1, "measures": 1, "groups": 2}],
    "mistake": "Dejar que solo el color indique si subió o bajó.", "fix": "Escribe siempre el signo: +8 % o −8 %.",
+   "options": ["Verde sube y rojo baja", "Si subir es malo, como en rotación o costos, los colores se invierten"],
    "similar": ["matriz-magnitudes", "cascada"],
    "study": "heatmap-study.html#:~:text=Variaci%C3%B3n%20de%20ventas", "shot": "main section:nth-of-type(2) table"
   },
@@ -201,7 +242,7 @@
   "dona": {
    "helper": "ChartKit.donut",
    "title": "Dona", "family": "Composición",
-   "alias": ["donut", "torta", "pie", "participacion", "parte de un total"],
+   "alias": ["genero", "sexo", "hombres y mujeres", "donut", "torta", "pie", "participacion", "parte de un total"],
    "question": "¿Cómo se reparte un total?",
    "use": "Mostrar pocas partes de un mismo total.",
    "avoid": "Comparar partes de tamaño parecido.", "instead": "ranking",
@@ -221,6 +262,7 @@
    "needs": "Una medida y un grupo. Opcional: un segundo nivel y la variación de cada parte.",
    "fits": [{"time": 0, "measures": 1, "groups": 1}, {"time": 0, "measures": 1, "groups": 2}, {"time": 1, "measures": 1, "groups": 2}],
    "mistake": "Confundir el tamaño con el cambio.", "fix": "El tamaño es la cantidad y el color es la variación. Dilo junto al gráfico.",
+   "options": ["Verde sube y rojo baja", "Si subir es malo, como en rotación o costos, los colores se invierten"],
    "similar": ["dona", "matriz-variaciones"],
    "study": "composition-study.html#portfolios", "shot": "#maps"
   }
@@ -237,7 +279,10 @@
    {"label": "Seguir muchos grupos en el tiempo", "chart": "matriz-magnitudes", "why": "El color señala lo más alto sin amontonar barras."}]},
   {"title": "De qué se compone un total", "short": "Composición", "icon": "share", "example": "Cuánto aporta cada zona", "ask": "¿Cuántas partes tiene el total?", "answers": [
    {"label": "Comparar pocas partes de un total", "chart": "dona", "why": "Muestra el total y el peso de cada parte.", "other": "ranking", "when": "si las partes son parecidas"},
-   {"label": "Explorar partes y subgrupos", "chart": "mapa-areas", "why": "El tamaño de cada caja es su peso en el total.", "other": "ranking", "when": "si necesitas comparar con precisión"}]},
+   {"label": "Comparar el reparto de varios grupos", "chart": "barras-apiladas", "why": "Cada barra es un grupo y sus partes se leen en el mismo orden.", "other": "matriz-magnitudes", "when": "si son más de 6 partes"},
+   {"label": "Ver el total y sus partes en el tiempo", "chart": "columnas-apiladas", "why": "La altura es el total del período y los tonos, sus partes.", "other": "varias-lineas", "when": "si importa la tendencia de cada parte"},
+   {"label": "Explorar partes y subgrupos", "chart": "mapa-areas", "why": "El tamaño de cada caja es su peso en el total.", "other": "ranking", "when": "si necesitas comparar con precisión"},
+   {"label": "Ver la forma por niveles", "chart": "piramide", "why": "Cada nivel va en su orden y el ancho muestra cuántas personas tiene.", "other": "ranking", "when": "si importa comparar cantidades"}]},
   {"title": "Por qué cambió un total", "short": "Cambios", "icon": "change", "example": "Qué hizo subir las ventas", "ask": "¿Qué quieres ver?", "answers": [
    {"label": "Explicar el cambio entre dos totales", "chart": "cascada", "why": "Cada paso muestra cuánto sumó o restó."},
    {"label": "Distinguir subidas y bajadas", "chart": "matriz-variaciones", "why": "Ves los cambios de todas las categorías a la vez.", "other": "mapa-areas", "when": "si también importa el tamaño de cada una"}]},

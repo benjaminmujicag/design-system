@@ -1,0 +1,45 @@
+<!doctype html><html lang="es" data-theme="light" data-brand="base">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pastillas · Comparación</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="design-system/dist/ds.css" rel="stylesheet" data-ds>
+<style>@layer app{
+.x-all{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ds-space-6);padding-block:var(--ds-space-5)}
+.x-option>h2{font-size:var(--ds-font-size-lg)}
+.x-option>p{margin-bottom:var(--ds-space-3)}
+.x-top{padding:var(--ds-space-4);border-bottom:1px solid var(--ds-stroke)}
+.x-top .ds-filter-bar{margin-top:var(--ds-space-3)}
+.x-page{padding:var(--ds-space-4);background:var(--ds-bg);border-radius:0 0 var(--ds-radius-sm) var(--ds-radius-sm)}
+.x-chart{height:190px;padding:var(--ds-space-2)}
+:is(.x-b,.x-c) .ds-segmented--rect{background:var(--ds-elevated)}
+.x-c .ds-segmented--rect button[aria-pressed=true]{color:var(--ds-heading);background:color-mix(in srgb,var(--ds-accent) 10%,var(--ds-elevated));border-color:color-mix(in srgb,var(--ds-navy) 45%,var(--ds-stroke))}
+.x-c .is-filtered>summary{background:color-mix(in srgb,var(--ds-accent) 10%,var(--ds-elevated))}
+.x-c .ds-segmented--rect button[aria-pressed=false]{font-weight:500}
+}</style>
+<main class="ds-page ds-shell-inner x-all"><section class="x-option x-a"><h2>A · Como está hoy</h2><p class="ds-muted">Fondo gris, elegido en azul lleno.</p>
+<div class="ds-panel x-frame"><div class="x-top"><h3 class="ds-masthead-title">Ventas de tiendas<em>.</em></h3>
+<div class="ds-filter-bar"><details class="ds-combo ds-combo--pop ds-combo--chip is-filtered"><summary><span class="ds-chip-key">Mes</span><strong>Jun 2026</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Jun 2026</label></div></div></div></details><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Mes o acumulado"><button type="button" aria-pressed="false">Mes</button><button type="button" aria-pressed="true">YTD</button></div><details class="ds-combo ds-combo--pop ds-combo--chip"><summary><span class="ds-chip-key">Zona</span><strong>Todas</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Todas</label></div></div></div></details><details class="ds-combo ds-combo--pop ds-combo--chip"><summary><span class="ds-chip-key">Formato</span><strong>Todos</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Todos</label></div></div></div></details></div></div>
+<div class="x-page"><div class="ds-panel"><div class="ds-panel-head"><h3>Ventas por zona</h3><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Unidad"><button type="button" aria-pressed="true">$</button><button type="button" aria-pressed="false">%</button></div></div><div class="x-chart" role="img" aria-label="Centro 725, Norte 455, Sur 392, Costa 408"></div></div></div></div></section><section class="x-option x-b"><h2>B · Fondo blanco</h2><p class="ds-muted">Mismo azul lleno, sin el gris.</p>
+<div class="ds-panel x-frame"><div class="x-top"><h3 class="ds-masthead-title">Ventas de tiendas<em>.</em></h3>
+<div class="ds-filter-bar"><details class="ds-combo ds-combo--pop ds-combo--chip is-filtered"><summary><span class="ds-chip-key">Mes</span><strong>Jun 2026</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Jun 2026</label></div></div></div></details><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Mes o acumulado"><button type="button" aria-pressed="false">Mes</button><button type="button" aria-pressed="true">YTD</button></div><details class="ds-combo ds-combo--pop ds-combo--chip"><summary><span class="ds-chip-key">Zona</span><strong>Todas</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Todas</label></div></div></div></details><details class="ds-combo ds-combo--pop ds-combo--chip"><summary><span class="ds-chip-key">Formato</span><strong>Todos</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Todos</label></div></div></div></details></div></div>
+<div class="x-page"><div class="ds-panel"><div class="ds-panel-head"><h3>Ventas por zona</h3><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Unidad"><button type="button" aria-pressed="true">$</button><button type="button" aria-pressed="false">%</button></div></div><div class="x-chart" role="img" aria-label="Centro 725, Norte 455, Sur 392, Costa 408"></div></div></div></div></section><section class="x-option x-c"><h2>C · Fondo blanco y elegido suave</h2><p class="ds-muted">El elegido se marca igual que un filtro en uso.</p>
+<div class="ds-panel x-frame"><div class="x-top"><h3 class="ds-masthead-title">Ventas de tiendas<em>.</em></h3>
+<div class="ds-filter-bar"><details class="ds-combo ds-combo--pop ds-combo--chip is-filtered"><summary><span class="ds-chip-key">Mes</span><strong>Jun 2026</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Jun 2026</label></div></div></div></details><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Mes o acumulado"><button type="button" aria-pressed="false">Mes</button><button type="button" aria-pressed="true">YTD</button></div><details class="ds-combo ds-combo--pop ds-combo--chip"><summary><span class="ds-chip-key">Zona</span><strong>Todas</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Todas</label></div></div></div></details><details class="ds-combo ds-combo--pop ds-combo--chip"><summary><span class="ds-chip-key">Formato</span><strong>Todos</strong></summary><div class="ds-combo-panel"><div class="ds-options"><div data-ds-option><label><input type="checkbox" checked> Todos</label></div></div></div></details></div></div>
+<div class="x-page"><div class="ds-panel"><div class="ds-panel-head"><h3>Ventas por zona</h3><div class="ds-segmented ds-segmented--rect" role="group" aria-label="Unidad"><button type="button" aria-pressed="true">$</button><button type="button" aria-pressed="false">%</button></div></div><div class="x-chart" role="img" aria-label="Centro 725, Norte 455, Sur 392, Costa 408"></div></div></div></div></section></main>
+<script src="graficos/vendor/echarts.min.js"></script>
+<script src="design-system/dist/tokens.js" data-ds></script>
+<script src="design-system/dist/ds-charts.js" data-ds></script>
+<script src="design-system/dist/ds.js" data-ds></script>
+<script src="graficos/src/charts.js"></script>
+<script>
+DS.mount(document);
+const th=DSCharts.theme();
+for(const box of document.querySelectorAll('.x-chart')){
+ const chart=echarts.init(box,null,{renderer:'svg'});
+ chart.setOption({animation:false,textStyle:th.textStyle,grid:{left:44,right:12,top:26,bottom:28},
+  xAxis:DSCharts.categoryAxis(['Centro','Norte','Sur','Costa'],{boundaryGap:true,axisLabel:{interval:0}},th),yAxis:DSCharts.valueAxis({min:0,max:800,interval:200},th),
+  series:[ChartKit.barSeries({data:[725,455,392,408],barWidth:'53%',barMaxWidth:72,cursor:'default',emphasis:{disabled:true},label:{show:true,position:'top',distance:7,fontSize:13,fontWeight:600,color:th.primary}},th)]});
+ new ResizeObserver(()=>chart.resize()).observe(box);
+}
+for(const group of document.querySelectorAll('.ds-segmented'))group.onclick=e=>{const b=e.target.closest('button');if(b)for(const x of group.children)x.setAttribute('aria-pressed',String(x===b))};
+</script></html>

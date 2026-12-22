@@ -14,7 +14,7 @@
     border: 1px solid var(--ds-stroke); border-radius: var(--ds-radius-sm);
     &:has(> .ds-table--cards) { border: 0; border-radius: 0; }
   }
-  .ds-panel > .ds-table-wrap { border: 0; border-radius: 0 0 var(--ds-radius-sm) var(--ds-radius-sm); }
+  .ds-panel > .ds-table-wrap, .ds-panel > div:not([class]) > .ds-table-wrap { border: 0; border-radius: 0 0 var(--ds-radius-sm) var(--ds-radius-sm); }
   .ds-table-wrap--scroll { max-height: 28rem; }
   .ds-table {
     width: 100%; border-spacing: 0; text-align: start; font-size: var(--ds-font-size-md); background: var(--ds-elevated);
@@ -67,15 +67,38 @@
   @container ds-table (width < 640px) {
     .ds-table--cards {
       display: block; background: transparent;
+      .ds-panel & { padding: var(--ds-space-3); }
       & thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
       & :is(tbody,tfoot) { display: grid; gap: .75rem; }
       & tr { display: block; border: 1px solid var(--ds-stroke); border-radius: var(--ds-radius-sm); background: var(--ds-elevated); }
-      & :is(td,th) { display: flex; justify-content: space-between; gap: .75rem; padding: .65rem .875rem; text-align: end; }
+      & :is(td,th) { display: flow-root; padding: .65rem .875rem; text-align: end; }
+      & :is(td,th):not([data-label]):first-child { text-align: start; }
+      & :is(td,th) > div { justify-content: flex-end; }
       & :is(td,th):last-child { border: 0; }
       & tbody tr:last-child > :not(:last-child) { border-bottom: 1px solid var(--ds-stroke); }
       & tfoot :is(th,td) { border-top: 0; border-bottom: 1px solid var(--ds-stroke); }
       & tfoot tr > :last-child { border-bottom: 0; }
-      & [data-label]::before { content: attr(data-label); font-weight: 600; color: var(--ds-text-secondary); text-align: start; }
+      & [data-label]::before { content: attr(data-label); font-weight: 600; color: var(--ds-text-secondary); float: inline-start; margin-inline-end: .75rem; }
+    }
+  }
+  /* A long list on a phone: name and figure on one line, the rest below in small. */
+  @container ds-table (width < 640px) {
+    .ds-table--list {
+      display: block;
+      & thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      & :is(tbody,tfoot) { display: block; }
+      & tr {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .375rem; padding: .625rem .875rem; border-bottom: 1px solid var(--ds-stroke-tertiary);
+        &::after { content: ""; order: 2; flex-basis: 100%; }
+      }
+      & tbody:last-child > tr:last-child { border-bottom: 0; }
+      & :is(td,th) { order: 3; padding: 0; border: 0; background: none; font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); text-align: start; }
+      & :is(td,th):first-child { order: 0; flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+      & .ds-num { order: 1; font-weight: 600; }
+      & td:has(> .ds-btn) { order: 1; margin-inline-start: .375rem; }
+      & :is(:first-child,.ds-num):is(td,th) { font-size: var(--ds-font-size-sm); color: var(--ds-text); }
+      & td:has(> .ds-badge) { order: 4; }
+      & td:not(:first-child,.ds-num,:has(> .ds-badge)) ~ td:not(.ds-num,:has(> :is(.ds-btn,.ds-badge)))::before { content: "·"; margin-inline-end: .375rem; }
     }
   }
   /* Unified KPI surface for dense BI dashboards. */

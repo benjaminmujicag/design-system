@@ -3,450 +3,742 @@
   "title": "Cabecera de herramienta",
   "group": "Estructura",
   "desc": "Barra institucional y título de la vista",
-  "alias": ["cabecera bi", "dashboard", "masthead", "filtros globales", "catálogo funcional", "navegación inteligente", "sticky", "smart"],
+  "alias": [
+   "cabecera bi",
+   "dashboard",
+   "masthead",
+   "filtros globales",
+   "catálogo funcional",
+   "navegación inteligente",
+   "sticky",
+   "smart"
+  ],
   "use": "Dashboard, catálogo funcional o herramienta con navegación persistente",
   "avoid": "Portada de presentación con hero o editor con barra de acciones",
   "html": "<header class=\"ds-app-shell\" data-ds-nav=\"sticky\"><div class=\"ds-area-bar\"><div class=\"ds-shell-inner\"><div class=\"ds-area-signature\"><span class=\"ds-area-kicker\">Área</span><span class=\"ds-area-divider\" aria-hidden=\"true\"></span><span class=\"ds-area-sub\">Subárea</span></div><nav class=\"ds-tabs\" aria-label=\"Navegación\"><a href=\"#vista-1\" aria-current=\"page\">Vista 1</a><a href=\"#vista-2\">Vista 2</a></nav><div class=\"ds-area-actions\"><button class=\"ds-btn ds-btn--sm ds-btn--rect\" type=\"button\">Acción</button></div></div></div></header><div class=\"ds-app-shell\"><div class=\"ds-masthead ds-shell-inner\"><div class=\"ds-masthead-top\"><div><h1 class=\"ds-masthead-title\">Título del dashboard<em>.</em></h1><div class=\"ds-masthead-meta\"><span class=\"ds-status-dot\" aria-hidden=\"true\"></span><strong>Corte cerrado</strong><span aria-hidden=\"true\">|</span><span>Período</span></div></div><div class=\"ds-segmented ds-segmented--rect\" role=\"group\" aria-label=\"Ámbito\"><button type=\"button\" aria-pressed=\"true\">Ámbito A</button><button type=\"button\" aria-pressed=\"false\">Ámbito B</button></div></div><div class=\"ds-filter-bar\"><details class=\"ds-combo ds-combo--pop ds-combo--chip\"><summary><span class=\"ds-chip-key\">Filtro</span><strong>Todas</strong></summary><div class=\"ds-combo-panel\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"checkbox\" checked> Opción A</label></div><div data-ds-option><label><input type=\"checkbox\" checked> Opción B</label></div></div></div></details><div class=\"ds-filter-actions\"><button class=\"ds-btn ds-btn--ghost ds-btn--sm ds-btn--rect\" type=\"button\" data-reset>Restablecer</button></div></div></div></div>",
   "notes": "Envolver solo la barra en un header.ds-app-shell con data-ds-nav=\"sticky\" para trabajo frecuente o \"smart\" para exploración. Colocar el masthead en un bloque hermano. Cargar dist/ds-nav.js y llamar DSNav.mount(bar) sobre el header para activar sombra y movimiento. La barra inteligente se oculta al bajar, vuelve al subir 12 px o al recibir foco y conserva el estado en reposo. El título termina con un punto rojo. Omitir subárea si repite el título.",
   "states": "Enlace activo con aria-current=page",
-  "a11y": "nav con aria-label; un solo h1 en el masthead"},
+  "a11y": "nav con aria-label; un solo h1 en el masthead"
+ },
  "link": {
   "title": "Enlace",
   "group": "Navegación",
   "desc": "Enlace independiente, dentro de texto o de retorno",
   "alias": [
-    "enlace",
-    "volver",
-    "regresar",
-    "retorno",
-    "link",
-    "referencia"
+   "enlace",
+   "volver",
+   "regresar",
+   "retorno",
+   "link",
+   "referencia"
   ],
   "use": "Navegar a una página, ficha o sección",
   "avoid": "Ejecutar una acción local, usar button",
   "html": "<div class=\"ds-col\"><a class=\"ds-link ds-link--back\" href=\"#inicio\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></svg>Volver al catálogo</a><p>Mejor usar <a class=\"ds-link ds-link--inline\" href=\"#ranking\">ranking</a>.</p><a class=\"ds-link\" href=\"#linea\">Una línea&nbsp;<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 5 7 7-7 7\"/></svg></a></div>",
   "notes": "Dentro de texto, subrayado permanente sin icono. Retorno con chevron y destino explícito. Una tarjeta con un solo destino usa un enlace con nombre visible.",
   "a11y": "Conservar href, foco visible y nombre descriptivo. Ocultar los iconos decorativos."
-},
+ },
  "number": {
   "title": "Número editorial",
   "group": "Estructura",
   "desc": "Numeración de una familia o capítulo",
   "alias": [
-    "numeración",
-    "rojo editorial"
+   "numeración",
+   "rojo editorial"
   ],
   "use": "Secciones ordenadas o con límites visuales claros",
   "avoid": "Filtros, estados, alertas y adornos repetidos sin agrupación",
   "html": "<h3><span class=\"ds-number\" aria-hidden=\"true\">01</span>Líneas</h3>",
   "notes": "Un énfasis por encabezado. Punto en masthead, palabra en hero o número en una sección. Mantener el número accesible si expresa un orden necesario."
-},
+ },
  "topbar": {
   "title": "Barra superior",
   "group": "Estructura",
   "desc": "Barra superior compacta para catálogo, portal o herramienta de edición",
-  "alias": ["cabecera", "barra superior", "navegación", "editor", "portal"],
+  "alias": [
+   "cabecera",
+   "barra superior",
+   "navegación",
+   "editor",
+   "portal"
+  ],
   "use": "Portal de presentación o editor",
   "avoid": "Dashboard o catálogo funcional con masthead",
   "html": "<header class=\"ds-topbar\"><strong>Nombre de la app</strong><nav class=\"ds-tabs\" aria-label=\"Navegación\"><a href=\"#inicio\" aria-current=\"page\">Inicio</a><a href=\"#detalle\">Detalle</a></nav><div class=\"ds-row\"><button class=\"ds-btn ds-btn--sm\" type=\"button\">Acción</button></div></header>",
   "notes": "Conservar una sola barra global. Hero en la portada expresiva y toolbar para acciones del editor. Usar app-shell en herramientas de exploración.",
   "states": "Enlace activo con aria-current=page",
-  "a11y": "nav con aria-label"},
+  "a11y": "nav con aria-label"
+ },
  "section-title": {
   "title": "Título de sección",
   "group": "Estructura",
   "desc": "Título de sección de página con barra de acento lateral (no usar dentro de cada .ds-card)",
-  "alias": ["titulo", "seccion", "encabezado de seccion"],
+  "alias": [
+   "titulo",
+   "seccion",
+   "encabezado de seccion"
+  ],
   "use": "Separar secciones de una página",
   "avoid": "Títulos dentro de card o panel",
   "html": "<h2 class=\"ds-section-title\">Título de sección</h2>",
-  "a11y": "Usar el nivel de encabezado que corresponde (h2, h3)"},
+  "a11y": "Usar el nivel de encabezado que corresponde (h2, h3)"
+ },
  "panel": {
   "title": "Panel",
   "group": "Estructura",
   "desc": "Superficie BI plana con borde 1px, radio 12px y cabecera",
-  "alias": ["panel bi", "superficie plana", "panel-head"],
+  "alias": [
+   "panel bi",
+   "superficie plana",
+   "panel-head"
+  ],
   "use": "Contenedor funcional de tablas, gráficos o selectores de una herramienta",
   "avoid": "Portadas y contenido editorial: card; anidar paneles",
   "html": "<section class=\"ds-panel\"><div class=\"ds-panel-head\"><h2>Título del panel</h2><button class=\"ds-btn ds-btn--sm ds-btn--rect\" type=\"button\">Acción</button></div><div class=\"ds-table-wrap\"><table class=\"ds-table ds-table--compact\"><tbody><tr><th>Fila A</th><td class=\"ds-num\">120</td></tr><tr><th>Fila B</th><td class=\"ds-num\">80</td></tr></tbody></table></div></section>",
   "notes": "Sin sombra flotante; .ds-segmented--rect y .ds-btn--rect para controles densos.",
   "states": "Carga skeleton, vacío empty, error error",
-  "a11y": "El título es un encabezado real"},
+  "a11y": "El título es un encabezado real"
+ },
  "card": {
   "title": "Tarjeta",
   "group": "Estructura",
   "desc": "Tarjeta contenedora (--compact para paneles BI densos) con cabecera .ds-card-head y barra .ds-toolbar",
-  "alias": ["tarjeta", "caja"],
+  "alias": [
+   "tarjeta",
+   "caja"
+  ],
   "use": "Contenido editorial o agrupado en portales",
   "avoid": "Dashboard BI: panel",
   "html": "<section class=\"ds-card\"><div class=\"ds-card-head\"><h3>Título</h3><button class=\"ds-btn ds-btn--sm\" type=\"button\">Acción</button></div><p class=\"ds-muted\">Texto de apoyo</p></section>",
-  "variants": {"Compacta": "<section class=\"ds-card ds-card--compact\"><p class=\"ds-title\">Título sin encabezado</p><p class=\"ds-muted\">Texto de apoyo</p></section>"},
-  "a11y": "El título es un encabezado real"},
+  "variants": {
+   "Compacta": "<section class=\"ds-card ds-card--compact\"><p class=\"ds-title\">Título sin encabezado</p><p class=\"ds-muted\">Texto de apoyo</p></section>"
+  },
+  "a11y": "El título es un encabezado real"
+ },
  "layout": {
   "title": "Grilla y utilidades",
   "group": "Estructura",
   "desc": "Layout y utilidades: .ds-page (1440px), .ds-col (columna), .ds-kpi-grid (5-6 KPIs en 1 fila), .ds-grid (auto-fit 16rem), .ds-grid-2 (2 cols charts), .ds-toolbar (--split), .ds-row, .ds-muted, .ds-num, .ds-sr-only, .ds-defer",
-  "alias": ["grid", "fila", "espacio", "columnas", "page", "stack", "col", "toolbar", "kpi-grid"],
+  "alias": [
+   "grid",
+   "fila",
+   "espacio",
+   "columnas",
+   "page",
+   "stack",
+   "col",
+   "toolbar",
+   "kpi-grid"
+  ],
   "use": "Armar la grilla de la página",
   "avoid": "Crear grillas propias para algo que ya cubre ds-grid",
-  "html": "<main class=\"ds-page\"><div class=\"ds-toolbar ds-toolbar--split\"><strong>ds-toolbar</strong><span class=\"ds-muted\">ds-muted</span></div><div class=\"ds-kpi-grid\"><div class=\"ds-card\">ds-kpi-grid</div><div class=\"ds-card\">2</div><div class=\"ds-card\">3</div></div><div class=\"ds-grid\"><div class=\"ds-card\">ds-grid</div><div class=\"ds-card\">2</div><div class=\"ds-card\">3</div></div><div class=\"ds-grid-2\"><div class=\"ds-card\">ds-grid-2</div><div class=\"ds-card\">2</div></div></main>"},
+  "html": "<main class=\"ds-page\"><div class=\"ds-toolbar ds-toolbar--split\"><strong>ds-toolbar</strong><span class=\"ds-muted\">ds-muted</span></div><div class=\"ds-kpi-grid\"><div class=\"ds-card\">ds-kpi-grid</div><div class=\"ds-card\">2</div><div class=\"ds-card\">3</div></div><div class=\"ds-grid\"><div class=\"ds-card\">ds-grid</div><div class=\"ds-card\">2</div><div class=\"ds-card\">3</div></div><div class=\"ds-grid-2\"><div class=\"ds-card\">ds-grid-2</div><div class=\"ds-card\">2</div></div></main>"
+ },
  "tabs": {
   "title": "Pestañas",
   "group": "Navegación",
   "desc": "Pestañas con indicador accent en la activa",
-  "alias": ["pestanas", "navegacion"],
+  "alias": [
+   "pestanas",
+   "navegacion"
+  ],
   "use": "Cambiar entre vistas hermanas del mismo contenido",
   "avoid": "Filtrar o cambiar de período: segmented; pasos con orden: stepper",
   "html": "<nav class=\"ds-tabs\" aria-label=\"Vistas\"><a href=\"#vista-a\" aria-current=\"page\">Vista A</a><a href=\"#vista-b\">Vista B</a></nav>",
-  "variants": {"Con paneles (requiere el JS)": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Paneles\"><button type=\"button\" role=\"tab\" id=\"tab-a\" aria-controls=\"panel-a\" aria-selected=\"true\">Panel A</button><button type=\"button\" role=\"tab\" id=\"tab-b\" aria-controls=\"panel-b\" aria-selected=\"false\" tabindex=\"-1\">Panel B</button><button type=\"button\" role=\"tab\" id=\"tab-c\" aria-controls=\"panel-c\" aria-selected=\"false\" tabindex=\"-1\">Panel C</button></div><p id=\"panel-a\" role=\"tabpanel\" aria-labelledby=\"tab-a\" tabindex=\"0\">Contenido A</p><p id=\"panel-b\" role=\"tabpanel\" aria-labelledby=\"tab-b\" tabindex=\"0\" hidden>Contenido B</p><p id=\"panel-c\" role=\"tabpanel\" aria-labelledby=\"tab-c\" tabindex=\"0\" hidden>Contenido C</p>"},
-  "js": "document.querySelectorAll('.ds-tabs[role=tablist]').forEach(list => {\n  const tabs = [...list.querySelectorAll('[role=tab]')];\n  const select = tab => tabs.forEach(t => {\n    t.setAttribute('aria-selected', String(t === tab));\n    t.tabIndex = t === tab ? 0 : -1;\n    const panel = document.getElementById(t.getAttribute('aria-controls'));\n    if (panel) panel.hidden = t !== tab;\n  });\n  list.addEventListener('click', e => { const tab = e.target.closest('[role=tab]'); if (tab) select(tab); });\n  list.addEventListener('keydown', e => {\n    const i = tabs.indexOf(document.activeElement);\n    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];\n    if (i < 0 || to === undefined) return;\n    e.preventDefault();\n    const tab = tabs[(to + tabs.length) % tabs.length];\n    tab.focus();\n    select(tab);\n  });\n});",
-  "a11y": "Por defecto son enlaces: sin JS. Con paneles en la misma página: role=tablist, tab y tabpanel, aria-controls y flechas del teclado (ver js; la app lo aporta, ds.js no)",
-  "states": "Activa: aria-current=page (enlace) o aria-selected=true (panel)"},
+  "variants": {
+   "Con paneles (lo maneja ds.js)": "<div class=\"ds-tabs\" data-ds-tabs role=\"tablist\" aria-label=\"Paneles\"><button type=\"button\" role=\"tab\" id=\"tab-a\" aria-controls=\"panel-a\" aria-selected=\"true\">Panel A</button><button type=\"button\" role=\"tab\" id=\"tab-b\" aria-controls=\"panel-b\" aria-selected=\"false\" tabindex=\"-1\">Panel B</button><button type=\"button\" role=\"tab\" id=\"tab-c\" aria-controls=\"panel-c\" aria-selected=\"false\" tabindex=\"-1\">Panel C</button></div><p id=\"panel-a\" role=\"tabpanel\" aria-labelledby=\"tab-a\" tabindex=\"0\">Contenido A</p><p id=\"panel-b\" role=\"tabpanel\" aria-labelledby=\"tab-b\" tabindex=\"0\" hidden>Contenido B</p><p id=\"panel-c\" role=\"tabpanel\" aria-labelledby=\"tab-c\" tabindex=\"0\" hidden>Contenido C</p>"
+  },
+  "a11y": "Por defecto son enlaces: sin JS. Con paneles en la misma página: role=tablist, tab y tabpanel, aria-controls y data-ds-tabs: ds.js cambia el panel y atiende las flechas del teclado, y avisa con el evento ds-tab. Los gráficos de un panel oculto se pueden montar desde el inicio",
+  "states": "Activa: aria-current=page (enlace) o aria-selected=true (panel)"
+ },
  "segmented": {
   "title": "Selector de opciones",
   "group": "Navegación",
   "desc": "Opciones cortas en una línea. Para tableros, --rect: fondo blanco y contorno en la elegida",
-  "alias": ["toggle", "periodo", "selector", "zoom", "orientacion"],
+  "alias": [
+   "toggle",
+   "periodo",
+   "selector",
+   "zoom",
+   "orientacion"
+  ],
   "use": "Elegir 1 de 2 a 4 opciones cortas (período, unidad)",
   "avoid": "Más de 4 opciones: select; cambiar de vista: tabs",
   "html": "<div class=\"ds-segmented\" role=\"group\" aria-label=\"Período\"><button type=\"button\" aria-pressed=\"true\">Mes</button><button type=\"button\" aria-pressed=\"false\">Año</button></div>",
-  "variants": {"Para tableros y filtros": "<div class=\"ds-segmented ds-segmented--rect\" role=\"group\" aria-label=\"Unidad\"><button type=\"button\" aria-pressed=\"true\">%</button><button type=\"button\" aria-pressed=\"false\">N°</button></div>"},
+  "variants": {
+   "Para tableros y filtros": "<div class=\"ds-segmented ds-segmented--rect\" role=\"group\" aria-label=\"Unidad\"><button type=\"button\" aria-pressed=\"true\">%</button><button type=\"button\" aria-pressed=\"false\">N°</button></div>"
+  },
   "js": "document.querySelectorAll('.ds-segmented').forEach(group => group.addEventListener('click', e => {\n  const button = e.target.closest('button[aria-pressed]');\n  if (button) group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));\n}));",
   "notes": "Nunca envuelve en 2 filas. En filtros y cabeceras de panel usar --rect; no cambia de ancho al elegir. --compact es una versión antigua: se conserva para las páginas que ya la usan, no usarla en páginas nuevas.",
   "states": "Activa con aria-pressed=true; disabled nativo",
-  "a11y": "Grupo con role=group y aria-label; la app actualiza aria-pressed"},
+  "a11y": "Grupo con role=group y aria-label; la app actualiza aria-pressed"
+ },
  "breadcrumb": {
   "title": "Ruta de navegación",
   "group": "Navegación",
   "desc": "Migas de pan",
-  "alias": ["ruta", "migas"],
+  "alias": [
+   "ruta",
+   "migas"
+  ],
   "use": "Jerarquía de 3 niveles o más",
   "avoid": "Una app de una sola pantalla",
   "html": "<nav class=\"ds-breadcrumb\" aria-label=\"Ruta\"><a href=\"#inicio\">Inicio</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">Página actual</span></nav>",
-  "a11y": "nav con aria-label; el último con aria-current=page"},
+  "a11y": "nav con aria-label; el último con aria-current=page"
+ },
  "stepper": {
   "title": "Fases",
   "group": "Navegación",
   "desc": "Stepper de fases; .is-done y .is-now",
-  "alias": ["fases", "pasos", "progreso por etapas", "wizard"],
+  "alias": [
+   "fases",
+   "pasos",
+   "progreso por etapas",
+   "wizard"
+  ],
   "use": "Proceso de 3 a 5 fases con orden fijo",
   "avoid": "Navegar entre vistas: tabs",
   "html": "<div class=\"ds-stepper\" role=\"group\" aria-label=\"Fases\"><div class=\"ds-step is-done\"><span class=\"ds-step-num\">✓</span><div><strong>Fase 1</strong></div></div><div class=\"ds-step is-now\" aria-current=\"step\"><span class=\"ds-step-num\">2</span><div><strong>Fase 2</strong></div></div><div class=\"ds-step\"><span class=\"ds-step-num\">3</span><div><strong>Fase 3</strong></div></div></div>",
   "a11y": "estado con icono ✓ y texto, no solo color; marcar el paso actual con aria-current=step",
-  "states": "is-done, is-now y pendiente (sin clase)"},
+  "states": "is-done, is-now y pendiente (sin clase)"
+ },
  "accordion": {
   "title": "Acordeón",
   "group": "Navegación",
   "desc": "Acordeon con details (incluye flecha circular via summary::after)",
-  "alias": ["acordeon", "desplegable", "faq"],
+  "alias": [
+   "acordeon",
+   "desplegable",
+   "faq"
+  ],
   "use": "Detalle secundario que pocos necesitan",
   "avoid": "Información necesaria para decidir",
   "html": "<details class=\"ds-accordion\"><summary>Pregunta o tema</summary><p>Detalle que pocos necesitan.</p></details>",
   "notes": "summary::after dibuja la flecha circular automáticamente; al migrar, quita cualquier flecha/SVG duplicada del markup antiguo",
   "states": "open abre por defecto",
-  "a11y": "details nativo: funciona con teclado"},
+  "a11y": "details nativo: funciona con teclado"
+ },
  "button": {
   "title": "Botón",
   "group": "Acciones y formularios",
   "desc": "Botones; 1 primary (navy) + 1 secundario + ghost; variantes --danger, --link, --sm (filtros/choice pills), --icon, --brand y aria-pressed=true; --rect (radio 8px para BI)",
-  "alias": ["boton", "btn", "accion", "peligro", "eliminar", "enlace", "filtro chip", "choice"],
+  "alias": [
+   "boton",
+   "btn",
+   "accion",
+   "peligro",
+   "eliminar",
+   "enlace",
+   "filtro chip",
+   "choice"
+  ],
   "use": "Ejecutar una acción. Una sola primaria por vista",
   "avoid": "Navegar dentro de un texto: enlace; mostrar un estado: badge",
   "html": "<div class=\"ds-row\"><button class=\"ds-btn ds-btn--primary\" type=\"button\">Guardar</button><button class=\"ds-btn\" type=\"button\">Cancelar</button><button class=\"ds-btn ds-btn--ghost\" type=\"button\">Más</button><button class=\"ds-btn ds-btn--danger\" type=\"button\">Eliminar</button><button class=\"ds-btn ds-btn--link\" type=\"button\">Ver detalle</button></div>",
-  "variants": {"Marca, ícono y deshabilitado": "<div class=\"ds-row\"><button class=\"ds-btn ds-btn--brand\" type=\"button\">Marca</button><button class=\"ds-btn ds-btn--icon\" type=\"button\" aria-label=\"Buscar\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/></svg></button><button class=\"ds-btn\" type=\"button\" disabled>No disponible</button></div>", "Elegir una opción": "<div class=\"ds-row\" role=\"radiogroup\" aria-label=\"Prioridad\"><label class=\"ds-btn ds-btn--sm\"><input type=\"radio\" name=\"prioridad\" checked>Alta</label><label class=\"ds-btn ds-btn--sm\"><input type=\"radio\" name=\"prioridad\">Media</label><label class=\"ds-btn ds-btn--sm\"><input type=\"radio\" name=\"prioridad\">Baja</label></div>", "Carga sin salto y confirmación": "<div class=\"ds-row\"><button class=\"ds-btn ds-btn--primary\" type=\"button\" aria-busy=\"true\" disabled><span class=\"ds-btn-label\">Exportar</span><span class=\"ds-btn-spin\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><circle cx=\"12\" cy=\"12\" r=\"9\" opacity=\".25\"/><path d=\"M12 3a9 9 0 0 1 9 9\"/></svg></span></button><button class=\"ds-btn\" type=\"button\"><span class=\"ds-btn-ic\" aria-hidden=\"true\"><svg class=\"is-idle\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg><svg class=\"is-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M5 13l4 4L19 7\"/></svg></span><span>Copiar enlace</span></button></div>"},
+  "variants": {
+   "Marca, ícono y deshabilitado": "<div class=\"ds-row\"><button class=\"ds-btn ds-btn--brand\" type=\"button\">Marca</button><button class=\"ds-btn ds-btn--icon\" type=\"button\" aria-label=\"Buscar\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/></svg></button><button class=\"ds-btn\" type=\"button\" disabled>No disponible</button></div>",
+   "Elegir una opción": "<div class=\"ds-row\" role=\"radiogroup\" aria-label=\"Prioridad\"><label class=\"ds-btn ds-btn--sm\"><input type=\"radio\" name=\"prioridad\" checked>Alta</label><label class=\"ds-btn ds-btn--sm\"><input type=\"radio\" name=\"prioridad\">Media</label><label class=\"ds-btn ds-btn--sm\"><input type=\"radio\" name=\"prioridad\">Baja</label></div>",
+   "Carga sin salto y confirmación": "<div class=\"ds-row\"><button class=\"ds-btn ds-btn--primary\" type=\"button\" aria-busy=\"true\" disabled><span class=\"ds-btn-label\">Exportar</span><span class=\"ds-btn-spin\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><circle cx=\"12\" cy=\"12\" r=\"9\" opacity=\".25\"/><path d=\"M12 3a9 9 0 0 1 9 9\"/></svg></span></button><button class=\"ds-btn\" type=\"button\"><span class=\"ds-btn-ic\" aria-hidden=\"true\"><svg class=\"is-idle\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg><svg class=\"is-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M5 13l4 4L19 7\"/></svg></span><span>Copiar enlace</span></button></div>"
+  },
   "states": "disabled nativo junto con aria-busy=true durante la operación, restaurar ambos en finally. Para carga sin salto (.ds-btn-label + .ds-btn-spin); .is-done en botón con .ds-btn-ic (.is-idle + .is-check) tras éxito, anunciar el resultado con role=status; aria-pressed=true, .is-active o label.ds-btn>input:checked para toggle; hover borde neutro + lift (azul solo en :focus-visible); filtros clicables SIEMPRE con .ds-btn.ds-btn--sm (nunca .ds-badge)",
-  "a11y": "usar button, a o label.ds-btn con texto visible"},
+  "a11y": "usar button, a o label.ds-btn con texto visible"
+ },
  "field": {
   "title": "Campo con etiqueta",
   "group": "Acciones y formularios",
   "desc": "Envoltorio de campo de formulario (label/.ds-label + control + ayuda + error)",
-  "alias": ["campo", "form-group", "label", "ayuda"],
+  "alias": [
+   "campo",
+   "form-group",
+   "label",
+   "ayuda"
+  ],
   "use": "Todo campo de formulario",
   "avoid": "Filtros de una barra: filter-bar",
   "html": "<div class=\"ds-field\"><label for=\"f1\">Nombre del campo</label><input id=\"f1\" class=\"ds-input\" type=\"text\" aria-describedby=\"f1-h\"><p class=\"ds-help\" id=\"f1-h\">Texto de ayuda</p></div>",
-  "variants": {"Con error": "<div class=\"ds-field\"><label for=\"f2\">Nombre del campo</label><input id=\"f2\" class=\"ds-input\" type=\"text\" aria-invalid=\"true\" aria-describedby=\"f2-e\"><p class=\"ds-error\" id=\"f2-e\">✕ Qué pasó y cómo corregirlo.</p></div>", "Título de un grupo": "<div class=\"ds-field\"><span class=\"ds-label\">Nombre del grupo</span><label><input type=\"checkbox\"> Opción A</label></div>"},
+  "variants": {
+   "Con error": "<div class=\"ds-field\"><label for=\"f2\">Nombre del campo</label><input id=\"f2\" class=\"ds-input\" type=\"text\" aria-invalid=\"true\" aria-describedby=\"f2-e\"><p class=\"ds-error\" id=\"f2-e\">✕ Qué pasó y cómo corregirlo.</p></div>",
+   "Título de un grupo": "<div class=\"ds-field\"><span class=\"ds-label\">Nombre del grupo</span><label><input type=\"checkbox\"> Opción A</label></div>"
+  },
   "notes": "para envolver un .ds-combo--pop (<details>), usa <span class=\"ds-label\">Título</span> arriba en vez de <label> envolvente (un <label> redirigiría el clic al primer checkbox)",
   "states": "Error: aria-invalid=true en el control y ds-error debajo",
-  "a11y": "label con for; ayuda y error con aria-describedby"},
+  "a11y": "label con for; ayuda y error con aria-describedby"
+ },
  "input": {
   "title": "Texto y listas",
   "group": "Acciones y formularios",
   "desc": "Campo de texto, select o textarea",
-  "alias": ["campo", "formulario", "texto", "select", "textarea"],
+  "alias": [
+   "campo",
+   "formulario",
+   "texto",
+   "select",
+   "textarea"
+  ],
   "use": "Texto corto, lista de una opción o texto largo",
   "avoid": "Elegir varias opciones: combo; sí o no inmediato: switch",
   "html": "<label>Texto <input class=\"ds-input\" type=\"text\"></label>",
-  "variants": {"Lista de una opción": "<label>Lista <select class=\"ds-input\"><option>Opción A</option><option>Opción B</option><option>Opción C</option></select></label>", "Texto largo": "<label>Notas <textarea class=\"ds-input\" rows=\"3\"></textarea></label>"},
+  "variants": {
+   "Lista de una opción": "<label>Lista <select class=\"ds-input\"><option>Opción A</option><option>Opción B</option><option>Opción C</option></select></label>",
+   "Texto largo": "<label>Notas <textarea class=\"ds-input\" rows=\"3\"></textarea></label>"
+  },
   "states": "Foco, disabled nativo y aria-invalid=true para error",
-  "a11y": "Siempre con label visible; el placeholder no lo reemplaza"},
+  "a11y": "Siempre con label visible; el placeholder no lo reemplaza"
+ },
  "switch": {
   "title": "Interruptor",
   "group": "Acciones y formularios",
   "desc": "Interruptor on/off",
-  "alias": ["toggle", "interruptor", "checkbox"],
+  "alias": [
+   "toggle",
+   "interruptor",
+   "checkbox"
+  ],
   "use": "Encender o apagar algo con efecto inmediato",
   "avoid": "Aceptar algo antes de enviar: checkbox",
   "html": "<label><input class=\"ds-switch\" type=\"checkbox\" role=\"switch\"> Activar</label>",
   "states": "checked y disabled nativos",
-  "a11y": "role=switch y texto visible al lado"},
+  "a11y": "role=switch y texto visible al lado"
+ },
  "search": {
   "title": "Buscador",
   "group": "Acciones y formularios",
   "desc": "Buscador con lupa (atajo / opcional, sin tecla visible)",
-  "alias": ["buscador", "busqueda", "lupa"],
+  "alias": [
+   "buscador",
+   "busqueda",
+   "lupa"
+  ],
   "use": "Buscar texto en un listado o catálogo",
   "avoid": "Elegir valores de una lista: combo",
   "html": "<div class=\"ds-search\"><input type=\"search\" aria-label=\"Buscar\" placeholder=\"Buscar...\"></div>",
   "js": "document.addEventListener('keydown', e => {\n  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;\n  e.preventDefault();\n  document.querySelector('.ds-search input').focus();\n});",
   "notes": "el atajo / es JS de la app; ignorar si el foco esta en un campo editable. No mostrar <kbd>/</kbd>: confunde a usuarios de negocio; si hace falta, mencionarlo en el label",
   "states": "Sin resultados: mostrar empty",
-  "a11y": "Necesita aria-label o un label visible"},
+  "a11y": "Necesita aria-label o un label visible"
+ },
  "combo": {
   "title": "Lista con selección múltiple",
   "group": "Acciones y formularios",
   "desc": "Buscador + multiselección con 'Solo este'; variante --pop desplegable para barras de filtros",
-  "alias": ["filtro", "multiselect", "buscar", "selector", "empresa", "dropdown"],
+  "alias": [
+   "filtro",
+   "multiselect",
+   "buscar",
+   "selector",
+   "empresa",
+   "dropdown"
+  ],
   "use": "Elegir varias opciones de una lista larga",
   "avoid": "Hasta 4 opciones: segmented o checkbox",
   "html": "<details class=\"ds-combo ds-combo--pop\"><summary>Campo <span class=\"ds-badge\" data-ds-count>2</span></summary><div class=\"ds-combo-panel\"><input type=\"search\" aria-label=\"Buscar opción\" placeholder=\"Buscar...\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"checkbox\" checked> Opción A</label><button type=\"button\" data-ds-only>Solo este</button></div><div data-ds-option><label><input type=\"checkbox\" checked> Opción B</label><button type=\"button\" data-ds-only>Solo este</button></div></div><p class=\"ds-empty\" hidden>Sin coincidencias</p></div></details>",
-  "variants": {"Lista fija": "<div class=\"ds-combo\"><input type=\"search\" aria-label=\"Buscar en la lista\" placeholder=\"Buscar...\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"checkbox\" checked> Opción A</label><button type=\"button\" data-ds-only>Solo este</button></div><div data-ds-option><label><input type=\"checkbox\" checked> Opción B</label><button type=\"button\" data-ds-only>Solo este</button></div></div><p class=\"ds-empty\" hidden>Sin coincidencias</p></div>", "Cerca del borde derecho": "<div class=\"ds-row\" style=\"justify-content:flex-end\"><details class=\"ds-combo ds-combo--pop ds-combo--end\"><summary>Campo</summary><div class=\"ds-combo-panel\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"checkbox\"> Opción A</label></div></div></div></details></div>"},
+  "variants": {
+   "Lista fija": "<div class=\"ds-combo\"><input type=\"search\" aria-label=\"Buscar en la lista\" placeholder=\"Buscar...\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"checkbox\" checked> Opción A</label><button type=\"button\" data-ds-only>Solo este</button></div><div data-ds-option><label><input type=\"checkbox\" checked> Opción B</label><button type=\"button\" data-ds-only>Solo este</button></div></div><p class=\"ds-empty\" hidden>Sin coincidencias</p></div>",
+   "Cerca del borde derecho": "<div class=\"ds-row\" style=\"justify-content:flex-end\"><details class=\"ds-combo ds-combo--pop ds-combo--end\"><summary>Campo</summary><div class=\"ds-combo-panel\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"checkbox\"> Opción A</label></div></div></div></details></div>"
+  },
   "js": "DS.mount(document);",
   "notes": "Para filtros, usar filter-bar. Cerca del borde derecho, agregar .ds-combo--end para abrir hacia la izquierda. DS.mount(document): sincroniza [data-ds-count], flechas, Escape y cierre al clic afuera. Para lista fija abierta usar <div class=\"ds-combo\"> sin <details>.",
   "states": "Sin coincidencias: empty dentro del panel",
-  "a11y": "Flechas, Escape y retorno de foco incluidos con DS.mount"},
+  "a11y": "Flechas, Escape y retorno de foco incluidos con DS.mount"
+ },
  "filter-bar": {
   "title": "Barra de filtros",
   "group": "Acciones y formularios",
   "desc": "Filtros en una línea: botones blancos Campo · Valor con una o varias opciones; el valor queda en negrita cuando cambia",
-  "alias": ["filtro global", "chip desplegable", "barra de filtros", "restablecer", "limpiar filtros", "borrar selección"],
+  "alias": [
+   "filtro global",
+   "chip desplegable",
+   "barra de filtros",
+   "restablecer",
+   "limpiar filtros",
+   "borrar selección"
+  ],
   "use": "Filtrar un dashboard desde arriba, o un solo gráfico desde la cabecera de su panel",
   "avoid": "Elegir un dato dentro de un formulario: input; 2 a 4 opciones cortas: segmented --rect en la misma barra",
   "html": "<div class=\"ds-filter-bar\" role=\"group\" aria-label=\"Filtros\"><details class=\"ds-combo ds-combo--pop ds-combo--chip\"><summary><span class=\"ds-chip-key\">Filtro</span><strong>Todas</strong></summary><div class=\"ds-combo-panel\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"checkbox\" checked> Opción A</label><button type=\"button\" data-ds-only>Solo este</button></div><div data-ds-option><label><input type=\"checkbox\" checked> Opción B</label><button type=\"button\" data-ds-only>Solo este</button></div><div data-ds-option><label><input type=\"checkbox\" checked> Opción C</label><button type=\"button\" data-ds-only>Solo este</button></div></div><button type=\"button\" class=\"ds-combo-clear\" data-select-all>Seleccionar todas</button></div></details><details class=\"ds-combo ds-combo--pop ds-combo--chip\"><summary><span class=\"ds-chip-key\">Orden</span><strong>Opción A</strong></summary><div class=\"ds-combo-panel\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"radio\" name=\"orden\" checked> Opción A</label></div><div data-ds-option><label><input type=\"radio\" name=\"orden\"> Opción B</label></div><div data-ds-option><label><input type=\"radio\" name=\"orden\"> Opción C</label></div></div></div></details><div class=\"ds-segmented ds-segmented--rect\" role=\"group\" aria-label=\"Unidad\"><button type=\"button\" aria-pressed=\"true\">N°</button><button type=\"button\" aria-pressed=\"false\">%</button></div><button class=\"ds-btn ds-btn--ghost ds-btn--sm ds-btn--rect ds-btn--reset\" type=\"button\" data-reset disabled>Restablecer</button></div>",
-  "variants": {"Para un solo gráfico": "<section class=\"ds-panel\"><div class=\"ds-panel-head\"><h3>Título del gráfico</h3><details class=\"ds-combo ds-combo--pop ds-combo--chip ds-combo--end\"><summary><span class=\"ds-chip-key\">Orden</span><strong>Opción A</strong></summary><div class=\"ds-combo-panel\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"radio\" name=\"orden-grafico\" checked> Opción A</label></div><div data-ds-option><label><input type=\"radio\" name=\"orden-grafico\"> Opción B</label></div><div data-ds-option><label><input type=\"radio\" name=\"orden-grafico\"> Opción C</label></div></div><button class=\"ds-combo-clear\" type=\"button\" disabled>Restablecer</button></div></details></div></section>"},
+  "variants": {
+   "Para un solo gráfico": "<section class=\"ds-panel\"><div class=\"ds-panel-head\"><h3>Título del gráfico</h3><details class=\"ds-combo ds-combo--pop ds-combo--chip ds-combo--end\"><summary><span class=\"ds-chip-key\">Orden</span><strong>Opción A</strong></summary><div class=\"ds-combo-panel\"><div class=\"ds-options\"><div data-ds-option><label><input type=\"radio\" name=\"orden-grafico\" checked> Opción A</label></div><div data-ds-option><label><input type=\"radio\" name=\"orden-grafico\"> Opción B</label></div><div data-ds-option><label><input type=\"radio\" name=\"orden-grafico\"> Opción C</label></div></div><button class=\"ds-combo-clear\" type=\"button\" disabled>Restablecer</button></div></details></div></section>"
+  },
   "js": "document.querySelectorAll('.ds-filter-bar').forEach(bar => {\n  const inputs = [...bar.querySelectorAll('.ds-combo--chip input:is([type=checkbox],[type=radio])')], reset = bar.querySelector('[data-reset]');\n  const sync = () => {\n    bar.querySelectorAll('.ds-combo--chip').forEach(chip => {\n      const all = inputs.filter(i => chip.contains(i)), on = all.filter(i => i.checked), names = on.map(i => i.closest('label').textContent.trim());\n      chip.querySelector('summary strong').textContent = on.length === all.length ? 'Todas' : on.length > 1 ? `${on.length} de ${all.length}` : names[0] || 'Sin elegir';\n      chip.classList.toggle('is-filtered', all.some(i => i.checked !== i.defaultChecked));\n    });\n    if (reset) reset.disabled = inputs.every(i => i.checked === i.defaultChecked);\n  };\n  bar.addEventListener('change', sync);\n  bar.querySelectorAll('[data-select-all]').forEach(button => button.addEventListener('click', () => {\n    button.closest('.ds-combo').querySelectorAll('input[type=checkbox]:enabled').forEach(input => { input.checked = true; });\n    button.dispatchEvent(new Event('change', { bubbles: true }));\n  }));\n  reset?.addEventListener('click', () => { if (document.activeElement === reset) bar.querySelector('.ds-combo--chip summary')?.focus(); inputs.forEach(i => { i.checked = i.defaultChecked; }); sync(); });\n});",
-  "notes": "Seleccionar todos/todas marca todas las opciones disponibles del filtro, incluso si hay una búsqueda. Restablecer recupera los valores iniciales de la barra. Multiselección lista para usar con dist/ds-filters.js y DS.mount(document). Ejemplo: const f = DSFilters.checklist({key: 'center', label: 'Centro', options: centros, search: true}); reset.before(f.chip); leer f.values() al cambiar. Usa feminine: true para Solo esta. Los filtros los define cada app: no copiar los del ejemplo. Arriba filtra la página; en .ds-panel-head filtra solo ese panel y se restablece ahí o con .ds-combo-clear al final de su lista. Si un gráfico no sigue un filtro de la página, decirlo en su cabecera. .ds-btn--reset va después del último filtro: con disabled se oculta y conserva su espacio. Si cambiar el valor mueve la fila, dar min-width al strong. DS.mount(document) aporta cierre, búsqueda, lado con espacio y opción elegida a la vista. En pantallas estrechas se permite envolver.",
+  "notes": "Los filtros los define cada app: no copiar los del ejemplo. Si un gráfico no sigue un filtro de la página, decirlo en su cabecera. Arriba filtra la página; en .ds-panel-head filtra solo ese panel y se restablece ahí o con .ds-combo-clear al final de su lista. Si un gráfico no sigue un filtro de la página, decirlo en su cabecera. .ds-btn--reset va después del último filtro: con disabled se oculta y conserva su espacio. Si cambiar el valor mueve la fila, dar min-width al strong. DS.mount(document) aporta cierre, búsqueda, lado con espacio y opción elegida a la vista. En pantallas estrechas se permite envolver.",
   "states": "is-filtered (negrita) cuando el valor no es el inicial; Restablecer visible solo si hay cambios",
-  "a11y": "form o grupo con aria-label; el chip muestra campo y valor"},
+  "a11y": "form o grupo con aria-label; el chip muestra campo y valor",
+  "call": "<div id=\"filtros\" aria-label=\"Filtros del tablero\"></div>\n\nconst filtros = DSFilters.bar(document.getElementById('filtros'), [\n  { key: 'mes', label: 'Corte', options: meses, selected: 'Jun', single: true },   // una sola opción\n  { key: 'region', label: 'Región', options: regiones, feminine: true },           // varias, con Todas\n  { key: 'centro', label: 'Centro',                                                // depende de Región\n    options: elegido => centros.filter(c => elegido.region.includes(c.region)).map(c => c.nombre) }\n], pintar);           // pintar({ mes: 'Jun', region: [...], centro: [...] }) en cada cambio\npintar(filtros.values());\n\nYa trae «Solo este/esta», «Seleccionar todos», búsqueda con más de 8 opciones, Restablecer, teclado y la\nconservación de lo que sigue siendo válido: si lo elegido deja de existir, ese filtro vuelve a su valor inicial. Pon solo los filtros que se pidieron. Opciones: key, label,\noptions, single, search, feminine, selected. Con single, parte en selected o en la primera opción. Dos a cuatro opciones que cambian la vista: show segmented."
+ },
  "tag-box": {
   "title": "Etiquetas editables",
   "group": "Acciones y formularios",
   "desc": "Selector de etiquetas con chips removibles",
-  "alias": ["tags", "chips", "etiquetas", "tag picker"],
+  "alias": [
+   "tags",
+   "chips",
+   "etiquetas",
+   "tag picker"
+  ],
   "use": "Escribir etiquetas libres",
   "avoid": "Elegir de una lista conocida: combo",
   "html": "<div class=\"ds-tag-box\"><span class=\"ds-badge\">Etiqueta A <button type=\"button\" class=\"ds-chip-rm\" aria-label=\"Quitar etiqueta Etiqueta A\">×</button></span><input type=\"text\" aria-label=\"Agregar etiqueta\" placeholder=\"Agregar...\"></div>",
   "js": "document.querySelectorAll('.ds-tag-box').forEach(box => {\n  const input = box.querySelector('input');\n  box.addEventListener('click', e => { if (e.target.matches('.ds-chip-rm')) { e.target.closest('.ds-badge').remove(); input.focus(); } });\n  input.addEventListener('keydown', e => {\n    const label = input.value.trim();\n    if (e.key !== 'Enter' || !label) return;\n    e.preventDefault();\n    const chip = Object.assign(document.createElement('span'), { className: 'ds-badge', textContent: label + ' ' });\n    const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'ds-chip-rm', textContent: '×' });\n    remove.setAttribute('aria-label', 'Quitar etiqueta ' + label);\n    chip.append(remove);\n    input.before(chip);\n    input.value = '';\n  });\n});",
   "notes": "aria-label del botón incluye el nombre del chip. Agregar y quitar chips no viene en ds.js: copiar el JS de aquí.",
-  "states": "Vacío muestra el placeholder"},
+  "states": "Vacío muestra el placeholder"
+ },
  "kpi-strip": {
   "title": "Tira de cifras",
   "group": "Cifras y tablas",
   "desc": "Tira KPI BI unificada, plana, radio 12px y divisores 1px",
-  "alias": ["tira kpi", "indicadores bi"],
+  "alias": [
+   "tira kpi",
+   "indicadores bi"
+  ],
   "use": "Opción por defecto para los KPI de un dashboard (2 a 6 cifras)",
   "avoid": "Una cifra suelta: kpi",
-  "html": "<div class=\"ds-kpi-strip\"><article class=\"ds-kpi-item\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador A</span></div><strong class=\"ds-kpi-value\">106%</strong><span class=\"ds-kpi-note\">Meta ≥ 100%</span></article><article class=\"ds-kpi-item is-warn\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador B</span><span class=\"ds-kpi-status\">⚠ Atención</span></div><strong class=\"ds-kpi-value\">31%</strong><span class=\"ds-kpi-note\">Meta ≥ 34%</span></article><article class=\"ds-kpi-item is-danger\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador C</span><span class=\"ds-kpi-status\">✕ Crítico</span></div><strong class=\"ds-kpi-value\">8%</strong><span class=\"ds-kpi-note\">Meta &lt; 4%</span></article></div>",
-  "notes": "Composición BI única: .ds-kpi-heading con etiqueta y estado opcional, cifra, nota neutra. Superficie blanca/plana en todos los estados; .is-warn / .is-danger colorean solamente la etiqueta discreta; cifra siempre con --ds-heading, sin gradiente ni línea superior. Estado explícito por icono y texto. .ds-kpi clásico para vistas editoriales.",
+  "html": "<div class=\"ds-kpi-strip\"><article class=\"ds-kpi-item\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador A</span></div><strong class=\"ds-kpi-value\">1.240</strong><span class=\"ds-kpi-note\">Qué mide y a qué corte</span></article><article class=\"ds-kpi-item\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador B</span></div><strong class=\"ds-kpi-value\">96,6 %</strong><span class=\"ds-kpi-note\">Cómo se calcula</span></article><article class=\"ds-kpi-item\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador C</span></div><strong class=\"ds-kpi-value\">8</strong><span class=\"ds-kpi-note\">Contexto del dato</span></article></div>",
+  "notes": "Por defecto las cifras son neutras: etiqueta, cifra y una nota que diga qué mide. Una meta, un umbral o un «Atención» solo van si los dio el usuario o ya estaban en el producto; en ese caso cítalos en <meta name=\"ds-rule\" content=\"...\">. Composición BI única: .ds-kpi-heading con etiqueta y estado opcional, cifra, nota neutra. Superficie blanca/plana en todos los estados; .is-warn / .is-danger colorean solamente la etiqueta discreta; cifra siempre con --ds-heading, sin gradiente ni línea superior. Estado explícito por icono y texto. .ds-kpi clásico para vistas editoriales.",
   "states": "is-warn e is-danger colorean solo la etiqueta; en meta no lleva etiqueta",
-  "a11y": "El estado lleva icono y texto"},
+  "a11y": "El estado lleva icono y texto",
+  "variants": {
+   "Con estado, solo si el usuario dio la meta": "<div class=\"ds-kpi-strip\"><article class=\"ds-kpi-item\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador A</span></div><strong class=\"ds-kpi-value\">106 %</strong><span class=\"ds-kpi-note\">Meta ≥ 100 %</span></article><article class=\"ds-kpi-item is-warn\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador B</span><span class=\"ds-kpi-status\">⚠ Atención</span></div><strong class=\"ds-kpi-value\">31 %</strong><span class=\"ds-kpi-note\">Meta ≥ 34 %</span></article><article class=\"ds-kpi-item is-danger\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador C</span><span class=\"ds-kpi-status\">✕ Crítico</span></div><strong class=\"ds-kpi-value\">8 %</strong><span class=\"ds-kpi-note\">Meta &lt; 4 %</span></article></div>"
+  }
+ },
  "kpi": {
   "title": "Tarjeta de cifra",
   "group": "Cifras y tablas",
   "desc": "Indicador clave con valor y delta",
-  "alias": ["indicador", "metrica", "cifra", "tarjeta kpi"],
+  "alias": [
+   "indicador",
+   "metrica",
+   "cifra",
+   "tarjeta kpi"
+  ],
   "use": "Cifra suelta, fuera de una tira.",
   "avoid": "Fila de KPI de un dashboard: kpi-strip",
-  "html": "<article class=\"ds-kpi\"><span class=\"ds-muted\">Nombre de la cifra</span><strong class=\"ds-kpi-value\">1.248</strong><span class=\"ds-badge ds-badge--success\">▲ 4,2%</span></article>",
-  "a11y": "delta con flecha + texto"},
+  "html": "<article class=\"ds-kpi\"><span class=\"ds-muted\">Nombre de la cifra</span><strong class=\"ds-kpi-value\">1.248</strong><span class=\"ds-badge ds-badge--success\">▲ 4,2 %</span></article>",
+  "a11y": "delta con flecha + texto"
+ },
  "table": {
   "title": "Tabla",
   "group": "Cifras y tablas",
-  "desc": "Tabla de datos; --compact (BI densa con thead/tfoot sticky), --sticky-col (comparar cifras) o --cards (<640px); --exceptions (matriz BI por excepción)",
-  "alias": ["tabla", "grilla", "registros", "comparar", "matriz"],
+  "desc": "Tabla de datos; --compact (BI densa con thead/tfoot sticky), --sticky-col (comparar cifras), --cards o --list (<640px); --exceptions (matriz BI por excepción)",
+  "alias": [
+   "tabla",
+   "grilla",
+   "registros",
+   "comparar",
+   "matriz"
+  ],
   "use": "Comparar cifras exactas o varios atributos",
   "avoid": "Mostrar una tendencia: charts",
-  "html": "<div class=\"ds-table-wrap ds-table-wrap--scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Matriz por excepción\"><table class=\"ds-table ds-table--compact ds-table--sticky-col ds-table--exceptions\"><thead><tr><th>Fila</th><th class=\"ds-num\">Indicador A</th><th class=\"ds-num\">Indicador B</th><th class=\"ds-num\">Indicador C</th></tr></thead><tbody><tr><th>Categoría 1</th><td class=\"ds-num\">102%</td><td class=\"ds-num ds-cell--warning\">⚠ 31%</td><td class=\"ds-num\">3%</td></tr><tr><th>Categoría 2</th><td class=\"ds-num\">106%</td><td class=\"ds-num\">35%</td><td class=\"ds-num ds-cell--danger\">✕ 8%</td></tr></tbody><tfoot><tr><th>Total</th><td class=\"ds-num\">104%</td><td class=\"ds-num\">33%</td><td class=\"ds-num\">5%</td></tr></tfoot></table></div>",
-  "variants": {"Columna fija, para comparar cifras": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Comparación por período\"><table class=\"ds-table ds-table--sticky-col\"><thead><tr><th>Categoría</th><th class=\"ds-num\">Período 1</th><th class=\"ds-num\">Período 2</th><th class=\"ds-num\">Período 3</th><th class=\"ds-num\">Total</th></tr></thead><tbody><tr><th>Categoría 1</th><td class=\"ds-num\">320,4</td><td class=\"ds-num\">341,2</td><td class=\"ds-num\">358,9</td><td class=\"ds-num\">1.020,5</td></tr><tr><th>Categoría 2</th><td class=\"ds-num\">110,0</td><td class=\"ds-num\">118,5</td><td class=\"ds-num\">124,1</td><td class=\"ds-num\">352,6</td></tr></tbody></table></div>", "Registros: en el celular cada fila es una tarjeta": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Registros\"><table class=\"ds-table ds-table--cards\"><thead><tr><th>Registro</th><th>Estado</th><th class=\"ds-num\">Valor</th></tr></thead><tbody><tr><td data-label=\"Registro\">Registro 1</td><td data-label=\"Estado\"><span class=\"ds-badge ds-badge--success\">✓ Listo</span></td><td data-label=\"Valor\" class=\"ds-num\">48,2</td></tr><tr><td data-label=\"Registro\">Registro 2</td><td data-label=\"Estado\"><span class=\"ds-badge ds-badge--warning\">⚠ Revisar</span></td><td data-label=\"Valor\" class=\"ds-num\">31,7</td></tr></tbody></table></div>"},
-  "notes": "--compact: matrices/sábanas BI en desktop (usar con .ds-table-wrap--scroll para sticky head). --cards: leer por registro en móvil (data-label obligatorio). --sticky-col: primera columna fija. Cifras con .ds-num. En matrices BI, usar .ds-table--exceptions: cifras en meta sin clase semántica ni símbolo; aplicar .ds-cell--warning/danger solo en excepciones, con ⚠/✕ o delta inequívoco y meta/leyenda.",
+  "html": "<div class=\"ds-table-wrap ds-table-wrap--scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Matriz por excepción\"><table class=\"ds-table ds-table--compact ds-table--sticky-col ds-table--exceptions\"><thead><tr><th>Fila</th><th class=\"ds-num\">Indicador A</th><th class=\"ds-num\">Indicador B</th><th class=\"ds-num\">Indicador C</th></tr></thead><tbody><tr><th>Categoría 1</th><td class=\"ds-num\">102 %</td><td class=\"ds-num ds-cell--warning\">⚠ 31 %</td><td class=\"ds-num\">3 %</td></tr><tr><th>Categoría 2</th><td class=\"ds-num\">106 %</td><td class=\"ds-num\">35 %</td><td class=\"ds-num ds-cell--danger\">✕ 8 %</td></tr></tbody><tfoot><tr><th>Total</th><td class=\"ds-num\">104 %</td><td class=\"ds-num\">33 %</td><td class=\"ds-num\">5 %</td></tr></tfoot></table></div>",
+  "variants": {
+   "Columna fija, para comparar cifras": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Comparación por período\"><table class=\"ds-table ds-table--sticky-col\"><thead><tr><th>Categoría</th><th class=\"ds-num\">Período 1</th><th class=\"ds-num\">Período 2</th><th class=\"ds-num\">Período 3</th><th class=\"ds-num\">Total</th></tr></thead><tbody><tr><th>Categoría 1</th><td class=\"ds-num\">320,4</td><td class=\"ds-num\">341,2</td><td class=\"ds-num\">358,9</td><td class=\"ds-num\">1.020,5</td></tr><tr><th>Categoría 2</th><td class=\"ds-num\">110,0</td><td class=\"ds-num\">118,5</td><td class=\"ds-num\">124,1</td><td class=\"ds-num\">352,6</td></tr></tbody></table></div>",
+   "Lista larga: en el celular, nombre y cifra en una línea": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Movimientos\"><table class=\"ds-table ds-table--list\"><thead><tr><th>Detalle</th><th>Fecha</th><th>Categoría</th><th class=\"ds-num\">Monto</th></tr></thead><tbody><tr><th scope=\"row\">Movimiento 1</th><td>28 nov</td><td>Categoría A</td><td class=\"ds-num\">$ 16.400</td></tr><tr><th scope=\"row\">Movimiento 2</th><td>27 nov</td><td>Categoría B</td><td class=\"ds-num\">$ 40.700</td></tr></tbody></table></div>",
+   "Registros: en el celular cada fila es una tarjeta": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Registros\"><table class=\"ds-table ds-table--cards\"><thead><tr><th>Registro</th><th>Estado</th><th class=\"ds-num\">Valor</th></tr></thead><tbody><tr><td data-label=\"Registro\">Registro 1</td><td data-label=\"Estado\"><span class=\"ds-badge ds-badge--success\">✓ Listo</span></td><td data-label=\"Valor\" class=\"ds-num\">48,2</td></tr><tr><td data-label=\"Registro\">Registro 2</td><td data-label=\"Estado\"><span class=\"ds-badge ds-badge--warning\">⚠ Revisar</span></td><td data-label=\"Valor\" class=\"ds-num\">31,7</td></tr></tbody></table></div>"
+  },
+  "notes": "--compact: matrices/sábanas BI en desktop (usar con .ds-table-wrap--scroll para sticky head). --cards: leer por registro en móvil (data-label obligatorio), para pocos registros con muchos campos. --list: más de 12 registros en móvil; primera celda el nombre, una sola cifra con .ds-num, un botón al final si hace falta, y lo demás queda abajo en chico. Si la tabla se desliza en el celular, la cifra que contesta va en la segunda columna. --sticky-col: primera columna fija. Cifras con .ds-num. En matrices BI, usar .ds-table--exceptions: cifras en meta sin clase semántica ni símbolo; aplicar .ds-cell--warning/danger solo en excepciones, con ⚠/✕ o delta inequívoco y meta/leyenda.",
   "states": "Carga skeleton, vacío empty, error error",
-  "a11y": "th en encabezados; si hay scroll, tabindex=0, role=region y aria-label"},
+  "a11y": "th en encabezados; si hay scroll, tabindex=0, role=region y aria-label"
+ },
  "semaphore": {
   "title": "Semáforo",
   "group": "Cifras y tablas",
   "desc": "Semáforo de datos: .ds-tone--* (cifra/delta) y .ds-cell--* (celda tabla con fondo AA) + DS.tone(val, spec)",
-  "alias": ["semaforo", "umbral", "meta", "tono", "sema"],
+  "alias": [
+   "semaforo",
+   "umbral",
+   "meta",
+   "tono",
+   "sema"
+  ],
   "use": "Cumplimiento frente a una meta",
   "avoid": "Categorías sin meta: colores cat-1 a cat-8",
-  "html": "<div class=\"ds-row\"><span class=\"ds-tone--success\">▲ +4,2%</span><span class=\"ds-tone--warning\">⚠ −1,4%</span><span class=\"ds-tone--danger\">✕ −6,8%</span></div>",
-  "variants": {"Celdas de tabla": "<div class=\"ds-table-wrap\"><table class=\"ds-table ds-table--compact\"><tbody><tr><td class=\"ds-num ds-cell--success\">✓ 3,2%</td><td class=\"ds-num ds-cell--warning\">⚠ 4,6%</td><td class=\"ds-num ds-cell--danger\">✕ 6,8%</td></tr></tbody></table></div>"},
+  "html": "<div class=\"ds-row\"><span class=\"ds-tone--success\">▲ +4,2 %</span><span class=\"ds-tone--warning\">⚠ −1,4 %</span><span class=\"ds-tone--danger\">✕ −6,8 %</span></div>",
+  "variants": {
+   "Celdas de tabla": "<div class=\"ds-table-wrap\"><table class=\"ds-table ds-table--compact\"><tbody><tr><td class=\"ds-num ds-cell--success\">✓ 3,2 %</td><td class=\"ds-num ds-cell--warning\">⚠ 4,6 %</td><td class=\"ds-num ds-cell--danger\">✕ 6,8 %</td></tr></tbody></table></div>"
+  },
   "js": "DS.tone(0.042, {polarity:'lower-better', green:0.04, amber:0.06}) // -> 'warning'",
   "a11y": "En matrices densas el semáforo es por excepción: las celdas en meta quedan neutras y sin símbolos. Atención y crítico llevan tinte y texto semántico, con símbolo o delta inequívoco y contexto de meta.",
-  "states": "success, warning y danger; en meta, neutro en matrices"},
+  "states": "success, warning y danger; en meta, neutro en matrices"
+ },
  "badge": {
   "title": "Etiqueta de estado",
   "group": "Estados y avisos",
   "desc": "Etiqueta estática neutra por defecto; variantes --info|--success|--warning|--danger|--off (NO usar para filtros clicables: usar .ds-btn.ds-btn--sm)",
-  "alias": ["estado", "chip", "etiqueta", "pill"],
+  "alias": [
+   "estado",
+   "chip",
+   "etiqueta",
+   "pill"
+  ],
   "use": "Mostrar un estado o una cantidad",
   "avoid": "Algo que se pueda pulsar: button ds-btn--sm",
   "html": "<div class=\"ds-row\"><span class=\"ds-badge\">Neutra</span><span class=\"ds-badge ds-badge--info\">ℹ Nuevo</span><span class=\"ds-badge ds-badge--success\">✓ Activo</span><span class=\"ds-badge ds-badge--warning\">⚠ Atención</span><span class=\"ds-badge ds-badge--danger\">✕ Crítico</span><span class=\"ds-badge ds-badge--off\">○ Inactivo</span></div>",
   "a11y": "nunca solo color: icono + texto del estado",
-  "states": "Neutro, info, success, warning, danger y off"},
+  "states": "Neutro, info, success, warning, danger y off"
+ },
  "alert": {
   "title": "Aviso",
   "group": "Estados y avisos",
   "desc": "Mensaje en línea; variantes success|warning|danger",
-  "alias": ["aviso", "mensaje", "banner"],
+  "alias": [
+   "aviso",
+   "mensaje",
+   "banner"
+  ],
   "use": "Mensaje que debe quedar visible en la página",
   "avoid": "Confirmar una acción ya hecha: toast; error de un campo: error",
   "html": "<div class=\"ds-col\"><div class=\"ds-alert\" role=\"status\"><strong>ℹ Información:</strong><span>Qué pasó.</span></div><div class=\"ds-alert ds-alert--success\" role=\"status\"><strong>✓ Listo:</strong><span>Qué se completó.</span></div><div class=\"ds-alert ds-alert--warning\" role=\"status\"><strong>⚠ Atención:</strong><span>Qué revisar.</span></div><div class=\"ds-alert ds-alert--danger\" role=\"alert\"><strong>✕ Error:</strong><span>Qué falló y qué hacer.</span></div></div>",
   "states": "Info (sin variante), success, warning y danger",
-  "a11y": "role=alert solo si es urgente; el resto role=status"},
+  "a11y": "role=alert solo si es urgente; el resto role=status"
+ },
  "empty": {
   "title": "Sin resultados",
   "group": "Estados y avisos",
   "desc": "Estado vacío",
-  "alias": ["vacio", "sin datos"],
+  "alias": [
+   "vacio",
+   "sin datos"
+  ],
   "use": "Sin datos o sin resultados, con una salida clara",
   "avoid": "Falla de carga: error",
   "html": "<div class=\"ds-empty\"><p><strong>Sin resultados</strong></p><p class=\"ds-muted\">Qué puede hacer la persona ahora.</p><button class=\"ds-btn\" type=\"button\">Limpiar filtros</button></div>",
-  "a11y": "Explica qué hacer, no solo que no hay datos"},
+  "a11y": "Explica qué hacer, no solo que no hay datos"
+ },
  "error": {
   "title": "Error",
   "group": "Estados y avisos",
   "desc": "Estado de error",
-  "alias": ["falla"],
+  "alias": [
+   "falla"
+  ],
   "use": "Falla de carga o de un campo",
   "avoid": "Avisos que no son falla: alert",
   "html": "<div class=\"ds-error\" role=\"alert\">✕ No se pudo cargar. Reintenta.</div>",
-  "a11y": "En un campo: id enlazado con aria-describedby y aria-invalid=true"},
+  "a11y": "En un campo: id enlazado con aria-describedby y aria-invalid=true"
+ },
  "skeleton": {
   "title": "Cargando",
   "group": "Estados y avisos",
   "desc": "Placeholder de carga",
-  "alias": ["carga", "loading", "cargando"],
+  "alias": [
+   "carga",
+   "loading",
+   "cargando"
+  ],
   "use": "Carga de más de un instante, con la forma del contenido",
   "avoid": "Esperas cortas o guardados: toast al terminar",
   "html": "<div aria-busy=\"true\"><span class=\"ds-sr-only\">Cargando</span><div class=\"ds-skeleton\" style=\"height:3rem\"></div></div>",
-  "a11y": "Contenedor con aria-busy=true; sin aria-label en el skeleton"},
+  "a11y": "Contenedor con aria-busy=true; sin aria-label en el skeleton"
+ },
  "toast": {
   "title": "Confirmación breve",
   "group": "Estados y avisos",
   "desc": "Notificación efímera con aria-live",
-  "alias": ["notificacion", "snackbar"],
+  "alias": [
+   "notificacion",
+   "snackbar"
+  ],
   "use": "Confirmar que algo se hizo",
   "avoid": "Errores o decisiones: alert o dialog",
   "html": "<button class=\"ds-btn\" type=\"button\" onclick=\"DS.toast('Cambios guardados')\">Guardar</button><div class=\"ds-toast\" role=\"status\" aria-live=\"polite\"></div>",
   "js": "DS.toast('Guardado')",
   "states": "Desaparece a los 4 segundos",
-  "a11y": "aria-live=polite; nunca la única vía de un dato importante"},
+  "a11y": "aria-live=polite; nunca la única vía de un dato importante"
+ },
  "dialog": {
   "title": "Diálogo",
   "group": "Ventanas y ayuda",
   "desc": "Diálogo modal (nativo <dialog> o panel controlado por JS)",
-  "alias": ["modal", "popup", "confirmar"],
+  "alias": [
+   "modal",
+   "popup",
+   "confirmar"
+  ],
   "use": "Confirmar o completar algo breve que interrumpe",
   "avoid": "Detalle para consultar: drawer; explicar una cifra: popover",
   "html": "<button class=\"ds-btn\" type=\"button\" data-ds-open=\"dlg\">Abrir diálogo</button><dialog class=\"ds-dialog\" id=\"dlg\" aria-labelledby=\"dlg-t\"><h2 id=\"dlg-t\">Título del diálogo</h2><p class=\"ds-muted\">Qué va a pasar si confirma.</p><div class=\"ds-row\"><button class=\"ds-btn\" type=\"button\" data-ds-close>Cancelar</button><button class=\"ds-btn ds-btn--primary\" type=\"button\" data-ds-close>Confirmar</button></div></dialog>",
   "js": "DS.mount(document);",
   "states": "Cerrado y abierto (data-ds-open)",
   "a11y": "aria-labelledby al título; Escape y foco incluidos",
-  "notes": "DS.mount(document): Escape y retorno de foco incluidos. Si la app controla el estado con un div/backdrop propio (sin <dialog>), usa role=dialog aria-modal=true y --ds-scrim para el velo en @layer app"},
+  "notes": "DS.mount(document): Escape y retorno de foco incluidos. Por código: dlg.showModal() y dlg.close(); el navegador devuelve el foco. Si la app controla el estado con un div/backdrop propio (sin <dialog>), usa role=dialog aria-modal=true y --ds-scrim para el velo en @layer app"
+ },
  "drawer": {
   "title": "Panel lateral",
   "group": "Ventanas y ayuda",
   "desc": "Panel lateral modal (nativo <dialog> o panel controlado por JS)",
-  "alias": ["panel lateral", "detalle", "sidebar"],
+  "alias": [
+   "panel lateral",
+   "detalle",
+   "sidebar"
+  ],
   "use": "Ver o editar un detalle sin perder la lista",
   "avoid": "Confirmación breve: dialog",
   "html": "<button class=\"ds-btn\" type=\"button\" data-ds-open=\"dr\">Abrir panel</button><dialog class=\"ds-drawer\" id=\"dr\" aria-labelledby=\"dr-t\"><h2 id=\"dr-t\">Título del panel</h2><p class=\"ds-muted\">Detalle o formulario.</p><button class=\"ds-btn\" type=\"button\" data-ds-close>Cerrar</button></dialog>",
   "notes": "si tu app controla apertura/cierre con clases JS (p.ej. .open), manten la animacion en @layer app usando --ds-elevated, --ds-stroke y --ds-scrim (sin mezclar con data-ds-open)",
   "states": "Cerrado y abierto (data-ds-open)",
-  "a11y": "aria-labelledby al título; Escape y foco incluidos"},
+  "a11y": "aria-labelledby al título; Escape y foco incluidos"
+ },
  "popover": {
   "title": "Ventanita de detalle",
   "group": "Ventanas y ayuda",
   "desc": "Tarjeta flotante clara para fórmula, cálculo y variación de un KPI (nativo [popover] o position:fixed)",
-  "alias": ["formula", "info-tip", "detalle kpi", "desglose"],
+  "alias": [
+   "formula",
+   "info-tip",
+   "detalle kpi",
+   "desglose"
+  ],
   "use": "Fórmula o cálculo de un KPI",
   "avoid": "Acciones o formularios: dialog",
   "html": "<button class=\"ds-btn ds-btn--sm\" type=\"button\" popovertarget=\"pop1\">Ver fórmula</button><div id=\"pop1\" popover class=\"ds-popover\"><strong>Nombre del indicador</strong><span>Qué mide, en una frase.</span><div class=\"ds-popover-head\">Cálculo</div><span>Parte / total = 75%</span></div>",
   "notes": "escapa contenedores con overflow:auto; cierra con Escape o clic afuera",
   "states": "Abierto y cerrado nativo",
-  "a11y": "Se abre con un button real; Escape cierra"},
+  "a11y": "Se abre con un button real; Escape cierra"
+ },
  "tooltip": {
   "title": "Ayuda breve",
   "group": "Ventanas y ayuda",
   "desc": "Texto de ayuda breve en línea",
-  "alias": ["ayuda", "hint"],
+  "alias": [
+   "ayuda",
+   "hint"
+  ],
   "use": "Aclarar un término en pocas palabras",
   "avoid": "Fórmulas o contenido largo: popover; información imprescindible: texto visible",
   "html": "<span class=\"ds-tooltip\" role=\"tooltip\" id=\"tip1\">Texto de ayuda breve</span>",
   "a11y": "asociar con aria-describedby; la app controla la visibilidad",
-  "states": "Sin estados propios: la app lo muestra con foco y con puntero, y lo oculta"},
+  "states": "Sin estados propios: la app lo muestra con foco y con puntero, y lo oculta"
+ },
  "hero": {
   "title": "Portada",
   "group": "Portadas y contenido",
   "desc": "Bloque de portada con h1 y texto",
-  "alias": ["portada", "encabezado"],
+  "alias": [
+   "portada",
+   "encabezado"
+  ],
   "use": "Portada expresiva de un portal o presentación. Destacar una palabra con em.",
   "avoid": "Dashboards y vistas internas",
   "html": "<section class=\"ds-hero\"><h1>Título de la <em>portada</em></h1><p>Una frase que explica para qué sirve.</p><div class=\"ds-row\"><a class=\"ds-btn ds-btn--primary\" href=\"#accion\">Acción principal</a></div></section>",
-  "a11y": "Contiene el h1 de la página"},
+  "a11y": "Contiene el h1 de la página"
+ },
  "media-card": {
   "title": "Tarjeta con portada",
   "group": "Portadas y contenido",
   "desc": "Tarjeta editorial 16:9 con portada y cifra destacada",
-  "alias": ["editorial", "destacado", "resumen ejecutivo", "portada"],
+  "alias": [
+   "editorial",
+   "destacado",
+   "resumen ejecutivo",
+   "portada"
+  ],
   "use": "Destacar un contenido editorial en una portada",
   "avoid": "Dashboards: kpi-strip o panel",
-  "html": "<article class=\"ds-media-card\"><div class=\"ds-media-cover\"><span class=\"ds-badge\">Etiqueta</span><h4>Título de la portada</h4></div><div class=\"ds-media-body\"><div class=\"ds-media-stat\"><strong>98,4%</strong><span>Qué significa la cifra</span></div></div></article>",
-  "a11y": "La portada es decorativa; el título va en texto"},
+  "html": "<article class=\"ds-media-card\"><div class=\"ds-media-cover\"><span class=\"ds-badge\">Etiqueta</span><h4>Título de la portada</h4></div><div class=\"ds-media-body\"><div class=\"ds-media-stat\"><strong>98,4 %</strong><span>Qué significa la cifra</span></div></div></article>",
+  "a11y": "La portada es decorativa; el título va en texto"
+ },
  "timeline": {
   "title": "Línea de tiempo",
   "group": "Portadas y contenido",
   "desc": "Línea de tiempo",
-  "alias": ["cronologia", "historial"],
+  "alias": [
+   "cronologia",
+   "historial"
+  ],
   "use": "Hechos en orden cronológico",
   "avoid": "Proceso con fase activa: stepper",
   "html": "<ol class=\"ds-timeline\"><li>Hecho 1</li><li>Hecho 2</li><li>Hecho 3</li></ol>",
-  "a11y": "Lista ordenada real (ol)"},
+  "a11y": "Lista ordenada real (ol)"
+ },
  "base": {
   "title": "Estilos base",
   "group": "Reglas para la IA",
   "desc": "Punto de partida de toda página: letra, fondo y foco (capas @layer)",
-  "alias": ["reset", "layer", "cascada", "body", "global"],
+  "alias": [
+   "reset",
+   "layer",
+   "cascada",
+   "body",
+   "global"
+  ],
   "use": "Siempre: es la base de toda página",
   "avoid": "Redefinir reset o body fuera de @layer app",
-  "notes": "dist/ds.css declara `@layer reset, tokens, base, components, dataviz, utilities, app;`. Reset: border-box, margin 0 en body/h1-h6/p/figure, font/color inherit en controles, img/svg max-inline-size 100%, [hidden] display:none. Base: body 14px/1.5 --ds-font, overflow-wrap:break-word (normal en botones/th/badges), h1-h3 --ds-font-head, :focus-visible anillo 2px --ds-accent. Tu CSS propio va en `@layer app { ... }` y gana sobre el DS sin !important. Si JS/<canvas> necesita tokens resueltos: `getComputedStyle(document.documentElement).getPropertyValue('--ds-accent').trim()`."},
+  "notes": "dist/ds.css declara `@layer reset, tokens, base, components, dataviz, utilities, app;`. Reset: border-box, margin 0 en body/h1-h6/p/figure, font/color inherit en controles, img/svg max-inline-size 100%, [hidden] display:none. Base: body 14px/1.5 --ds-font, overflow-wrap:break-word (normal en botones/th/badges), h1-h3 --ds-font-head, :focus-visible anillo 2px --ds-accent. Tu CSS propio va en `@layer app { ... }` y gana sobre el DS sin !important. Si JS/<canvas> necesita tokens resueltos: `getComputedStyle(document.documentElement).getPropertyValue('--ds-accent').trim()`."
+ },
  "palette": {
   "title": "Paleta",
   "group": "Reglas para la IA",
   "desc": "Qué color usar según la función: principal, acento, rojo editorial",
-  "alias": ["colores", "paleta", "marca", "identidad", "tokens"],
+  "alias": [
+   "colores",
+   "paleta",
+   "marca",
+   "identidad",
+   "tokens"
+  ],
   "use": "Elegir color por función (primary, accent, danger)",
   "avoid": "Usar un color de estado como decoración o un hex suelto",
-  "notes": "Fuente tokens/tokens.json. --ds-primary vincula navy, heading y cover claro, fill y marca base. --ds-accent para interacción y datos; --ds-red sello editorial. Colores de estados y categorías independientes. Regenerar dist y recompilar artefactos embebidos tras cambiar colores."},
+  "notes": "Fuente tokens/tokens.json. --ds-primary vincula navy, heading y cover claro, fill y marca base. --ds-accent para interacción y datos; --ds-red sello editorial. Colores de estados y categorías independientes. Regenerar dist y recompilar artefactos embebidos tras cambiar colores."
+ },
  "fx": {
   "title": "Movimiento",
   "group": "Reglas para la IA",
   "desc": "Los dos ritmos y la entrada de una portada (.ds-fx-enter, dist/ds-fx.css)",
-  "alias": ["animacion", "entrada", "ritmo", "movimiento", "expresivo", "efecto", "reveal", "scroll"],
+  "alias": [
+   "animacion",
+   "entrada",
+   "ritmo",
+   "movimiento",
+   "expresivo",
+   "efecto",
+   "reveal",
+   "scroll"
+  ],
   "use": "Entrada de una portada o bloque",
   "avoid": "Paneles BI densos",
   "html": "<section class=\"ds-hero ds-fx-enter\"><h1>Título</h1><p>Entra una vez al abrir la página.</p></section>",
   "notes": "Equilibrado por defecto; Expresivo con data-motion=\"expressive\" en html o en un contenedor, y data-motion=\"balanced\" para volver; data-motion=\"reduced\" apaga todo. Tiempos solo con --ds-dur-fast|base|slow, --ds-stagger y --ds-move. Barras y medidas: --ds-ease-flat, nunca rebotan. Cualquier otro efecto (aparecer al bajar, levantar tarjetas, conteo, brillo): bandeja/animaciones",
-  "a11y": "Respeta movimiento reducido"},
+  "a11y": "Respeta movimiento reducido"
+ },
  "charts": {
   "title": "Tema para gráficos",
   "group": "Reglas para la IA",
   "desc": "Colores y etiquetas del DS para gráficos ECharts o Chart.js (8 series cat-1..8 y th.tones para el semáforo)",
-  "alias": ["grafico", "echarts", "chartjs", "tema", "etiquetas", "ejes", "barras", "columnas", "ranking", "apilado", "mapa de calor", "heatmap", "sparkline"],
+  "alias": [
+   "grafico",
+   "echarts",
+   "chartjs",
+   "tema",
+   "etiquetas",
+   "ejes",
+   "barras",
+   "columnas",
+   "ranking",
+   "apilado",
+   "mapa de calor",
+   "heatmap",
+   "sparkline"
+  ],
   "use": "Dar el tema del DS a un gráfico ECharts o Chart.js",
   "avoid": "Elegir qué gráfico usar: eso es de bandeja/gráficos",
   "html": "<div class=\"ds-chart-tip\" role=\"tooltip\" style=\"position:static;width:max-content\"><div class=\"ds-chart-tip-body\"><strong>Período</strong><div><i style=\"background:var(--ds-cat-1)\"></i><span>Serie A</span><b>63</b></div><div><i style=\"background:var(--ds-cat-2)\"></i><span>Serie B</span><b>72</b></div></div></div>",
   "js": "const stop = DSCharts.watch(rootEl, th => chart.setOption({color: th.color, backgroundColor: th.backgroundColor, textStyle: th.textStyle, tooltip: th.tooltip, xAxis: th.categoryAxis, yAxis: th.valueAxis, series: [{label: DSCharts.label(DSCharts.toneColor('success', th))}]}))",
-  "api": {"theme(root, mode, brand)": "colores, tonos, ejes, tooltip y fuente vigentes", "watch(root, apply)": "aplica el tema al inicio y en cada cambio; devuelve la limpieza", "toneColor(tone, th)": "color de semáforo", "label(color, opts)": "etiqueta sin contorno negro", "categoryAxis(data, {maxLabels, ...eje}, th)": "conserva primera y última fecha; barras: boundaryGap:true", "valueAxis({...eje}, th)": "4 divisiones, sin borde", "mix(color, ratio, base)": "tono opaco para escalas de intensidad", "ink(background, th)": "color de cifra legible sobre un fondo", "textColor(color, th)": "color de serie para texto, o heading si no se lee", "tip({title, rows, note})": "contenido del detalle flotante; en SVG propio va dentro de .ds-chart-tip", "floatingTip(box)": "detalle flotante para SVG o HTML propio; bind(target, {title, rows}) lo conecta al cursor, teclado y toque", "tooltip({trigger, title, format, ...echarts}, th)": "detalle flotante de ECharts con el mismo contenido", "polish(option, th, {labels})": "migrar una opción ECharts sin cambiar datos, formatters ni tooltip; en multilínea con más de 8 puntos oculta rótulos por punto, salvo con labels:true. Cubre xAxis/yAxis y series[].data; no baseOption/timeline ni dataset"},
+  "api": {
+   "theme(root, mode, brand)": "colores, tonos, ejes, tooltip y fuente vigentes",
+   "watch(root, apply)": "aplica el tema al inicio y en cada cambio; devuelve la limpieza",
+   "toneColor(tone, th)": "color de semáforo",
+   "label(color, opts)": "etiqueta sin contorno negro",
+   "categoryAxis(data, {maxLabels, ...eje}, th)": "conserva primera y última fecha; barras: boundaryGap:true",
+   "valueAxis({...eje}, th)": "4 divisiones, sin borde",
+   "mix(color, ratio, base)": "tono opaco para escalas de intensidad",
+   "ink(background, th)": "color de cifra legible sobre un fondo",
+   "textColor(color, th)": "color de serie para texto, o heading si no se lee",
+   "tip({title, rows, note})": "contenido del detalle flotante; en SVG propio va dentro de .ds-chart-tip",
+   "floatingTip(box)": "detalle flotante para SVG o HTML propio; bind(target, {title, rows}) lo conecta al cursor, teclado y toque",
+   "tooltip({trigger, title, format, ...echarts}, th)": "detalle flotante de ECharts con el mismo contenido",
+   "polish(option, th, {labels})": "migrar una opción ECharts sin cambiar datos, formatters ni tooltip; en multilínea con más de 8 puntos oculta rótulos por punto, salvo con labels:true. Cubre xAxis/yAxis y series[].data; no baseOption/timeline ni dataset"
+  },
   "notes": "El DS define solo cómo se ve un gráfico; qué gráfico usar está en bandeja/graficos/catalog.json (y los estudios *-study.html enlazados ahí); utilidades opcionales en ChartKit. th.color trae 8 categorías de orden estable: la primera sigue al principal y las dos primeras son el par para comparar dos series. La filial no las cambia. th.primary para la serie focal. Para barras semaforizadas usa th.tones o DSCharts.toneColor(tone, th). DSCharts.label(color) evita el borde negro de ECharts con `{val|98%}\\n{up|▲ 2pp}`.",
-  "a11y": "El contenedor lleva role=img y aria-label con la conclusión"}
+  "a11y": "El contenedor lleva role=img y aria-label con la conclusión",
+  "call": "Los gráficos no se arman con este tema: se piden ya hechos.\n  ds.py find <pregunta>      p. ej. find \"evolucion\", find \"comparar tiendas\"\n  ds.py show <gráfico>       cuándo usarlo, sus datos y el llamado listo de ChartKit.mount\nDSCharts queda para apps que ya tenían gráficos propios: DSCharts.polish(option, th) les da el tema sin rehacerlos."
+ }
 }

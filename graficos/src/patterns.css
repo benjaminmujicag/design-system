@@ -46,11 +46,11 @@ th{font-weight:500;color:var(--ds-text-secondary);padding:6px 0}
 th:first-child{text-align:left;width:100px;color:var(--ds-heading)}
 td{border-radius:4px;text-align:center;height:36px;font-weight:600;cursor:default}
 output{display:block;margin-top:12px;min-height:20px}
-#year{white-space:nowrap;display:grid;grid-template-columns:26px repeat(53,minmax(0,1fr));gap:3px;align-items:center;font-size:11px;color:var(--ds-text-secondary)}
+:is(#year,.gx-year){white-space:nowrap;display:grid;grid-template-columns:26px repeat(53,minmax(0,1fr));gap:3px;align-items:center;font-size:11px;color:var(--ds-text-secondary)}
 .day{aspect-ratio:1;border-radius:3px;cursor:default;outline:none}
 @media(max-width:700px){
 .body{padding:9px}table{font-size:11px;border-spacing:1px}th:first-child{width:57px}td{padding:0}
-#year{grid-template-columns:24px repeat(27,minmax(0,1fr));gap:2px}.key{font-size:11px;gap:6px}
+:is(#year,.gx-year){grid-template-columns:24px repeat(27,minmax(0,1fr));gap:2px}.key{font-size:11px;gap:6px}
 }
 }
 @scope (.gx-composition) {
