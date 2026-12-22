@@ -3,6 +3,21 @@
 Lee solo este archivo, salvo que te mande a otro. El diseño ya está decidido: tú eliges **qué** mostrar y con qué datos, no cómo se ve.
 `<DS>` es la carpeta de este archivo. Todo se consulta con `python <DS>/scripts/ds.py`. Corre cada comando solo y con la ruta completa escrita, sin `cd`, `&&` ni variables: así no se bloquea por permisos.
 
+## Antes de empezar: qué preguntar
+
+Lee el pedido, los datos y la app. Pregunta solo lo que siga abierto, cambie el resultado y la persona sepa mejor que tú. Lo normal es **no preguntar nada**.
+
+| Pregunta | Solo si | Opciones (la primera es la recomendada) |
+|---|---|---|
+| ¿Para qué la vas a usar? | El pedido no deja ver si es trabajo diario, portada o presentación | Trabajo diario, sin animaciones extra · Portada o portal, con una entrada animada · Presentar o contar una historia |
+| ¿Cuándo algo anda mal? | Pide alertas, semáforos o «que se note lo malo» y no dio la regla | Cuando empeora contra el período anterior: flecha roja, sin límite inventado · Cuando pasa un límite que me das |
+| ¿Qué cambio? | La app ya existe y no se sabe si quiere una parte o toda | Solo la parte que mencionó · Toda la app |
+
+- Todas juntas, una sola vez, **máximo 3**, antes de escribir código. Usa el recuadro de alternativas si tu herramienta lo tiene (en Claude Code, `AskUserQuestion`); si no, una lista numerada corta en el chat, y espera.
+- En palabras simples y sin citar esta guía: sin nombres de clases, tiempos ni componentes. Marca la recomendada y di en pocas palabras qué cambia con cada una.
+- No preguntes por colores, tipo de gráfico, tamaños, filtros ni si quiere animaciones: el DS ya lo decide. Si responde portada, elige tú el efecto.
+- Si pidió que no le preguntes, o nadie puede responder, usa la recomendada y dilo al entregar, como supuesto tuyo y no como regla de la persona.
+
 ## Tablero o página nueva
 
 **¿Lista con formularios** (solicitudes, préstamos, inventario) y sin gráficos? `ds.py new app.html --lista` trae búsqueda, filtros, detalle, formulario con errores, confirmación, aviso y estado vacío; no carga ECharts. Sigue los pasos 2, 4 y 6. Si además lleva gráficos, parte de `ds.py new` y copia de ahí el detalle y el formulario, en otra pestaña.
@@ -39,7 +54,7 @@ En cualquiera: si no puedes decir en una frase para qué sirve, no va. Nada se m
 
 ## Lo que no decides tú
 
-- **Metas, umbrales, semáforos y alertas.** Solo si los dio el usuario o ya estaban en el producto. Sin eso, las cifras van neutras y las barras de un solo color. Con regla, `alert` pinta en rojo las barras que la incumplen (`ranking` y `columnas`). Cítala: `<meta name="ds-rule" content="Rotación: meta 4 % (la dio Benjamín)">`.
+- **Metas, umbrales, semáforos y alertas.** Solo si los dio el usuario o ya estaban en el producto; si los pide sin dar la regla, pregúntala. Sin eso, las cifras van neutras y las barras de un solo color. Con regla, `alert` pinta en rojo las barras que la incumplen (`ranking` y `columnas`). Cítala: `<meta name="ds-rule" content="Rotación: meta 4 % (la dio Benjamín)">`.
 - **Interacciones.** Los gráficos informan al pasar el cursor. Un clic no filtra salvo que lo pidan o la app ya lo hiciera (`onSelect`).
 - **Filtros, cifras y secciones que nadie pidió.** Propónlos aparte.
 - **Datos.** Un dato que falta es `null`, no cero. Ordena los períodos como fecha, no como texto (`2025-2` queda después de `2025-10`: usa `2025-02`), y no saltes ninguno. Compara períodos equivalentes: si el año va en noviembre, contra enero a noviembre, y dilo. La variación de un KPI va contra el **período anterior** del mismo largo que el filtrado: mes contra mes, trimestre contra trimestre, año contra año; un mes a medias, contra los mismos días del anterior. En un negocio estacional, contra el mismo período del año anterior. Escribe en la cabecera cuál es («Variación contra mayo 2026») y cámbialo con el filtro. Si no hay uno comparable, `previous` es `null` y no hay flecha. Una razón agregada divide las sumas (personas ÷ plazas), no promedia porcentajes. Los textos y números de los ejemplos son de relleno.
