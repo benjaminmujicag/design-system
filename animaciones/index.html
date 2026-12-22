@@ -74,7 +74,7 @@
 
   <main class="ds-page ds-shell-inner x-stack">
     <section id="portadas" class="ds-col">
-      <h2 class="ds-section-title"><span class="ds-number" aria-hidden="true">01</span> Portadas (<code>ds-hero</code>)</h2>
+      <h2 class="ds-section-title"><span class="ds-number" aria-hidden="true">01</span> Portadas</h2>
       <div class="x-grid">
         <article class="ds-card x-card">
           <div class="x-stage">
@@ -109,15 +109,15 @@
             <strong>Resplandor detrás</strong>
           </div>
           <div class="x-meta"><span class="x-code">ax-glow</span><span class="ds-badge ds-badge--info">Portada</span></div>
-          <p class="x-desc">Fondo ambiental que respira lento detrás de <code>ds-hero</code>.</p>
+          <p class="x-desc">Fondo que se desplaza 5 s detrás de <code>ds-hero</code> y queda quieto.</p>
         </article>
 
         <article class="ds-card x-card">
           <div class="x-stage">
-            <strong style="font-size:var(--ds-font-size-xl)">Marca <em class="ax-flash" data-text="editorial">editorial</em></strong>
+            <strong id="demo-flash" style="font-size:var(--ds-font-size-xl)">Marca <em class="ax-flash" data-text="editorial">editorial</em></strong>
           </div>
-          <div class="x-meta"><span class="x-code">ax-flash</span><span class="ds-badge ds-badge--info">Portada</span></div>
-          <p class="x-desc">Destello suave periódico sobre palabra en rojo editorial.</p>
+          <div class="x-meta"><span class="x-code">ax-flash</span><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-replay="demo-flash" data-target="em" data-cls="ax-flash">Repetir</button></div>
+          <p class="x-desc">Un destello suave sobre la palabra en rojo, al abrir.</p>
         </article>
       </div>
     </section>
@@ -127,10 +127,10 @@
       <div class="x-grid">
         <article class="ds-card x-card">
           <div class="x-stage">
-            <button class="ds-btn ds-btn--primary ax-shine" type="button">Empezar ahora</button>
+            <button class="ds-btn ds-btn--primary ax-shine" id="demo-shine" type="button">Empezar ahora</button>
           </div>
-          <div class="x-meta"><span class="x-code">ax-shine</span><span class="ds-badge ds-badge--info">1 por portada</span></div>
-          <p class="x-desc">Brillo diagonal que cruza el botón principal. No usar en dashboards.</p>
+          <div class="x-meta"><span class="x-code">ax-shine</span><button class="ds-btn ds-btn--ghost ds-btn--sm" type="button" data-replay="demo-shine" data-cls="ax-shine">Repetir</button></div>
+          <p class="x-desc">Brillo diagonal que cruza el botón principal una vez. No usar en dashboards.</p>
         </article>
 
         <article class="ds-card x-card">
@@ -172,21 +172,21 @@
           <div class="x-stage">
             <div class="ax-marquee">
               <div class="ax-marquee-track">
-                <span class="ds-badge ds-badge--info">Pronto</span>
-                <span class="ds-badge ds-badge--info">Sbarro</span>
-                <span class="ds-badge ds-badge--info">Streat</span>
-                <span class="ds-badge ds-badge--info">JV</span>
+                <span class="ds-badge ds-badge--info">Centro</span>
+                <span class="ds-badge ds-badge--info">Norte</span>
+                <span class="ds-badge ds-badge--info">Sur</span>
+                <span class="ds-badge ds-badge--info">Costa</span>
               </div>
               <div class="ax-marquee-track" aria-hidden="true">
-                <span class="ds-badge ds-badge--info">Pronto</span>
-                <span class="ds-badge ds-badge--info">Sbarro</span>
-                <span class="ds-badge ds-badge--info">Streat</span>
-                <span class="ds-badge ds-badge--info">JV</span>
+                <span class="ds-badge ds-badge--info">Centro</span>
+                <span class="ds-badge ds-badge--info">Norte</span>
+                <span class="ds-badge ds-badge--info">Sur</span>
+                <span class="ds-badge ds-badge--info">Costa</span>
               </div>
             </div>
           </div>
           <div class="x-meta"><span class="x-code">ax-marquee</span><span class="ds-badge ds-badge--info">Continuo</span></div>
-          <p class="x-desc">Cinta continua con bordes desvanecidos, sin pausa al hover.</p>
+          <p class="x-desc">Cinta continua con bordes desvanecidos y botón de pausa.</p>
         </article>
       </div>
     </section>

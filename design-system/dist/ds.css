@@ -544,6 +544,13 @@
     &:empty { opacity: 0; transform: translateY(1.5rem); pointer-events: none; }
   }
   .ds-toast { font-weight: 500; }
+  /* What was just saved (DS.saved). With reduced motion the tint stays still until the class leaves. */
+  :is(tr.is-saved > *, li.is-saved) { position: relative; }
+  :is(tr.is-saved > *, li.is-saved)::after { /* on the cells: a box inside tr would add a column */
+    content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ds-accent); opacity: .18;
+    animation: ds-saved calc(var(--ds-dur-slow) * 4) ease-in forwards;
+  }
+  @keyframes ds-saved { to { opacity: 0; } }
   .ds-tooltip {
     position: relative; display: inline-block; max-width: min(22rem, 100%);
     padding: .5rem .75rem; font-size: var(--ds-font-size-sm); line-height: 1.45; margin-top: .375rem;
@@ -806,6 +813,9 @@
       & tr {
         display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .375rem; padding: .625rem .875rem; border-bottom: 1px solid var(--ds-stroke-tertiary);
         &::after { content: ""; order: 2; flex-basis: 100%; }
+        &.is-saved { position: relative; }
+        &.is-saved > * { position: static; }
+        &.is-saved > :not(:first-child)::after { content: none; } /* the first one covers the whole row */
       }
       & tbody:last-child > tr:last-child { border-bottom: 0; }
       & :is(td,th) { order: 3; padding: 0; border: 0; background: none; font-size: var(--ds-font-size-xs); color: var(--ds-text-secondary); text-align: start; }

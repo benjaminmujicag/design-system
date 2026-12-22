@@ -10,6 +10,7 @@ export function useDs() {
     root,
     refresh: () => handle?.refresh(),
     toast: (text) => globalThis.DS.toast(text),
+    saved: (el) => globalThis.DS.saved(el),
     tone: (value, spec) => globalThis.DS.tone(value, spec)
   };
 }

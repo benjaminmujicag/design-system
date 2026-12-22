@@ -6,6 +6,7 @@ Formato: lo más nuevo arriba. Qué versión corresponde a cada cambio: ver "Reg
 
 - **Curva más suave.** Todas las líneas pasan de 0,22 a 0,45, sin pasarse de los datos. La aprobó Benjamín.
 - **Cuándo animar.** `AI.md` dice cuándo agregar movimiento y cuándo no, según la pantalla; antes solo estaba en la guía de animaciones. `ds.py lint` detiene los efectos de portada (`ax-*`) en una página con filtros.
+- **Movimiento útil.** Al filtrar, las cifras de `ChartKit.kpis` avanzan hasta la nueva junto con los gráficos. `DS.saved(fila)` marca un momento lo recién guardado; la plantilla de lista ya lo usa.
 - **KPI sin etiquetas.** Fuera «Atención» y «Crítico». La cifra es siempre neutra; al lado va una flecha con la variación contra el período anterior, verde si mejoró y roja si empeoró. Si hay meta, debajo dice a cuánto está; si no, no va nada. Lo calcula `ChartKit.kpis`. `ds-kpi-status` se sigue viendo en apps que lo usan, pero el validador pide cambiarla. En celular, si la cantidad es impar, el último KPI usa todo el ancho.
 - **Barras de alerta.** `alert` en `ranking` y `columnas` pinta en rojo las barras que pasan un límite y escribe la regla sobre el gráfico. Sin regla escrita, da error.
 - **Filtros en celular.** Ya no queda una línea vacía reservada para «Restablecer».

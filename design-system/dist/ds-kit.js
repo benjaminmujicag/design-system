@@ -2025,7 +2025,26 @@ kit.DS_TOKENS={
   addEventListener('afterprint', () => { printing = false; while (paper.length) paper.pop()(); });
   // A strip of figures. The figure never carries color: the change does, and the distance to a target if there is one.
   // Each item: { label, value, format, previous, better: 'up' | 'down', target, note }. Without previous or target, nothing takes their place.
+  // When a filter changes, each figure moves from the one on screen to the new one, at the pace of the charts.
+  const strips = new WeakMap();
+  function glide(figure, from, item, write, whole, live) {
+    const ms = DSCharts.motion('bar').animationDurationUpdate;
+    if (!ms || document.hidden) return;
+    const final = figure.textContent, start = performance.now();
+    const put = at => { item.at = at; figure.textContent = at === item.value ? final : write(at); };
+    const step = now => {
+      const p = Math.min(1, Math.max(0, (now - start) / ms));
+      if (!live() || item.at === item.value) return;
+      const at = from + (item.value - from) * (1 - (1 - p) ** 3);
+      put(p === 1 ? item.value : whole ? Math.round(at) : at);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    put(from);
+    requestAnimationFrame(step);
+    setTimeout(() => put(item.value), ms + 100); // a tab in the background gets no frames
+  }
   function kpis(el, items) {
+    const before = strips.get(el) ?? {}, seen = {};
     el.classList.add('ds-kpi-strip');
     el.replaceChildren(...items.map(item => {
       const { label, value, format, previous, better, target, note } = item;
@@ -2037,8 +2056,14 @@ kit.DS_TOKENS={
       const points = typeof format === 'function' ? n => String(write(n)).replace(/\s*%/, '\u00a0pts').replace(/^\+/, '') : formatter({ ...format, sign: false, suffix: '\u00a0pts' });
       const box = node('article', 'ds-kpi-item'), heading = node('div', 'ds-kpi-heading'), row = node('div', 'ds-kpi-row');
       heading.append(node('span', 'ds-kpi-label', label));
-      row.append(node('strong', 'ds-kpi-value', isNumber(value) ? write(value) : '–'));
+      const figure = node('strong', 'ds-kpi-value', isNumber(value) ? write(value) : '–'), last = before[label];
+      row.append(figure);
       box.append(heading, row);
+      if (isNumber(value)) {
+        seen[label] = { value, at: value, text: figure.textContent };
+        // Same figure in the same unit: from pesos to a rate there is no path to draw.
+        if (last && last.at !== value && write(last.value) === last.text) glide(figure, last.at, seen[label], write, typeof format === 'function' && Number.isInteger(last.value) && Number.isInteger(value), () => strips.get(el) === seen);
+      }
       if (isNumber(value) && isNumber(previous)) {
         // Percentages change in points; amounts, in percent, unless there is no base to divide by.
         const gap = value - previous, size = Math.abs(gap);
@@ -2061,6 +2086,7 @@ kit.DS_TOKENS={
       } else if (note) box.append(node('span', 'ds-kpi-note', note));
       return box;
     }));
+    strips.set(el, seen);
   }
   Object.assign(ChartKit, { mount, kpis, format: formatter, types: Object.keys(TYPES) });
 })();

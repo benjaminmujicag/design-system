@@ -34,6 +34,16 @@
     timers.set(box, setTimeout(() => { box.textContent = ''; }, 4000));
   }
 
+  // Marks for a moment the table row or list item that was just saved. Call it after drawing the list again.
+  function saved(el) {
+    if (!el) return; // a filter may have left it out
+    clearTimeout(timers.get(el));
+    el.classList.remove('is-saved');
+    void el.offsetWidth;
+    el.classList.add('is-saved');
+    timers.set(el, setTimeout(() => el.classList.remove('is-saved'), 3400)); // longer than the slowest rhythm
+  }
+
   function destroy(root = document) {
     mounts.get(root)?.destroy();
   }
@@ -215,5 +225,5 @@
     mounts.set(root, api);
     return api;
   }
-  globalThis.DS = { mount, destroy, toast, tone };
+  globalThis.DS = { mount, destroy, toast, saved, tone };
 })();

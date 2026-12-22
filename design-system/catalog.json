@@ -393,7 +393,7 @@
   "use": "Opción por defecto para los KPI de un dashboard (2 a 6 cifras)",
   "avoid": "Una cifra suelta: kpi",
   "html": "<div class=\"ds-kpi-strip\"><article class=\"ds-kpi-item\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador A</span></div><div class=\"ds-kpi-row\"><strong class=\"ds-kpi-value\">1.240</strong><span class=\"ds-kpi-delta\"><span aria-hidden=\"true\">↑</span><span class=\"ds-sr-only\">Subió</span> 3,2 %</span></div></article><article class=\"ds-kpi-item\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador B</span></div><div class=\"ds-kpi-row\"><strong class=\"ds-kpi-value\">96,6 %</strong><span class=\"ds-kpi-delta is-good\"><span aria-hidden=\"true\">↑</span><span class=\"ds-sr-only\">Subió</span> 0,8 pts</span></div></article><article class=\"ds-kpi-item\"><div class=\"ds-kpi-heading\"><span class=\"ds-kpi-label\">Indicador C</span></div><div class=\"ds-kpi-row\"><strong class=\"ds-kpi-value\">8</strong></div></article></div>",
-  "notes": "En un tablero usa ChartKit.kpis(el, [{ label, value, format, previous, better, target, note }]): calcula la variación, la flecha, el color y la distancia a la meta. Lo normal es nombre, cifra y variación. previous es el mismo KPI en el período anterior comparable; sin él, no hay flecha. better: 'up' si subir es bueno, 'down' si es malo; si no está claro (dotación, ingresos), omítelo y la flecha va en gris. target es el número de la meta: un máximo con better: 'down', un mínimo con 'up'; solo si la dio el usuario: cítala en <meta name=\"ds-rule\" content=\"...\">. note es opcional: solo si el nombre no basta para saber qué mide. No rellenes para emparejar. Contra qué se compara se escribe una vez, en la cabecera.",
+  "notes": "En un tablero usa ChartKit.kpis(el, [{ label, value, format, previous, better, target, note }]), y vuelve a llamarlo con el mismo el al filtrar: la cifra avanza sola hasta la nueva, sin que la animes tú. Calcula la variación, la flecha, el color y la distancia a la meta. Lo normal es nombre, cifra y variación. previous es el mismo KPI en el período anterior comparable; sin él, no hay flecha. better: 'up' si subir es bueno, 'down' si es malo; si no está claro (dotación, ingresos), omítelo y la flecha va en gris. target es el número de la meta: un máximo con better: 'down', un mínimo con 'up'; solo si la dio el usuario: cítala en <meta name=\"ds-rule\" content=\"...\">. note es opcional: solo si el nombre no basta para saber qué mide. No rellenes para emparejar. Contra qué se compara se escribe una vez, en la cabecera.",
   "states": "La cifra es siempre neutra. Variación: is-good, is-bad o sin clase. Fuera de meta: ds-kpi-gap en la distancia. Sin etiquetas de «Atención» o «Crítico»",
   "a11y": "La flecha lleva «Subió» o «Bajó» en texto oculto; la distancia a la meta se lee completa",
   "variants": {
@@ -540,7 +540,8 @@
   "use": "Confirmar que algo se hizo",
   "avoid": "Errores o decisiones: alert o dialog",
   "html": "<button class=\"ds-btn\" type=\"button\" onclick=\"DS.toast('Cambios guardados')\">Guardar</button><div class=\"ds-toast\" role=\"status\" aria-live=\"polite\"></div>",
-  "js": "DS.toast('Guardado')",
+  "js": "DS.toast('Guardado'); DS.saved(fila)",
+  "notes": "En una lista o tabla, después de volver a pintarla, DS.saved(fila) tiñe un momento la fila creada o editada. El aviso va igual: la fila puede quedar fuera por un filtro",
   "states": "Desaparece a los 4 segundos",
   "a11y": "aria-live=polite; nunca la única vía de un dato importante"
  },

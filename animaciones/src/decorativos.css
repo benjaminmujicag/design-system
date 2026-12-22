@@ -57,7 +57,7 @@
   .ax-spotlight:hover::before { opacity: 1; }
   .ax-spotlight > * { position: relative; z-index: 1; }
 
-  /* Approved marquee (continuous loop with masked edges, no pause on hover) */
+  /* Approved marquee (continuous loop with masked edges, no pause on hover). It only moves once AX.mount() adds its pause button. */
   .ax-marquee {
     display: flex; overflow: hidden; width: 100%; gap: var(--ds-space-3);
   }
@@ -66,15 +66,16 @@
   @keyframes ax-breathe { to { transform: translate(-53%, -48%) scale(1.08); } }
   @keyframes ax-shift { 0%, 100% { opacity: 0; } 50% { opacity: .85; } }
   @keyframes ax-word { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
-  @keyframes ax-shine-run { 0%, 62% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(340%) skewX(-20deg); } }
+  @keyframes ax-shine-run { from { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(340%) skewX(-20deg); } }
   @keyframes ax-blur-enter { from { opacity: 0; filter: blur(8px); transform: translateY(10px); } to { opacity: 1; filter: blur(0); transform: none; } }
   @keyframes ax-marquee-run { to { transform: translateX(calc(-100% - var(--ds-space-3))); } }
 
-  .ax-marquee-track[aria-hidden="true"] { display: none; }
+  .ax-marquee-track[aria-hidden="true"], .ax-marquee-pause { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     :root:not([data-motion="reduced"]) {
-      & .ax-glow { animation: ax-breathe 9s ease-in-out infinite alternate; }
-      & .ax-flash::after { animation: ax-shift 4.5s ease-in-out infinite; }
+      /* One pass and still: nothing decorative moves for more than 5 s. */
+      & .ax-glow { animation: ax-breathe 5s ease-in-out forwards; }
+      & .ax-flash::after { animation: ax-shift 4.5s ease-in-out; }
       & .ax-words > * { animation: ax-word .9s var(--ds-ease) backwards; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
       & .ds-fx-enter.ds-hero > .ax-words { animation: none; }
       & .ds-fx-enter.ds-hero:has(> .ax-words) > p { animation-delay: 320ms; }
@@ -82,9 +83,11 @@
       & .ax-blur-in > h1, & .ax-blur-in > h2, & .ax-blur-in > h3 { animation: ax-blur-enter 520ms var(--ds-ease) both; }
       & .ax-blur-in > p { animation: ax-blur-enter 520ms var(--ds-ease) 110ms both; }
       & .ax-blur-in > .ds-row { animation: ax-blur-enter 520ms var(--ds-ease) 200ms both; }
-      & .ax-shine::before { animation: ax-shine-run 4.2s ease-in-out infinite; }
-      & .ax-marquee { mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent); }
-      & .ax-marquee-track { display: flex; flex-wrap: nowrap; max-width: none; animation: ax-marquee-run 16s linear infinite; }
+      & .ax-shine::before { animation: ax-shine-run 1.6s ease-in-out .8s backwards; }
+      & .ax-marquee.is-live { mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent); }
+      & .is-live > .ax-marquee-track { display: flex; flex-wrap: nowrap; max-width: none; animation: ax-marquee-run 16s linear infinite; }
+      & .is-live.is-paused > .ax-marquee-track { animation-play-state: paused; }
+      & .is-live + .ax-marquee-pause { display: flex; margin: var(--ds-space-2) 0 0 auto; }
       @media (hover: hover) {
         & .ax-lift {
           transition: transform var(--ds-dur-base) var(--ds-ease), box-shadow var(--ds-dur-base) var(--ds-ease);

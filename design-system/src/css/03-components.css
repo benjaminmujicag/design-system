@@ -490,6 +490,13 @@
     &:empty { opacity: 0; transform: translateY(1.5rem); pointer-events: none; }
   }
   .ds-toast { font-weight: 500; }
+  /* What was just saved (DS.saved). With reduced motion the tint stays still until the class leaves. */
+  :is(tr.is-saved > *, li.is-saved) { position: relative; }
+  :is(tr.is-saved > *, li.is-saved)::after { /* on the cells: a box inside tr would add a column */
+    content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ds-accent); opacity: .18;
+    animation: ds-saved calc(var(--ds-dur-slow) * 4) ease-in forwards;
+  }
+  @keyframes ds-saved { to { opacity: 0; } }
   .ds-tooltip {
     position: relative; display: inline-block; max-width: min(22rem, 100%);
     padding: .5rem .75rem; font-size: var(--ds-font-size-sm); line-height: 1.45; margin-top: .375rem;

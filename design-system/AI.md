@@ -27,7 +27,7 @@ Color, ejes, curva, animación, etiquetas, tabla de respaldo, vacío y teclado y
 
 ## Animación: cuándo sí y cuándo no
 
-Los gráficos, botones, pestañas, ventanas y avisos ya traen su movimiento. Lo normal es **no agregar nada**. Decide según la pantalla:
+Los gráficos, las cifras de `ChartKit.kpis`, botones, pestañas, ventanas y avisos ya traen su movimiento. Lo normal es **no agregar nada**. Solo hay un llamado tuyo: tras guardar en una lista, `DS.saved(fila)` marca un momento la fila. Decide según la pantalla:
 
 | Pantalla | Qué agregas |
 |---|---|
@@ -74,7 +74,7 @@ Compara: `ds.py lint ahora.html --base antes.html` muestra solo lo que agregaste
 1. `ds.py lint pagina.html` debe dar 0 (en una app existente, 0 nuevas con `--base`).
 2. `node <DS>/scripts/check.mjs pagina.html capturas` abre la página en Chrome a 1440 y 375 px y avisa de errores, desbordes, textos encimados y gráficos vacíos. También usa cada filtro y Restablecer. Acepta `pagina.html?demo=1#/vista`, `--click "Dashboard"` para llegar a otra vista o cerrar una guía (con pestañas, corre `check.mjs` una vez por pestaña), y `--dark`: úsalo si la app tiene modo oscuro.
 3. **Mira las dos capturas.** Los pasos 1 y 2 no ven si el gráfico responde la pregunta.
-4. Prueba los filtros que no sean de `DSFilters.bar` y contrasta algunas cifras contra los datos, con y sin filtros.
+4. Prueba los filtros que no sean de `DSFilters.bar` y contrasta algunas cifras contra los datos, con y sin filtros. Si las lees con un script, espera un segundo después de filtrar: la cifra avanza hasta la nueva.
 5. Informa qué cambiaste, qué probaste y qué quedó sin probar.
 
 No quites una regla del lint para pasar. Los cambios al DS los aprueba Benjamín. Detalle de componentes, movimiento y Vue: `REFERENCE.md`.

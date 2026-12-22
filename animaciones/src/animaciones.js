@@ -1,4 +1,4 @@
-/* Scroll progress, reveal, count-up and card spotlight. Respects reduced motion. */
+/* Scroll progress, reveal, count-up, card spotlight and marquee pause. Respects reduced motion. */
 (() => {
   const counting = new WeakSet(); // shared, so two mounts never animate the same number
   function mount(root = document) {
@@ -18,6 +18,24 @@
       card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
     };
     root.addEventListener('pointermove', onMove);
+
+    // The marquee never stops by itself, so it always comes with its button.
+    const icon = d => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
+    const strips = [...root.querySelectorAll('.ax-marquee:not(.is-live)')].map(strip => {
+      const button = document.createElement('button');
+      const paint = () => {
+        const paused = strip.classList.contains('is-paused');
+        button.innerHTML = paused ? icon('M8 5v14l11-7z') : icon('M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');
+        button.setAttribute('aria-label', paused ? 'Reanudar la cinta' : 'Pausar la cinta');
+      };
+      button.type = 'button';
+      button.className = 'ds-btn ds-btn--ghost ds-btn--icon ax-marquee-pause';
+      button.addEventListener('click', () => { strip.classList.toggle('is-paused'); paint(); });
+      paint();
+      strip.classList.add('is-live');
+      strip.after(button);
+      return () => { button.remove(); strip.classList.remove('is-live', 'is-paused'); };
+    });
 
     // The final text stays in the HTML; data-ax-count only holds the number.
     const running = new Map();
@@ -58,6 +76,7 @@
       removeEventListener('scroll', onScroll);
       root.removeEventListener('pointermove', onMove);
       items.forEach(el => el.classList.add('is-in'));
+      strips.forEach(remove => remove());
     };
   }
   globalThis.AX = { mount };

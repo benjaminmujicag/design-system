@@ -73,6 +73,7 @@ const day = text => new Date(text + 'T00:00').toLocaleDateString('es-CL', { day:
 const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const node = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 const state = item => item.open ? node('span', 'Abierta', 'ds-badge ds-badge--info') : node('span', '✓ Cerrada', 'ds-badge ds-badge--success');
+const rowOf = item => document.querySelector(`[data-item="${item.id}"]`)?.closest('tr');
 let current;
 
 // 2. Filters and search.
@@ -132,6 +133,7 @@ byId('doClose').addEventListener('click', () => {
   byId('detail').close();
   render();
   (document.querySelector(`[data-item="${current.id}"]`) ?? byId('search')).focus(); // the row was drawn again, or left with a filter
+  DS.saved(rowOf(current));
   DS.toast('Solicitud cerrada');
 });
 byId('person').append(...people.map(name => new Option(name)));
@@ -153,6 +155,7 @@ byId('form').addEventListener('submit', e => {
   items = [{ id: Math.max(...items.map(i => i.id)) + 1, title: title.trim(), person, date, open: true, history: [[date, 'Creada']] }, ...items];
   byId('create').close();
   render();
+  DS.saved(rowOf(items[0]));
   DS.toast('Solicitud creada');
 });
 DS.mount(document);
