@@ -347,6 +347,11 @@ def lint_one(path, prefix=""):
         used = re.search(STATUS, without_comments(code))
         if used and ext != ".js" and not rules:
             errs.append(f"{prefix}line 1: estado o alerta sin regla ({used.group(0)}): quítalo, o cita la que dio el usuario en <meta name=\"ds-rule\" content=\"...\">")
+        # A page with filters is a work screen: cover effects only if the person asked for them.
+        plain = without_comments(code)
+        effect = re.search(r"(?:class|className)\s*=\s*[\"'`][^\"'`]*\b(ax-[a-z][\w-]*)|classList\.\w+\([^)]*\b(ax-[a-z][\w-]*)|\s(data-ax-count)\b", plain)
+        if effect and re.search(r"DSFilters\s*\.\s*bar\b", plain) and not any(r.lower().startswith("animaci") for r in rules):
+            errs.append(f"{prefix}line 1: animación de portada en un tablero ({next(filter(None, effect.groups()))}): quítala, o cita quién la pidió en <meta name=\"ds-rule\" content=\"Animación: ...\"> (AI.md, «Animación»)")
         for rule in rules:
             out(f"REGLA {prefix}{rule}")
     if ext == ".js":

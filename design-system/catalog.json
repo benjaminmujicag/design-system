@@ -691,12 +691,18 @@
    "expresivo",
    "efecto",
    "reveal",
-   "scroll"
+   "scroll",
+   "animar",
+   "transicion",
+   "conteo",
+   "brillo",
+   "cinta",
+   "parallax"
   ],
   "use": "Entrada de una portada o bloque",
   "avoid": "Paneles BI densos",
   "html": "<section class=\"ds-hero ds-fx-enter\"><h1>Título</h1><p>Entra una vez al abrir la página.</p></section>",
-  "notes": "Equilibrado por defecto; Expresivo con data-motion=\"expressive\" en html o en un contenedor, y data-motion=\"balanced\" para volver; data-motion=\"reduced\" apaga todo. Tiempos solo con --ds-dur-fast|base|slow, --ds-stagger y --ds-move. Barras y medidas: --ds-ease-flat, nunca rebotan. Cualquier otro efecto (aparecer al bajar, levantar tarjetas, conteo, brillo): bandeja/animaciones",
+  "notes": "Equilibrado por defecto; Expresivo con data-motion=\"expressive\" en html o en un contenedor, y data-motion=\"balanced\" para volver; data-motion=\"reduced\" apaga todo. Tiempos solo con --ds-dur-fast|base|slow, --ds-stagger y --ds-move. Barras y medidas: --ds-ease-flat, nunca rebotan. Cualquier otro efecto (aparecer al bajar, levantar tarjetas, conteo, brillo): animaciones/README.md, junto al DS. Antes lee «Animación» en AI.md: en un tablero no se agrega nada",
   "a11y": "Respeta movimiento reducido"
  },
  "charts": {

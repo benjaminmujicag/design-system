@@ -2033,8 +2033,8 @@ kit.DS_TOKENS={
       if (extra.length) throw new TypeError('kpis no admite ' + extra.join(', ') + '. Opciones: label, value, format, previous, better, target, note');
       if (better != null && !['up', 'down'].includes(better)) throw new TypeError("kpis: better es 'up' si subir es bueno o 'down' si es malo. Si no está claro, omítelo");
       if (target != null && !(isNumber(target) && better)) throw new TypeError("kpis: target es un número y necesita better ('up' o 'down')");
-      const write = formatter(format), rate = String(format?.suffix ?? '').includes('%');
-      const points = formatter({ ...format, sign: false, suffix: '\u00a0pts' });
+      const write = formatter(format), rate = isNumber(value) && String(write(value)).includes('%'); // the text decides: format may be a function
+      const points = typeof format === 'function' ? n => String(write(n)).replace(/\s*%/, '\u00a0pts').replace(/^\+/, '') : formatter({ ...format, sign: false, suffix: '\u00a0pts' });
       const box = node('article', 'ds-kpi-item'), heading = node('div', 'ds-kpi-heading'), row = node('div', 'ds-kpi-row');
       heading.append(node('span', 'ds-kpi-label', label));
       row.append(node('strong', 'ds-kpi-value', isNumber(value) ? write(value) : '–'));

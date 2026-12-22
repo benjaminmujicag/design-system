@@ -21,9 +21,21 @@ Lee solo este archivo, salvo que te mande a otro. El diseño ya está decidido: 
 | Un gráfico | `ChartKit.mount(el, 'columnas', { ... })` y `.update({ ... })` al filtrar | `echarts.init`, `setOption`, SVG o barras con `div` |
 | Filtros (`ds.py show filter-bar`) | `DSFilters.bar(el, campos, pintar)`: `pintar` recibe `{ clave: lista }`, o un texto si el campo es `single` | Armar los botones o las listas a mano |
 | Los KPI de arriba (`ds.py show kpi-strip`) | `ChartKit.kpis(el, [{ label, value, format, previous, better }])` | Etiquetas de «Atención», cifras de color, notas de relleno |
-| Cifras con formato | `ChartKit.format({ prefix, suffix, decimals, scale })` | `toFixed` o separadores a mano |
+| Cifras con formato | `ChartKit.format({ prefix, suffix, decimals, scale })`. `scale` multiplica: `100` para una razón, `1e-6` para millones | `toFixed` o separadores a mano |
 
 Color, ejes, curva, animación, etiquetas, tabla de respaldo, vacío y teclado ya vienen dentro. Si `mount` rechaza una opción, esa opción no está permitida: no la rodees. Si ningún gráfico sirve, dilo y propone; no lo inventes.
+
+## Animación: cuándo sí y cuándo no
+
+Los gráficos, botones, pestañas, ventanas y avisos ya traen su movimiento. Lo normal es **no agregar nada**. Decide según la pantalla:
+
+| Pantalla | Qué agregas |
+|---|---|
+| Se usa para trabajar: tablero, lista, formulario, reporte con filtros | Nada, aunque pidan algo «moderno» o «con vida»: eso lo dan los gráficos y las respuestas que ya vienen |
+| Se visita de vez en cuando: portada, portal, demo | Una entrada, y un solo efecto más si ayuda. Elige en `<DS>/../animaciones/README.md` (solo en este caso) |
+| Se lee de arriba abajo: relato con datos | `ax-reveal` por sección y, si acaso, conteo en la cifra principal |
+
+En cualquiera: si no puedes decir en una frase para qué sirve, no va. Nada se mueve sin parar al lado de texto o datos, nada retrasa leer una cifra o hacer clic, y lo que responde a un clic dura menos de 300 ms. Todo se entiende igual con movimiento reducido. Si la persona pide un efecto específico en un tablero, hazlo, cítalo (`<meta name="ds-rule" content="Animación: conteo en ventas (lo pidió Benjamín)">`) y di qué costo tiene.
 
 ## Lo que no decides tú
 
