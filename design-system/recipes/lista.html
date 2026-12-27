@@ -26,7 +26,7 @@
     <div class="ds-panel-head"><h2>Lista</h2><span class="ds-muted" id="count" role="status"></span></div>
     <div class="ds-search"><input id="search" type="search" aria-label="Buscar por título o persona" placeholder="Título o persona"></div>
     <div class="ds-table-wrap" id="list" tabindex="0" role="region" aria-label="Solicitudes">
-      <table class="ds-table ds-table--list">
+      <table class="ds-table ds-table--list ds-table--nav">
         <thead><tr><th>Solicitud</th><th>Persona</th><th>Creada</th><th>Estado</th><th><span class="ds-sr-only">Acciones</span></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
@@ -72,7 +72,7 @@ const byId = id => document.getElementById(id);
 const day = text => new Date(text + 'T00:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
 const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const node = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
-const state = item => item.open ? node('span', 'Abierta', 'ds-badge ds-badge--info') : node('span', '✓ Cerrada', 'ds-badge ds-badge--success');
+const state = item => item.open ? 'Abierta' : 'Cerrada'; // normal states are plain text: keep ds-badge for an exception the person defined
 const rowOf = item => document.querySelector(`[data-item="${item.id}"]`)?.closest('tr');
 let current;
 
@@ -112,12 +112,14 @@ function render() {
 }
 
 // 4. Detail, creation and confirmation. showModal() traps the focus and gives it back when it closes.
+// The whole row opens the detail; its button keeps the keyboard working.
 byId('rows').addEventListener('click', e => {
-  const button = e.target.closest('[data-item]');
+  if (!e.target.closest('button') && String(getSelection())) return; // copying a name is not a click
+  const button = e.target.closest('tr')?.querySelector('[data-item]');
   if (!button) return;
   current = items.find(i => i.id === Number(button.dataset.item));
   byId('detailTitle').textContent = current.title;
-  byId('detailMeta').replaceChildren(current.person + ' ', state(current));
+  byId('detailMeta').textContent = `${current.person}, ${state(current).toLowerCase()}`;
   byId('history').replaceChildren(...current.history.map(([date, text]) => node('li', `${day(date)}: ${text}`)));
   byId('askClose').hidden = !current.open;
   byId('detail').showModal();

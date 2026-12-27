@@ -4,7 +4,7 @@
   }
   .ds-topbar {
     position: sticky; top: 0; z-index: 50; min-height: 3.75rem;
-    padding: .625rem max(1.25rem, (100% - 76rem) / 2);
+    padding: .625rem max(clamp(var(--ds-space-4), 3vw, 1.75rem), (100% - 80.5rem) / 2); /* same edges as ds-page */
     justify-content: space-between; flex-wrap: nowrap; gap: 1rem;
     background: color-mix(in srgb, var(--ds-bg) 86%, transparent);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);

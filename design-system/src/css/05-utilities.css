@@ -8,13 +8,12 @@
   .ds-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-3); }
   .ds-col { display: flex; flex-direction: column; gap: var(--ds-space-3); }
   .ds-page {
-    width: 100%; max-width: 82rem; margin-inline: auto;
+    width: 100%; max-width: 84rem; margin-inline: auto;
     padding: var(--ds-space-5) clamp(1rem, 3vw, 1.75rem) var(--ds-space-6);
     display: flex; flex-direction: column; gap: var(--ds-space-4);
   }
   /* A tab panel spaces its panels like the page does. */
   .ds-page [role=tabpanel]:not([hidden]):has(> :is(.ds-panel, .ds-grid-2, .ds-kpi-strip)) { display: flex; flex-direction: column; gap: var(--ds-space-4); }
-  .ds-page.ds-shell-inner { max-width: 84rem; padding-inline: clamp(var(--ds-space-4), 3vw, 1.75rem); }
   .ds-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: var(--ds-space-4); }
   .ds-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11.5rem),1fr)); gap: var(--ds-space-3); }
   .ds-grid-2 {

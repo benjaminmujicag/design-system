@@ -118,7 +118,7 @@
  "layout": {
   "title": "Grilla y utilidades",
   "group": "Estructura",
-  "desc": "Layout y utilidades: .ds-page (1440px), .ds-col (columna), .ds-kpi-grid (5-6 KPIs en 1 fila), .ds-grid (auto-fit 16rem), .ds-grid-2 (2 cols charts), .ds-toolbar (--split), .ds-row, .ds-muted, .ds-num, .ds-sr-only, .ds-defer",
+  "desc": "Layout y utilidades: .ds-page (1344px), .ds-col (columna), .ds-kpi-grid (5-6 KPIs en 1 fila), .ds-grid (auto-fit 16rem), .ds-grid-2 (2 cols charts), .ds-toolbar (--split), .ds-row, .ds-muted, .ds-num, .ds-sr-only, .ds-defer",
   "alias": [
    "grid",
    "fila",
@@ -418,7 +418,7 @@
  "table": {
   "title": "Tabla",
   "group": "Cifras y tablas",
-  "desc": "Tabla de datos; --compact (BI densa con thead/tfoot sticky), --sticky-col (comparar cifras), --cards o --list (<640px); --exceptions (matriz BI por excepción)",
+  "desc": "Tabla de datos; --compact (BI densa con thead/tfoot sticky), --sticky-col (comparar cifras), --cards o --list (<640px); --nav (la fila completa abre el detalle); --exceptions (matriz BI por excepción)",
   "alias": [
    "tabla",
    "grilla",
@@ -432,9 +432,10 @@
   "variants": {
    "Columna fija, para comparar cifras": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Comparación por período\"><table class=\"ds-table ds-table--sticky-col\"><thead><tr><th>Categoría</th><th class=\"ds-num\">Período 1</th><th class=\"ds-num\">Período 2</th><th class=\"ds-num\">Período 3</th><th class=\"ds-num\">Total</th></tr></thead><tbody><tr><th>Categoría 1</th><td class=\"ds-num\">320,4</td><td class=\"ds-num\">341,2</td><td class=\"ds-num\">358,9</td><td class=\"ds-num\">1.020,5</td></tr><tr><th>Categoría 2</th><td class=\"ds-num\">110,0</td><td class=\"ds-num\">118,5</td><td class=\"ds-num\">124,1</td><td class=\"ds-num\">352,6</td></tr></tbody></table></div>",
    "Lista larga: en el celular, nombre y cifra en una línea": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Movimientos\"><table class=\"ds-table ds-table--list\"><thead><tr><th>Detalle</th><th>Fecha</th><th>Categoría</th><th class=\"ds-num\">Monto</th></tr></thead><tbody><tr><th scope=\"row\">Movimiento 1</th><td>28 nov</td><td>Categoría A</td><td class=\"ds-num\">$ 16.400</td></tr><tr><th scope=\"row\">Movimiento 2</th><td>27 nov</td><td>Categoría B</td><td class=\"ds-num\">$ 40.700</td></tr></tbody></table></div>",
-   "Registros: en el celular cada fila es una tarjeta": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Registros\"><table class=\"ds-table ds-table--cards\"><thead><tr><th>Registro</th><th>Estado</th><th class=\"ds-num\">Valor</th></tr></thead><tbody><tr><td data-label=\"Registro\">Registro 1</td><td data-label=\"Estado\"><span class=\"ds-badge ds-badge--success\">✓ Listo</span></td><td data-label=\"Valor\" class=\"ds-num\">48,2</td></tr><tr><td data-label=\"Registro\">Registro 2</td><td data-label=\"Estado\"><span class=\"ds-badge ds-badge--warning\">⚠ Revisar</span></td><td data-label=\"Valor\" class=\"ds-num\">31,7</td></tr></tbody></table></div>"
+   "Lista que abre un detalle (el clic en la fila lo agrega la página)": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Lista con detalle\"><table class=\"ds-table ds-table--list ds-table--nav\"><thead><tr><th>Registro</th><th>Fecha</th><th>Estado</th><th><span class=\"ds-sr-only\">Acciones</span></th></tr></thead><tbody><tr><th scope=\"row\">Registro 1</th><td>28 nov</td><td>Normal</td><td><button class=\"ds-btn ds-btn--sm ds-btn--rect\" type=\"button\" aria-label=\"Ver Registro 1\">Ver</button></td></tr><tr><th scope=\"row\">Registro 2</th><td>27 nov</td><td><span class=\"ds-badge ds-badge--warning\">⚠ Excepción</span></td><td><button class=\"ds-btn ds-btn--sm ds-btn--rect\" type=\"button\" aria-label=\"Ver Registro 2\">Ver</button></td></tr></tbody></table></div>",
+   "Registros: en el celular cada fila es una tarjeta": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Registros\"><table class=\"ds-table ds-table--cards\"><thead><tr><th>Registro</th><th>Estado</th><th class=\"ds-num\">Valor</th></tr></thead><tbody><tr><td data-label=\"Registro\">Registro 1</td><td data-label=\"Estado\">Listo</td><td data-label=\"Valor\" class=\"ds-num\">48,2</td></tr><tr><td data-label=\"Registro\">Registro 2</td><td data-label=\"Estado\"><span class=\"ds-badge ds-badge--warning\">⚠ Revisar</span></td><td data-label=\"Valor\" class=\"ds-num\">31,7</td></tr></tbody></table></div>"
   },
-  "notes": "--compact: matrices/sábanas BI en desktop (usar con .ds-table-wrap--scroll para sticky head). --cards: leer por registro en móvil (data-label obligatorio), para pocos registros con muchos campos. --list: más de 12 registros en móvil; primera celda el nombre, una sola cifra con .ds-num, un botón al final si hace falta, y lo demás queda abajo en chico. Si la tabla se desliza en el celular, la cifra que contesta va en la segunda columna. --sticky-col: primera columna fija. Cifras con .ds-num. En matrices BI, usar .ds-table--exceptions: cifras en meta sin clase semántica ni símbolo; aplicar .ds-cell--warning/danger solo en excepciones, con ⚠/✕ o delta inequívoco y meta/leyenda.",
+  "notes": "--compact: matrices/sábanas BI en desktop (usar con .ds-table-wrap--scroll para sticky head). --cards: leer por registro en móvil (data-label obligatorio), para pocos registros con muchos campos. --list: más de 12 registros en móvil; primera celda el nombre, una sola cifra con .ds-num, un botón al final si hace falta, y lo demás queda abajo en chico. Si la tabla se desliza en el celular, la cifra que contesta va en la segunda columna. --sticky-col: primera columna fija. --nav: solo si cada fila abre su detalle y no tiene casillas ni varias acciones; pone el cursor de mano, y el clic en la fila lo agrega la página sin quitar el botón «Ver», que sirve al teclado (ver `ds.py new app.html --lista`). Cifras con .ds-num. En matrices BI, usar .ds-table--exceptions: cifras en meta sin clase semántica ni símbolo; aplicar .ds-cell--warning/danger solo en excepciones, con ⚠/✕ o delta inequívoco y meta/leyenda.",
   "states": "Carga skeleton, vacío empty, error error",
   "a11y": "th en encabezados; si hay scroll, tabindex=0, role=region y aria-label"
  },
@@ -469,8 +470,8 @@
    "etiqueta",
    "pill"
   ],
-  "use": "Mostrar un estado o una cantidad",
-  "avoid": "Algo que se pueda pulsar: button ds-btn--sm",
+  "use": "Destacar un estado fuera de lo normal, o una cantidad",
+  "avoid": "Estados normales en listas y tablas: texto simple. Algo que se pueda pulsar: button ds-btn--sm",
   "html": "<div class=\"ds-row\"><span class=\"ds-badge\">Neutra</span><span class=\"ds-badge ds-badge--info\">ℹ Nuevo</span><span class=\"ds-badge ds-badge--success\">✓ Activo</span><span class=\"ds-badge ds-badge--warning\">⚠ Atención</span><span class=\"ds-badge ds-badge--danger\">✕ Crítico</span><span class=\"ds-badge ds-badge--off\">○ Inactivo</span></div>",
   "a11y": "nunca solo color: icono + texto del estado",
   "states": "Neutro, info, success, warning, danger y off"

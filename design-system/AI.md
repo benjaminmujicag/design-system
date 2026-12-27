@@ -1,4 +1,4 @@
-# AI.md — Design System v1.7.0
+# AI.md — Design System v1.8.0
 
 Lee solo este archivo, salvo que te mande a otro. El diseño ya está decidido: tú eliges **qué** mostrar y con qué datos, no cómo se ve.
 `<DS>` es la carpeta de este archivo. Todo se consulta con `python <DS>/scripts/ds.py`. Corre cada comando solo y con la ruta completa escrita, sin `cd`, `&&` ni variables: así no se bloquea por permisos.
@@ -58,6 +58,8 @@ En cualquiera: si no puedes decir en una frase para qué sirve, no va. Nada se m
 - **Interacciones.** Los gráficos informan al pasar el cursor. Un clic no filtra salvo que lo pidan o la app ya lo hiciera (`onSelect`).
 - **Filtros, cifras y secciones que nadie pidió.** Propónlos aparte.
 - **Datos.** Un dato que falta es `null`, no cero. Ordena los períodos como fecha, no como texto (`2025-2` queda después de `2025-10`: usa `2025-02`), y no saltes ninguno. Compara períodos equivalentes: si el año va en noviembre, contra enero a noviembre, y dilo. La variación de un KPI va contra el **período anterior** del mismo largo que el filtrado: mes contra mes, trimestre contra trimestre, año contra año; un mes a medias, contra los mismos días del anterior. En un negocio estacional, contra el mismo período del año anterior. Escribe en la cabecera cuál es («Variación contra mayo 2026») y cámbialo con el filtro. Si no hay uno comparable, `previous` es `null` y no hay flecha. Una razón agregada divide las sumas (personas ÷ plazas), no promedia porcentajes. Los textos y números de los ejemplos son de relleno.
+- **Textos.** El título nombra la cosa («Turnos»), sin bajada ni frase de venta. El botón dice la acción («Crear período», no «OK») y hay uno solo principal por vista o ventana. Sin emojis ni destellos ✨ como íconos.
+- **Etiquetas (`ds-badge`)** solo para excepciones: en listas y tablas, un estado normal («Abierta», «Listo») va como texto.
 - **Botones y opciones rectos** en tableros y apps de trabajo: `ds-btn--rect` y `ds-segmented--rect`.
 - **Estilo.** Solo clases `ds-*` y `var(--ds-*)`: sin colores, tamaños ni sombras propias. Lo que no exista va en `@layer app` con prefijo `x-`. Páginas nuevas solo en modo claro, salvo que la persona pida modo oscuro (`ds.py find "modo oscuro"`). Sin logos ni datos internos.
 

@@ -2,6 +2,16 @@
 
 Formato: lo más nuevo arriba. Qué versión corresponde a cada cambio: ver "Reglas de cambio" en `README.md`.
 
+## 1.8.0 (2026-12-27)
+
+Aprobada por Benjamín el 27-12-2026.
+
+- **Un solo ancho.** `ds-page`, `ds-topbar` y `ds-shell-inner` comparten bordes: contenido de hasta 1288 px. Antes eran tres medidas. Las páginas con `ds-page` solo ganan 32 px y las que usan `ds-topbar`, 72; las recetas no cambian.
+- **Barra de desplazamiento delgada** en `ds-table-wrap`, como ya tenían las pestañas y los filtros.
+- **Fila completa.** En la receta `--lista`, un clic en cualquier parte de la fila abre el detalle; el botón «Ver» sigue para el teclado. `ds-table--nav` pone el cursor de mano.
+- **Estados normales como texto.** La receta `--lista` ya no pone etiqueta a «Abierta» ni a «Cerrada»; `ds-badge` queda para excepciones, y así lo dicen ahora `AI.md` y el catálogo.
+- **Textos.** `AI.md` suma una regla corta sobre títulos, botones y emojis.
+
 ## 1.7.0 (2026-12-22)
 
 - **Curva más suave.** Todas las líneas pasan de 0,22 a 0,45, sin pasarse de los datos. La aprobó Benjamín.

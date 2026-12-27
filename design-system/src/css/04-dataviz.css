@@ -10,7 +10,7 @@
     font-weight: 700; line-height: 1.1; letter-spacing: -.025em; color: var(--ds-heading);
   }
   .ds-table-wrap {
-    max-width: 100%; overflow: auto; container: ds-table / inline-size;
+    max-width: 100%; overflow: auto; scrollbar-width: thin; container: ds-table / inline-size;
     border: 1px solid var(--ds-stroke); border-radius: var(--ds-radius-sm);
     &:has(> .ds-table--cards) { border: 0; border-radius: 0; }
   }
@@ -25,6 +25,7 @@
     & tfoot :is(th,td) { border-top: 2px solid var(--ds-stroke); border-bottom: 0; }
     & tbody tr:is(:hover,:focus-within,[aria-selected=true]) { background: var(--ds-info-bg); }
   }
+  .ds-table--nav tbody tr { cursor: pointer; }
   .ds-table--sticky-col {
     & :is(th,td) { white-space: nowrap; }
     & tr > :first-child:not([colspan]) {
